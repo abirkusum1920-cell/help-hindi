@@ -371,9 +371,9 @@ def build(script, scene_audio, scene_frames_dirs, out_path, kind, workdir, music
         mix = "[vo][mud]"
         n_in += 1
     if mix != "[vo]":
-        filt += f";{mix}amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]"
+        filt += f";{mix}amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
     else:
-        filt += ";[vo]alimiter=limit=0.95[aout]"
+        filt += ";[vo]loudnorm=I=-14:TP=-1.5:LRA=11[aout]"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a_in, "-filter_complex", filt, "-map", "0:v", "-map", "[aout]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out_path)], check=True)
     return starts, total
