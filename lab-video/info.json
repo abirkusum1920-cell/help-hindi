@@ -3,7 +3,7 @@
  "topic": "रसोई में LPG गैस लीक होने पर तुरंत क्या करें?",
  "category": "home",
  "title": "रसोई में LPG गैस लीक होने पर क्या करें? सही तरीका #shorts",
- "description": "रसोई में LPG गैस लीक होने पर क्या करना चाहिए और क्या नहीं? जानें सही सुरक्षा कदम: स्विच न छुएं, रेगुलेटर बंद करें और 112 पर कॉल करें।\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Liquefied petroleum gas — https://en.wikipedia.org/wiki/Liquefied_petroleum_gas\n• Wikipedia — Gas leak — https://en.wikipedia.org/wiki/Gas_leak\n• Wikipedia — Gas explosion — https://en.wikipedia.org/wiki/Gas_explosion\n\n🎬 दृश्य 3D एनिमेशन से बनाए गए हैं (असली घटना नहीं)।\n3D पात्र: Microsoft Rocketbox (MIT License).\n🎵 संगीत: \"Wholesome\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #GasLeakSafety #KitchenSafety",
+ "description": "रसोई में LPG गैस लीक होने पर क्या करना चाहिए और क्या नहीं? जानें सही सुरक्षा कदम: स्विच न छुएं, रेगुलेटर बंद करें और 112 पर कॉल करें।\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Liquefied petroleum gas — https://en.wikipedia.org/wiki/Liquefied_petroleum_gas\n• Wikipedia — Gas leak — https://en.wikipedia.org/wiki/Gas_leak\n• Wikipedia — Gas explosion — https://en.wikipedia.org/wiki/Gas_explosion\n\n🎬 दृश्य 3D एनिमेशन से बनाए गए हैं (असली घटना नहीं)।\n3D पात्र: Microsoft Rocketbox (MIT License).\n🎵 संगीत: \"Fearless First\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #GasLeakSafety #KitchenSafety",
  "tags": [
   "LPG gas leak safety",
   "gas leak hone par kya kare",
@@ -21,7 +21,7 @@
  "duration": 40.6,
  "voice": "Gemini Charon",
  "music": [
-  "Wholesome"
+  "Fearless First"
  ],
  "ai_synthetic": true,
  "made": "2026-12-09T19:03+05:30",
@@ -33,10 +33,8 @@
  "match_notes": [
   "বিষয় বাদ: \"बाढ़ के पानी में कार फंसने पर कैसे निकलें\" — 3D-তে দেখানো যায় না (গাড়ির ভেতরের দৃশ্য, সিটবেল্ট খোলা, দরজা খোলা বা কাচ ভাঙার মতো মূল কাজগুলো ৩ডি ওয়ার্ল্ডে দেখানো সম্ভব নয়।)",
   "দৃশ্য 3: 3D-তে দেখানো যায় না, তাই কার্ড — electric sparks cannot be shown in 3D world",
-  "দৃশ্য 6: 3D-তে দেখানো যায় না, তাই কার্ড — opening doors and windows cannot be shown",
-  "দৃশ্য 2: ছবিতে ইলেকট্রিক সুইচ বা লাইটের কোনো দৃশ্য দেখানো হয়নি।",
-  "দৃশ্য 4: ছবিতে বার্নারের নব বা সিলিন্ডারের রেগুলেটর ভালভ দেখানো হয়নি।"
+  "দৃশ্য 6: 3D-তে দেখানো যায় না, তাই কার্ড — opening doors and windows cannot be shown"
  ],
  "visual_ok": true,
- "cards_from_check": 2
+ "cards_from_check": 0
 }
