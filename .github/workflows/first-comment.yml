@@ -1,0 +1,41 @@
+name: "💬 প্রথম কমেন্ট (ভিডিও প্রকাশের পর)"
+
+# সন্ধ্যা ৭:১০ ও ৭:৪০-এ (ভারতীয় সময়) — ৭টায় Public হওয়া ভিডিওতে প্রশ্ন আর প্লেলিস্টের কমেন্ট
+on:
+  schedule:
+    - cron: "40 13 * * *"
+    - cron: "10 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comments
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: অপেক্ষায় থাকা কমেন্ট পোস্ট
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -c "from studio import publish; print('পোস্ট হল:', publish.post_pending())"
+      - name: খাতা রেখে দেওয়া
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          cp state/pending_comments.json /tmp/pc.json
+          git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          cp /tmp/pc.json state/pending_comments.json
+          git add state && git commit -qm "প্রথম কমেন্ট [skip ci]" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || echo "nothing to push"
