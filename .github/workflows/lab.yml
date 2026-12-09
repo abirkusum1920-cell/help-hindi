@@ -3,7 +3,7 @@ name: "🧪 3D পরীক্ষাগার"
 on:
   push:
     branches: [lab]
-    paths: ["render3d/**", "lab/**", ".github/workflows/lab.yml"]
+    paths: ["render3d/**", "lab/shots/**", "lab/run.sh", ".github/workflows/lab.yml"]
   workflow_dispatch:
 
 permissions:

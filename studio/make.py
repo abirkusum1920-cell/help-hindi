@@ -102,8 +102,10 @@ def plan(args):
             continue
         frames = math.ceil((durs[i] + PAD) * config.FPS) + 2
         dump(job / "shots" / f"{i:02d}.json", shot_spec(sc, i, kind, frames))
-        for f0 in range(1, frames + 1, CHUNK):
-            matrix.append({"scene": f"{i:02d}", "f0": f0, "f1": min(frames, f0 + CHUNK - 1)})
+        n = math.ceil(frames / CHUNK)          # সমান ভাগ — শেষে ১-২ ফ্রেমের ছোট ভাগ যাতে না হয়
+        size = math.ceil(frames / n)
+        for f0 in range(1, frames + 1, size):
+            matrix.append({"scene": f"{i:02d}", "f0": f0, "f1": min(frames, f0 + size - 1)})
 
     meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources, "problems": problems,
             "voice": tts.LAST_VOICE, "total_sec": round(total, 1), "made": datetime.now(IST).isoformat(timespec="minutes"),

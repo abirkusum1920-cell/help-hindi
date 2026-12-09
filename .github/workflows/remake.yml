@@ -1,0 +1,60 @@
+name: "🔁 ভিডিও আবার জোড়া (আগের রেন্ডার থেকে)"
+
+on:
+  push:
+    branches: [lab]
+    paths: ["lab/remake-request.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libharfbuzz0b > /dev/null
+          pip install -q -r requirements.txt
+      - name: কোন রান
+        id: r
+        run: echo "id=$(python3 -c "import json;print(json.load(open('lab/remake-request.json'))['run_id'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: job
+          path: job
+          run-id: ${{ steps.r.outputs.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.r.outputs.id }}
+          github-token: ${{ github.token }}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/help-music
+          key: help-music-v1
+      - name: ভিডিও জোড়া
+        run: python -m studio.make assemble --job job --frames frames --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out
+          retention-days: 14
+      - name: পরীক্ষার ভিডিও রেখে দেওয়া (lab)
+        if: github.ref == 'refs/heads/lab'
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          git fetch -q origin lab && git checkout -q -f -B lab origin/lab
+          rm -rf lab-video && mkdir lab-video && cp out/video.mp4 out/thumb.jpg out/info.json out/script.json lab-video/
+          git add -f lab-video && git commit -qm "test video [skip ci]" && git push -q origin HEAD:lab || echo "nothing to push"

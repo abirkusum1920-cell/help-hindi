@@ -365,13 +365,14 @@ def build(script, scene_audio, scene_frames_dirs, out_path, kind, workdir, music
     total = acc
     # ৩) মিউজিক (কণ্ঠের নিচে চাপা) + দৃশ্য বদলে হালকা 'হুশ'
     a_in = ["-i", str(silent), "-i", str(voice)]
-    filt = "[1:a]volume=1.0[vo]"
+    has_music = bool(music_path and Path(music_path).exists())
+    filt = "[1:a]volume=1.0,asplit=2[vo][vsc]" if has_music else "[1:a]volume=1.0[vo]"
     mix = "[vo]"
     n_in = 2
-    if music_path and Path(music_path).exists():
+    if has_music:
         a_in += ["-stream_loop", "-1", "-i", str(music_path)]
         filt += (f";[{n_in}:a]atrim=0:{total + 1},volume=0.16,afade=t=in:d=1.5,afade=t=out:st={max(0, total - 2)}:d=2[mu]"
-                 f";[mu][vo]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[mud]")
+                 f";[mu][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=300[mud]")
         mix = "[vo][mud]"
         n_in += 1
     if mix != "[vo]":
