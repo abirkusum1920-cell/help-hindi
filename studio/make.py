@@ -94,27 +94,48 @@ def plan(args):
         total = sum(durs) + PAD * len(durs)
         log(f"  একটু দ্রুত করা হল (×{fac:.2f}) → {total:.1f} সে.")
 
-    matrix = []
     for i, sc in enumerate(script["scenes"]):
         sc["audio"] = Path(files[i]).name
         sc["dur"] = round(durs[i], 3)
+    meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources, "problems": problems,
+            "voice": tts.LAST_VOICE, "total_sec": round(total, 1), "made": datetime.now(IST).isoformat(timespec="minutes"),
+            "seed": random.randint(0, 10 ** 6)}
+    dump(job / "meta.json", meta)
+    build_shots(job, script, kind)
+    log(json.dumps(script, ensure_ascii=False)[:3000])
+
+
+def build_shots(job, script, kind):
+    """প্রতিটা 3D দৃশ্যের নির্দেশ আর রেন্ডারের ভাগ (matrix)"""
+    shutil.rmtree(job / "shots", ignore_errors=True)
+    (job / "shots").mkdir()
+    matrix = []
+    for i, sc in enumerate(script["scenes"]):
+        durs_i = sc["dur"]
         if sc["visual"] != "3d":
             continue
-        frames = math.ceil((durs[i] + PAD) * config.FPS) + 2
+        frames = math.ceil((durs_i + PAD) * config.FPS) + 2
         dump(job / "shots" / f"{i:02d}.json", shot_spec(sc, i, kind, frames))
         n = math.ceil(frames / CHUNK)          # সমান ভাগ — শেষে ১-২ ফ্রেমের ছোট ভাগ যাতে না হয়
         size = math.ceil(frames / n)
         for f0 in range(1, frames + 1, size):
             matrix.append({"scene": f"{i:02d}", "f0": f0, "f1": min(frames, f0 + size - 1)})
 
-    meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources, "problems": problems,
-            "voice": tts.LAST_VOICE, "total_sec": round(total, 1), "made": datetime.now(IST).isoformat(timespec="minutes"),
-            "seed": random.randint(0, 10 ** 6)}
     dump(job / "script.json", script)
-    dump(job / "meta.json", meta)
     dump(job / "matrix.json", matrix)
     log(f"দৃশ্য {len(script['scenes'])}টা, 3D রেন্ডার-ভাগ {len(matrix)}টা")
-    log(json.dumps(script, ensure_ascii=False)[:3000])
+
+
+def reshot(args):
+    """আগের স্ক্রিপ্ট আর কণ্ঠ রেখে শুধু 3D নির্দেশ নতুন করে (রেন্ডারার/নিয়ম বদলালে)"""
+    job = Path(args.job)
+    script = json.loads((job / "script.json").read_text(encoding="utf-8"))
+    kind = json.loads((job / "meta.json").read_text(encoding="utf-8"))["kind"]
+    keep = [{k: sc.get(k) for k in ("audio", "dur", "is_end")} for sc in script["scenes"]]
+    script = writer.clean(script, kind)
+    for sc, k in zip(script["scenes"], keep):
+        sc.update({a: b for a, b in k.items() if b is not None})
+    build_shots(job, script, kind)
 
 
 # ------------------------------------------------------------------ assemble
@@ -202,7 +223,7 @@ def assemble(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["plan", "assemble"])
+    ap.add_argument("stage", choices=["plan", "reshot", "assemble"])
     ap.add_argument("--kind", default="short", choices=["short", "long"])
     ap.add_argument("--topic", default="")
     ap.add_argument("--category", default="")
@@ -210,7 +231,7 @@ def main():
     ap.add_argument("--frames", default="frames")
     ap.add_argument("--out", default="out")
     args = ap.parse_args()
-    {"plan": plan, "assemble": assemble}[args.stage](args)
+    {"plan": plan, "reshot": reshot, "assemble": assemble}[args.stage](args)
 
 
 if __name__ == "__main__":

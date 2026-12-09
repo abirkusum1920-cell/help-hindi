@@ -502,6 +502,9 @@ def add_character(spec, hero=False):
     lean = spec.get("lean", [0, 0])  # ০ = সোজা, ১ = পুরো চিত হয়ে শোয়া
     hp = 0.95 * (spec.get("height", 1.6 if female else 1.72) / 1.72)  # কোমরের উচ্চতা
     for f, sv, lv in ((1, sink[0], lean[0]), (NF, sink[1], lean[1])):
+        if lv > 0.25 and SET in ("quicksand", "flood", "river", "beach"):
+            # হেলে শুয়ে থাকলে কোমর কাদা/জলের ওপরে ভাসতে পারে না — কোমর থাকে প্রায় সমতলে
+            sv = max(sv, hp - 0.12)
         th = math.radians(80 * lv)
         # কোমরকে কেন্দ্র করে পেছনে হেলানো (পা থেকে নয়), যাতে কোমর একই জায়গায় থাকে
         dy, dz = -hp * math.sin(th), (hp - sv) - hp * math.cos(th)

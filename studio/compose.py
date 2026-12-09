@@ -122,11 +122,6 @@ def headline(img, txt, mark, W, H, t, vertical):
                  stroke=max(6, size // 11))
     if ix:
         icon(d, ix, y + (len(lines) - 1) * lh / 2, r, mark)
-        if mark == "myth":  # ভুল ধারণার লেখায় লাল কাটা দাগ
-            for i, ln in enumerate(lines):
-                w = widths[i]
-                yy = y + i * lh
-                d.line([(W / 2 - w / 2 + r * .6, yy), (W / 2 + w / 2 + r * .6, yy)], fill=RED, width=max(6, size // 10))
 
 
 def subtitle(img, txt, W, H, vertical, low=False):

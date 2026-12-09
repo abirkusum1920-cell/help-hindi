@@ -303,6 +303,12 @@ def clean(script, kind):
                 s[k] = [max(0.0, min(lim, float(x or 0))) for x in v]
             if s["set"] not in ("quicksand", "flood", "river", "beach"):
                 s["sink"] = [0, 0]
+            else:
+                for j in (0, 1):  # শুয়ে ভাসার সময় কোমর সমতলে (নইলে শূন্যে ভাসে)
+                    if s["lean"][j] > 0.25:
+                        s["sink"][j] = max(s["sink"][j], 0.85)
+            if s["labels"] and s["camera"]["shot"] in ("closeup", "top"):
+                s["camera"]["shot"] = "medium"  # লেবেলের অংশ যাতে ছবিতে থাকে
         else:
             sc.setdefault("card", {"style": "big_number", "number": "112", "line": sc.get("on_screen", "")})
     return script

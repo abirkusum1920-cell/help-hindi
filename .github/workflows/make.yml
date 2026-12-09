@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: make-${{ github.ref }}
@@ -39,17 +40,36 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q -r requirements.txt
+      - name: অনুরোধ পড়া
+        id: req
+        run: |
+          KIND="${{ github.event.inputs.kind }}"; TOPIC="${{ github.event.inputs.topic }}"; REUSE=""
+          if [ -f lab/make-request.json ] && [ "${{ github.event_name }}" = "push" ]; then
+            KIND=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('kind','short'))")
+            TOPIC=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('topic',''))")
+            REUSE=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('reuse_run',''))")
+          fi
+          echo "kind=${KIND:-short}" >> "$GITHUB_OUTPUT"
+          echo "reuse=$REUSE" >> "$GITHUB_OUTPUT"
+          printf '%s' "$TOPIC" > /tmp/topic.txt
+      - name: আগের স্ক্রিপ্ট আর কণ্ঠ আনা
+        if: steps.req.outputs.reuse != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: job
+          path: job
+          run-id: ${{ steps.req.outputs.reuse }}
+          github-token: ${{ github.token }}
       - name: স্ক্রিপ্ট, গবেষণা আর কণ্ঠ
         id: p
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          KIND="${{ github.event.inputs.kind }}"; TOPIC="${{ github.event.inputs.topic }}"
-          if [ -f lab/make-request.json ] && [ "${{ github.event_name }}" = "push" ]; then
-            KIND=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('kind','short'))")
-            TOPIC=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('topic',''))")
+          if [ -n "${{ steps.req.outputs.reuse }}" ]; then
+            python -m studio.make reshot --job job
+          else
+            python -m studio.make plan --kind "${{ steps.req.outputs.kind }}" --topic "$(cat /tmp/topic.txt)" --job job
           fi
-          python -m studio.make plan --kind "${KIND:-short}" --topic "$TOPIC" --job job
           echo "matrix=$(python3 -c "import json;print(json.dumps({'include': json.load(open('job/matrix.json'))}))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
