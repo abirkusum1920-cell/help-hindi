@@ -48,6 +48,8 @@ jobs:
         run: |
           git config user.name "help-hindi-bot"
           git config user.email "help-hindi-bot@users.noreply.github.com"
-          git fetch -q origin lab
-          git reset -q --soft origin/lab
+          # ফলাফল সরিয়ে রেখে সর্বশেষ lab শাখায় গিয়ে বসানো (পুরনো কোড দিয়ে নতুন কোড মুছে না যায়)
+          rm -rf /tmp/res && cp -r lab-out /tmp/res
+          git fetch -q origin lab && git checkout -q -f -B lab origin/lab
+          rm -rf lab-out && cp -r /tmp/res lab-out
           git add -f lab-out && git commit -qm "lab result [skip ci]" && git push -q origin HEAD:lab || echo "nothing to push"

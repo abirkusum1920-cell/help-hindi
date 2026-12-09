@@ -1,0 +1,145 @@
+name: "🎬 ভিডিও তৈরি"
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "short বা long"
+        default: "short"
+      topic:
+        description: "বিষয় (ফাঁকা রাখলে এজেন্ট নিজে বাছবে)"
+        default: ""
+  push:
+    branches: [lab]
+    paths: ["lab/make-request.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+      - name: স্ক্রিপ্ট, গবেষণা আর কণ্ঠ
+        id: p
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          KIND="${{ github.event.inputs.kind }}"; TOPIC="${{ github.event.inputs.topic }}"
+          if [ -f lab/make-request.json ] && [ "${{ github.event_name }}" = "push" ]; then
+            KIND=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('kind','short'))")
+            TOPIC=$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('topic',''))")
+          fi
+          python -m studio.make plan --kind "${KIND:-short}" --topic "$TOPIC" --job job
+          echo "matrix=$(python3 -c "import json;print(json.dumps({'include': json.load(open('job/matrix.json'))}))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: job
+          path: job
+          retention-days: 3
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 libxxf86vm1 libxfixes3 > /dev/null
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.2-v1
+      - uses: actions/cache@v4
+        with:
+          path: ~/rocketbox
+          key: rocketbox-v1
+      - name: Blender ও চরিত্র
+        run: |
+          bash render3d/install_blender.sh ~/blender
+          bash render3d/fetch_assets.sh ~/rocketbox
+      - uses: actions/download-artifact@v4
+        with:
+          name: job
+          path: job
+      - name: 3D রেন্ডার (দৃশ্য ${{ matrix.scene }}, ফ্রেম ${{ matrix.f0 }}–${{ matrix.f1 }})
+        run: |
+          xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -P render3d/scene.py -- \
+            ~/rocketbox job/shots/${{ matrix.scene }}.json frames/${{ matrix.scene }} ${{ matrix.f0 }} ${{ matrix.f1 }} 2>&1 \
+            | grep -v "^Fra:\|Rendering\|Synchron\|Updating\|Compiling" | tail -40
+          ls frames/${{ matrix.scene }} | wc -l
+          test -f frames/${{ matrix.scene }}/track_$(printf %05d ${{ matrix.f0 }}).json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.scene }}-${{ matrix.f0 }}
+          path: frames
+          retention-days: 2
+
+  assemble:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libharfbuzz0b > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: job
+          path: job
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/help-music
+          key: help-music-v1
+      - name: ভিডিও জোড়া
+        run: python -m studio.make assemble --job job --frames frames --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out
+          retention-days: 14
+      - name: পরীক্ষার ভিডিও রেখে দেওয়া (lab)
+        if: github.ref == 'refs/heads/lab'
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          git fetch -q origin lab && git checkout -q -f -B lab origin/lab
+          rm -rf lab-video && mkdir lab-video && cp out/video.mp4 out/thumb.jpg out/info.json out/script.json lab-video/
+          git add -f lab-video && git commit -qm "test video [skip ci]" && git push -q origin HEAD:lab || echo "nothing to push"
