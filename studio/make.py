@@ -252,7 +252,7 @@ def assemble(args):
             "music": used, "ai_synthetic": True, "made": meta["made"], "problems": meta.get("problems", []),
             "match_notes": meta.get("match_notes", []) + why, "visual_ok": visual_ok, "cards_from_check": len(bad)}
     dump(out / "info.json", info)
-    shutil.copy(job / "script.json", out / "script.json")
+    dump(out / "script.json", script)  # শেষ যাচাইয়ে বদলানো দৃশ্যসহ
     shutil.rmtree(work, ignore_errors=True)
     log(f"ভিডিও তৈরি: {video} ({total:.1f} সে.)")
     log(json.dumps(info, ensure_ascii=False, indent=1)[:2500])
