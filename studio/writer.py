@@ -104,11 +104,21 @@ def wikipedia(terms, per_term=2, chars=4000):
     import requests
     api = "https://en.wikipedia.org/w/api.php"
     texts, sources, seen = [], [], set()
+    bad = re.compile(r"\b(film|song|album|character|novel|video game|band|TV series|season|episode|comics?)\b", re.I)
     for term in terms:
         try:
+            # আগে ঠিক ওই নামের নিবন্ধ; না পেলে খোঁজ — আর খোঁজে শব্দ মিলতে হবে (যেমন 'Lightning McQueen' বাদ)
             r = requests.get(api, headers=UA, timeout=30, params={
-                "action": "query", "list": "search", "srsearch": term, "srlimit": per_term, "format": "json"})
-            titles = [x["title"] for x in r.json().get("query", {}).get("search", []) if x["title"] not in seen]
+                "action": "query", "titles": term, "redirects": 1, "format": "json"})
+            pages = r.json().get("query", {}).get("pages", {})
+            titles = [pg["title"] for k, pg in pages.items() if not k.startswith("-") and pg.get("title") not in seen]
+            if not titles:
+                r = requests.get(api, headers=UA, timeout=30, params={
+                    "action": "query", "list": "search", "srsearch": term, "srlimit": 5, "format": "json"})
+                words = {w.lower() for w in re.findall(r"[A-Za-z]{4,}", term)}
+                cand = r.json().get("query", {}).get("search", [])
+                titles = [x["title"] for x in cand if x["title"] not in seen and not bad.search(x["title"] + " " + x.get("snippet", ""))
+                          and len(words & {w.lower() for w in re.findall(r"[A-Za-z]{4,}", x["title"])}) >= max(1, len(words) // 2)][:per_term]
             if not titles:
                 continue
             r = requests.get(api, headers=UA, timeout=30, params={
@@ -280,8 +290,34 @@ Return JSON only: {{"problems": ["what you fixed, in Bengali"], "script": <the f
     return fixed, out.get("problems", [])
 
 
+_ODD = re.compile(r"[^\u0900-\u097F\u0020-\u007E\u00B0\u00D7\u2013\u2014\u2018\u2019\u201C\u201D\u2026\u20B9]")
+
+
+def plain(t):
+    """ফন্টে নেই এমন চিহ্ন (❌ ✅ ইমোজি ইত্যাদি) বাদ — ছবিতে ফাঁকা বাক্স দেখায়"""
+    return re.sub(r"\s+", " ", _ODD.sub("", str(t or ""))).strip()
+
+
+def _plain_all(o):
+    if isinstance(o, str):
+        return plain(o)
+    if isinstance(o, list):
+        return [_plain_all(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _plain_all(v) for k, v in o.items()}
+    return o
+
+
 def clean(script, kind):
     """মডেল ভুল শব্দ দিলে নিরাপদ মানে বদলানো, যাতে রেন্ডার কখনো না আটকায়।"""
+    for sc in script.get("scenes", []):
+        for k in ("narration", "on_screen"):
+            sc[k] = plain(sc.get(k, ""))
+        if isinstance(sc.get("card"), dict):
+            sc["card"] = _plain_all(sc["card"])
+        if isinstance((sc.get("shot") or {}).get("labels"), list):
+            sc["shot"]["labels"] = [_plain_all(lb) for lb in sc["shot"]["labels"] if isinstance(lb, dict)]
+    script["thumbnail_text"] = plain(script.get("thumbnail_text", ""))
     for i, sc in enumerate(script.get("scenes", [])):
         sc["narration"] = re.sub(r"\s+", " ", str(sc.get("narration", ""))).strip()
         if sc.get("visual") not in ("3d", "card"):

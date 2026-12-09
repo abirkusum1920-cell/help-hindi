@@ -249,8 +249,9 @@ def build_set():
             for i in range(6):
                 tree(random.uniform(-25, 25), random.uniform(12, 30))
         if s == "storm_field":
-            sky((0.12, 0.14, 0.2), (0.3, 0.32, 0.38), 0.35, mixf=0.9)
-            sun(0.8, 40, 20, (0.7, 0.75, 0.9))
+            sky((0.16, 0.18, 0.24), (0.3, 0.32, 0.38), 0.55, mixf=0.85)
+            sun(2.2, 40, 20, (0.75, 0.8, 0.95))
+            sun(0.9, 25, 200, (0.6, 0.65, 0.8))  # পেছন থেকে হালকা আলো — মেঘলা দিনেও মুখ দেখা যায়
         else:
             sky()
             sun(3.2, 50, 25)
@@ -676,7 +677,7 @@ scene.view_settings.look = "AgX - Punchy"
 if "night" in EFFECTS or SET == "night_road":
     scene.view_settings.exposure = 0.2
 elif SET == "storm_field":
-    scene.view_settings.exposure = -0.2
+    scene.view_settings.exposure = 0.0
 elif SET not in ("room", "kitchen", "studio"):
     scene.view_settings.exposure = -0.35  # খোলা আকাশে রং যাতে ফ্যাকাশে না হয়
 

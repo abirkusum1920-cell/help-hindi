@@ -1,1 +1,0 @@
-{"res": [1280, 720], "fps": 24, "frames": 40, "seed": 28, "set": "night_road", "hero": {"char": "Male_Adult_10", "anim": "walk_slow", "sink": [0, 0], "lean": [0, 0]}, "props": [], "effects": [], "camera": {"shot": "medium", "move": "static", "side": -25}, "labels": [{"bone": "head"}]}

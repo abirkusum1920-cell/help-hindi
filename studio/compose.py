@@ -224,19 +224,31 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
                                fill=WHITE)
                 k += 1
     elif st == "compare":
-        f1, f2 = font(120 if vertical else 110), font(52 if vertical else 44, bold=False)
         cols = [(card.get("left", ""), card.get("left_label", ""), RED), (card.get("right", ""), card.get("right_label", ""), GREEN)]
+        bw = W * 0.42
+        bh = H * (0.3 if vertical else 0.52)
+        cy = H * (0.48 if vertical else 0.52)
+        f2 = font(50 if vertical else 42, bold=False)
         for i, (v, lbl, col) in enumerate(cols):
             if not appear(i, 2):
                 continue
-            cx = W * (0.28 + 0.44 * i)
-            cy = H * (0.47 if vertical else 0.5)
-            d.rounded_rectangle([cx - W * 0.2, cy - H * 0.12, cx + W * 0.2, cy + H * 0.12], radius=30, fill=pal["card"],
+            cx = W * (0.265 + 0.47 * i)
+            d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], radius=30, fill=pal["card"],
                                 outline=col, width=6)
-            outlined(d, (cx, cy - H * 0.03), v, f1, fill=col, stroke=5)
-            for j, ln in enumerate(wrap(d, lbl, f2, W * 0.36)[:2]):
-                d.text((cx, cy + H * 0.05 + j * 56), ln, font=f2, fill=WHITE, anchor="mm")
-        outlined(d, (W / 2, H * (0.47 if vertical else 0.5)), "VS", font(70), fill=pal["accent"], stroke=5)
+            # মান: বাক্সে না ধরলে অক্ষর ছোট করে, দরকারে দুই লাইনে
+            for size in (110, 96, 84, 72, 62, 54, 48):
+                fv = font(size)
+                lines = wrap(d, str(v), fv, bw - 60)
+                if len(lines) <= 2 and all(text_size(d, ln, fv)[0] <= bw - 60 for ln in lines):
+                    break
+            lines = lines[:2]
+            vy = cy - bh * 0.18 - (len(lines) - 1) * size * 0.55
+            for j, ln in enumerate(lines):
+                outlined(d, (cx, vy + j * size * 1.1), ln, fv, fill=col, stroke=5)
+            for j, ln in enumerate(wrap(d, str(lbl), f2, bw - 50)[:3]):
+                d.text((cx, cy + bh * 0.14 + j * (f2.size * 1.25)), ln, font=f2, fill=WHITE, anchor="mm")
+        d.ellipse([W / 2 - 50, cy - 50, W / 2 + 50, cy + 50], fill=pal["accent"], outline=BLACK, width=4)
+        d.text((W / 2, cy + 2), "VS", font=font(52), fill=BLACK, anchor="mm")
     elif st == "steps":
         steps = card.get("steps", [])[:5]
         f = font(66 if vertical else 54)
