@@ -1,5 +1,5 @@
 {
- "time": "2026-12-09 12:33",
+ "time": "2026-12-09 12:37",
  "text_models": [
   "gemini-2.5-flash",
   "gemini-2.5-flash-lite",
@@ -21,6 +21,7 @@
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts"
  ],
- "ok": false,
- "error": "TimeoutError('The read operation timed out')"
+ "text_model_used": "gemini-flash-lite-latest",
+ "sample_hindi": "**बाढ़ आने पर सबसे पहले तुरंत सुरक्षित और ऊंचे स्थान पर जाएं।**",
+ "ok": true
 }
