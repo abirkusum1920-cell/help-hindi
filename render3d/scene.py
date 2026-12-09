@@ -206,18 +206,18 @@ def build_set():
     s = SET
     if s == "quicksand":
         ground(noise_mat("sand", (0.3, 0.2, 0.1), (0.5, 0.36, 0.2), 35))
-        add("circle", (0, 0, 0.004), material=noise_mat("wet", (0.07, 0.045, 0.025), (0.16, 0.11, 0.06), 9,
-                                                        rough=0.22, bump=0.4), vertices=64, radius=2.4, fill_type="NGON")
+        add("circle", (0, 0, 0.004), material=noise_mat("wet", (0.09, 0.06, 0.035), (0.2, 0.14, 0.08), 6,
+                                                        rough=0.55, bump=0.12), vertices=64, radius=2.4, fill_type="NGON")
         for i in range(10):  # কাদার ছোট ছোট গোল দাগ
             a = random.uniform(0, 6.28)
             r = random.uniform(1.0, 2.2)
-            add("circle", (math.cos(a) * r, math.sin(a) * r, 0.006), material=mat("mudspot", (0.05, 0.035, 0.02), rough=0.15),
+            add("circle", (math.cos(a) * r, math.sin(a) * r, 0.006), material=mat("mudspot", (0.06, 0.04, 0.022), rough=0.4),
                 vertices=16, radius=random.uniform(0.08, 0.25), fill_type="NGON")
         for i in range(14):
             a = random.uniform(0, 6.28)
             r = random.uniform(4, 14)
             add("ico_sphere", (math.cos(a) * r, math.sin(a) * r, 0.1), (random.uniform(.2, .6),) * 3,
-                material=mat("rock", (0.4, 0.36, 0.3)), subdivisions=1)
+                material=noise_mat("rock", (0.12, 0.1, 0.08), (0.26, 0.22, 0.18), 12, bump=0.3), subdivisions=2)
         for i in range(9):
             add("uv_sphere", (random.uniform(-70, 70), random.uniform(45, 90), -9), (random.uniform(18, 30), 12, 11),
                 material=noise_mat("dune", (0.42, 0.29, 0.15), (0.58, 0.42, 0.24), 4, bump=0))
@@ -537,7 +537,7 @@ def build_props(hero_rig):
         elif p == "rocks":
             for i in range(6):
                 add("ico_sphere", (hx + random.uniform(-3, 3), hy + random.uniform(1, 4), 0.15), (0.3,) * 3,
-                    material=mat("rock", (0.4, 0.37, 0.33)), subdivisions=1)
+                    material=noise_mat("rock", (0.12, 0.1, 0.08), (0.26, 0.22, 0.18), 12, bump=0.3), subdivisions=2)
         elif p == "tree":
             tree(hx + 2.5, hy + 2.0, 5)
         elif p == "sign_danger":
