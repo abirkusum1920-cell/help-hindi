@@ -1,0 +1,37 @@
+name: "🙈 ভিডিও Private করা"
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "ভিডিওর ID (যেমন vwxGMJ4gZJk)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Private করা
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VID: ${{ github.event.inputs.video_id }}
+        run: |
+          python - <<'PY'
+          import os
+          from studio import youtube
+          vid = os.environ["VID"].strip()
+          youtube.make_private(vid)
+          st = (youtube.video_status(vid) or {}).get("status", {})
+          print(f"ভিডিও {vid}: এখন {st.get('privacyStatus')}, নির্ধারিত প্রকাশ: {st.get('publishAt') or 'নেই'}")
+          PY
