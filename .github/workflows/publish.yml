@@ -12,6 +12,12 @@ on:
       privacy:
         description: "private / unlisted / public"
         default: "private"
+      publish_at:
+        description: "প্রকাশের সময় (যেমন 2026-12-10T19:00:00+05:30), ফাঁকা = এখনই"
+        default: ""
+      replace:
+        description: "যে ভিডিওর বদলে তোলা হচ্ছে তার ID (ফাঁকা = কিছু নয়)"
+        default: ""
 
 permissions:
   contents: write
@@ -42,7 +48,8 @@ jobs:
           else
             echo "run=${{ github.event.inputs.run_id }}" >> "$GITHUB_OUTPUT"
             echo "privacy=${{ github.event.inputs.privacy }}" >> "$GITHUB_OUTPUT"
-            echo "at=" >> "$GITHUB_OUTPUT"
+            echo "at=${{ github.event.inputs.publish_at }}" >> "$GITHUB_OUTPUT"
+            echo "replace=${{ github.event.inputs.replace }}" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/download-artifact@v4
         with:
@@ -57,13 +64,16 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ steps.req.outputs.privacy }}
           YT_PUBLISH_AT: ${{ steps.req.outputs.at }}
+          YT_REPLACE: ${{ steps.req.outputs.replace }}
         run: python -m studio.publish out
       - name: খাতা রেখে দেওয়া
         if: always()
         run: |
           git config user.name "help-hindi-bot"
           git config user.email "help-hindi-bot@users.noreply.github.com"
-          rm -rf /tmp/st && cp -r state /tmp/st && cp out/youtube.json /tmp/st/last-youtube.json 2>/dev/null || true
+          rm -rf /tmp/st && mkdir /tmp/st
+          for f in videos.json used_topics.json pending_comments.json playlists.json; do
+            [ -f state/$f ] && cp state/$f /tmp/st/; done
           git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
-          cp -r /tmp/st/. state/
+          cp /tmp/st/* state/ 2>/dev/null || true
           git add state && git commit -qm "YouTube: নতুন ভিডিও [skip ci]" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || echo "nothing to push"
