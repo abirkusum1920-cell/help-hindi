@@ -1,0 +1,12 @@
+{
+ "video_id": "Pm57LheZZOs",
+ "url": "https://youtu.be/Pm57LheZZOs",
+ "asked_privacy": "private",
+ "publish_at": null,
+ "thumbnail": "ok",
+ "playlist": "https://www.youtube.com/playlist?list=PLaX8WyTYahiA",
+ "first_comment": "হয়নি: কমেন্ট পোস্ট ব্যর্থ (403): {\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"The comment thread could not be created due to insufficient permissions. The request might not be properly authorized.\",\n    \"errors\": [\n      {\n        \"message\": \"The comment thread could not be created due to insuff",
+ "actual_privacy": "private",
+ "upload_status": "processed",
+ "reject_reason": null
+}
