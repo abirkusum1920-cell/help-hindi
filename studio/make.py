@@ -204,6 +204,7 @@ def assemble(args):
     script = json.loads((job / "script.json").read_text(encoding="utf-8"))
     meta = json.loads((job / "meta.json").read_text(encoding="utf-8"))
     kind = meta["kind"]
+    script = writer.clean(script, kind)  # কার্ডের ফাঁকা অংশ ইত্যাদি ঠিক করা
     scenes = script["scenes"]
     audio = [(job / "voice" / sc["audio"], sc["dur"]) for sc in scenes]
     dirs = []
