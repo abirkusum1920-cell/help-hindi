@@ -1,0 +1,56 @@
+name: "🧠 শেখা ও শিরোনাম বদল"
+
+# রোজ সকাল ৯টায়: কম-দেখা ভিডিওর শিরোনাম একবার বদল।  রবিবার সকাল ৯:৩০-এ: সাপ্তাহিক হিসাব আর শিক্ষা।
+on:
+  schedule:
+    - cron: "30 3 * * *"
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "weekly বা titles"
+        default: "weekly"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: হিসাব আর শিক্ষা
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QUOTA_FILE: state/quota-insights.json
+        run: |
+          WHAT="${{ github.event.inputs.what }}"
+          if [ -z "$WHAT" ]; then
+            if [ "${{ github.event.schedule }}" = "0 4 * * 0" ]; then WHAT=weekly; else WHAT=titles; fi
+          fi
+          python -m studio.insights "$WHAT"
+      - name: খাতা রেখে দেওয়া
+        if: always()
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          rm -rf /tmp/st && mkdir /tmp/st
+          for f in insights.json title_changes.json; do [ -f state/$f ] && cp state/$f /tmp/st/; done
+          cp knowledge/lessons.md /tmp/lessons.md
+          git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+          cp /tmp/st/* state/ 2>/dev/null || true
+          cp /tmp/lessons.md knowledge/lessons.md
+          git add state knowledge && git commit -qm "সাপ্তাহিক শিক্ষা / শিরোনাম [skip ci]" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || echo "nothing to push"

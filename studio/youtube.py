@@ -117,6 +117,20 @@ def make_private(video_id):
                                                                 "containsSyntheticMedia": True}}), "Private করা")
 
 
+def update_title(video_id, new_title):
+    """শিরোনাম বদল (বাকি snippet যেমন আছে তেমন রেখে)"""
+    v = video_status(video_id)
+    if not v:
+        raise YTError("ভিডিও পাওয়া যায়নি")
+    sn = v["snippet"]
+    body = {"id": video_id, "snippet": {"title": new_title.strip()[:100], "description": sn.get("description", ""),
+                                        "tags": sn.get("tags", []), "categoryId": sn.get("categoryId", "27"),
+                                        "defaultLanguage": sn.get("defaultLanguage", "hi"),
+                                        "defaultAudioLanguage": sn.get("defaultAudioLanguage", "hi")}}
+    return _check(requests.put(f"{API}/videos", params={"part": "snippet"}, timeout=30,
+                               headers=_h({"Content-Type": "application/json"}), json=body), "শিরোনাম বদল")
+
+
 def set_thumbnail(video_id, jpg_path):
     with open(jpg_path, "rb") as f:
         r = requests.post(f"{UPLOAD}/thumbnails/set", params={"videoId": video_id}, timeout=120,
@@ -199,8 +213,10 @@ def post_comment(video_id, text):
 
 
 def analytics(start, end, metrics="views,estimatedMinutesWatched,averageViewDuration,subscribersGained,likes,comments",
-              dimensions=None, sort=None, max_results=None):
+              dimensions=None, sort=None, max_results=None, filters=None):
     p = {"ids": "channel==MINE", "startDate": start, "endDate": end, "metrics": metrics}
+    if filters:
+        p["filters"] = filters
     if dimensions:
         p["dimensions"] = dimensions
     if sort:
