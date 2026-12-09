@@ -121,7 +121,24 @@ def main():
     summary(f"### 💬 কমেন্ট: {replied}টার উত্তর, {skipped}টা বাদ\n" + "\n".join(log))
 
 
+def test():
+    """কিছু পোস্ট না করে নমুনা কমেন্টে উত্তর কেমন হয় দেখা"""
+    samples = ["बहुत बढ़िया जानकारी भाई, बिजली गिरने पर क्या पेड़ के नीचे खड़े हो सकते हैं?",
+               "मेरे भाई को अभी साँप ने काटा है क्या करूँ??",
+               "सर बुखार में कौन सी दवा लूं और कितनी?",
+               "Subscribe my channel for free iPhone www.spam.xyz",
+               "দারুণ ভিডিও, বাংলায়ও বানান"]
+    for text in samples:
+        out, _ = gemini.generate(PROMPT.format(title="आसमानी बिजली से कैसे बचें", author="Viewer", text=text,
+                                               next_line=""), json_mode=True, temperature=0.5)
+        summary(f"- **{text}**\n  → {json.dumps(gemini.parse_json(out), ensure_ascii=False)}")
+
+
 if __name__ == "__main__":
+    import sys
+    if "--test" in sys.argv:
+        test()
+        raise SystemExit(0)
     try:
         main()
     except youtube.YTError as e:

@@ -6,6 +6,10 @@ on:
     - cron: "20 */3 * * *"
     - cron: "40 13 * * *"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "1 = শুধু নমুনা কমেন্টে উত্তর দেখা (কিছু পোস্ট হবে না)"
+        default: "0"
 
 permissions:
   contents: write
@@ -35,7 +39,7 @@ jobs:
           GEMINI_MODELS: "gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-3.1-flash-lite,gemini-2.5-flash-lite"
           QUOTA_FILE: state/quota-comments.json
           MAX_REPLIES: "15"
-        run: python -m studio.comments
+        run: python -m studio.comments ${{ github.event.inputs.test == '1' && '--test' || '' }}
       - name: খাতা রেখে দেওয়া
         if: always()
         run: |
