@@ -13,10 +13,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-HERE = Path(__file__).resolve().parent.parent
-FONT_DIRS = [str(HERE / "assets/fonts"), "/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/truetype/freefont"]
-BOLD_CANDS = ["Poppins-Bold.ttf", "NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari-ExtraBold.ttf", "FreeSansBold.ttf"]
-REG_CANDS = ["Poppins-Medium.ttf", "NotoSansDevanagari-SemiBold.ttf", "NotoSansDevanagari-Medium.ttf", "NotoSansDevanagari-Regular.ttf",
+FONT_DIRS = ["/usr/share/fonts/truetype/noto", "/usr/share/fonts/opentype/noto", "/usr/share/fonts/truetype/freefont"]
+BOLD_CANDS = ["NotoSansDevanagari-Bold.ttf", "NotoSansDevanagari-ExtraBold.ttf", "FreeSansBold.ttf"]
+REG_CANDS = ["NotoSansDevanagari-SemiBold.ttf", "NotoSansDevanagari-Medium.ttf", "NotoSansDevanagari-Regular.ttf",
              "FreeSansBold.ttf"]
 
 
@@ -29,10 +28,6 @@ def _find(cands):
     raise FileNotFoundError("Devanagari ফন্ট পাওয়া গেল না (fonts-noto-core বসান)")
 
 
-from PIL import features as _feat  # noqa: E402
-
-if not _feat.check("raqm"):
-    raise RuntimeError("Pillow-এ raqm নেই — হিন্দি মাত্রা ভুল জায়গায় বসবে (libfribidi0 বসান)")
 BOLD = _find(BOLD_CANDS)
 REG = _find(REG_CANDS)
 _fc = {}
@@ -129,16 +124,14 @@ def headline(img, txt, mark, W, H, t, vertical):
                 d.line([(W / 2 - w / 2 + r * .6, yy), (W / 2 + w / 2 + r * .6, yy)], fill=RED, width=max(6, size // 10))
 
 
-def subtitle(img, txt, W, H, vertical, low=False):
+def subtitle(img, txt, W, H, vertical):
     if not txt:
         return
     d = ImageDraw.Draw(img)
-    size = (84 if low else 96) if vertical else 66
+    size = 96 if vertical else 70
     f = font(size)
     lines = wrap(d, txt, f, W * 0.86)[:2]
-    y0 = H * ((0.86 if low else 0.66) if vertical else (0.88 if low else 0.84))
-    if len(lines) > 1 and low:
-        y0 -= size * 0.6
+    y0 = H * (0.66 if vertical else 0.84)
     for i, ln in enumerate(lines):
         has_num = bool(re.search(r"[0-9०-९]", ln))
         outlined(d, (W / 2, y0 + i * size * 1.2), ln, f, fill=(YELLOW if has_num else WHITE), stroke=max(7, size // 10))
@@ -171,19 +164,6 @@ def tag(img, txt, W, H):
 
 
 # ------------------------------------------------------------------ তথ্য-কার্ড
-def _wm():
-    p = HERE / "assets/brand/help-logo.png"
-    if not p.exists():
-        return None
-    im = Image.open(p).convert("RGBA")
-    a = im.getchannel("A").point(lambda v: int(v * 0.07))
-    im.putalpha(a)
-    return im
-
-
-WM = _wm()
-
-
 def gradient(W, H, c1, c2):
     g = Image.new("RGB", (1, 256))
     for i in range(256):
@@ -204,9 +184,9 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
     appear = lambda k, n: t >= min(dur * 0.7, 0.35 + k * max(0.35, dur * 0.6 / max(1, n)))  # noqa: E731
     if st == "do_dont":
         dos, donts = card.get("do", [])[:3], card.get("dont", [])[:3]
-        f = font(62 if vertical else 50, bold=True)
+        f = font(58 if vertical else 48, bold=True)
         if vertical:
-            boxes = [(GREEN, "करें", dos, "tip", H * 0.26), (RED, "न करें", donts, "myth", H * 0.52)]
+            boxes = [(GREEN, "करें", dos, "tip", H * 0.3), (RED, "न करें", donts, "myth", H * 0.58)]
             bw = W * 0.86
         else:
             boxes = [(GREEN, "करें", dos, "tip", H * 0.27), (RED, "न करें", donts, "myth", H * 0.27)]
@@ -215,7 +195,7 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
         k = 0
         for bi, (col, head, items, kind, y) in enumerate(boxes):
             x0 = (W - bw) / 2 if vertical else (W * 0.06 if bi == 0 else W * 0.52)
-            hgt = H * (0.235 if vertical else 0.55)
+            hgt = H * (0.25 if vertical else 0.6)
             d.rounded_rectangle([x0, y, x0 + bw, y + hgt], radius=30, fill=pal["card"], outline=col, width=6)
             icon(d, x0 + 60, y + 60, 34, kind)
             d.text((x0 + 112, y + 60), head, font=font(56), fill=col, anchor="lm")
@@ -241,9 +221,9 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
         outlined(d, (W / 2, H * (0.47 if vertical else 0.5)), "VS", font(70), fill=pal["accent"], stroke=5)
     elif st == "steps":
         steps = card.get("steps", [])[:5]
-        f = font(66 if vertical else 54)
-        y = H * (0.3 if vertical else 0.3)
-        gap = (H * (0.46 if vertical else 0.5)) / max(1, len(steps))
+        f = font(60 if vertical else 50)
+        y = H * (0.3 if vertical else 0.28)
+        gap = (H * (0.5 if vertical else 0.6)) / max(1, len(steps))
         for i, s in enumerate(steps):
             if not appear(i, len(steps)):
                 continue
@@ -256,17 +236,12 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
         num = card.get("number", "")
         s = min(1.0, t / 0.35)
         f1 = font(int((300 if vertical else 260) * (0.6 + 0.4 * s)))
-        outlined(d, (W / 2, H * (0.42 if vertical else 0.44)), num, f1, fill=pal["accent"], stroke=10)
-        f2 = font(64 if vertical else 54, bold=False)
+        outlined(d, (W / 2, H * (0.46 if vertical else 0.48)), num, f1, fill=pal["accent"], stroke=10)
+        f2 = font(60 if vertical else 52, bold=False)
         for j, ln in enumerate(wrap(d, card.get("line", ""), f2, W * 0.8)[:3]):
-            d.text((W / 2, H * (0.58 if vertical else 0.64) + j * 76), ln, font=f2, fill=WHITE, anchor="mm")
-    if mark in ("tip", "myth", "warn") and title:
-        tw = text_size(d, title, font(80 if vertical else 66))[0]
-        icon(d, W / 2 - tw / 2 - 60, ty, 38, mark)
-    # হালকা লোগো-জলছাপ, যাতে কার্ড ফাঁকা না লাগে
-    if WM is not None:
-        wm = WM.resize((int(W * 0.5), int(W * 0.5)))
-        img.paste(wm, (int(W * 0.62), int(H - W * 0.38)), wm)
+            d.text((W / 2, H * (0.62 if vertical else 0.7) + j * 72), ln, font=f2, fill=WHITE, anchor="mm")
+    if mark in ("tip", "myth", "warn"):
+        icon(d, W - 90, 90 if not vertical else H * 0.11, 46, mark)
     return img
 
 
@@ -315,7 +290,7 @@ def scene_frames(sc, frames_dir, track, W, H, fps, n, pal, vertical, tag_text):
         if sc.get("visual") == "3d":
             headline(img, sc.get("on_screen", ""), sc.get("mark", ""), W, H, t, vertical)
         cur = next((g for a, b, g in subs if a <= t < b), "")
-        subtitle(img, cur, W, H, vertical, low=sc.get("visual") != "3d")
+        subtitle(img, cur, W, H, vertical)
         yield img
 
 
