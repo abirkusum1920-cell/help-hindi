@@ -1,0 +1,53 @@
+name: "🧪 3D পরীক্ষাগার"
+
+on:
+  push:
+    branches: [lab]
+    paths: ["render3d/**", "lab/**", ".github/workflows/lab.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libxi6 libxkbcommon0 libsm6 libxrender1 libgl1 libegl1 libxxf86vm1 libxfixes3 ffmpeg > /dev/null
+          nproc; free -g | head -2
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.2-v1
+      - uses: actions/cache@v4
+        with:
+          path: ~/rocketbox
+          key: rocketbox-v1
+      - name: Blender
+        run: bash render3d/install_blender.sh ~/blender
+      - name: চরিত্র ও অ্যানিমেশন
+        run: bash render3d/fetch_assets.sh ~/rocketbox
+      - name: পরীক্ষা চালানো
+        run: |
+          mkdir -p lab-out
+          if [ -f lab/run.sh ]; then bash lab/run.sh 2>&1 | tail -150; else
+            ( ~/blender/blender -b -P render3d/probe.py -- ~/rocketbox lab-out CYCLES 2>&1 | grep -v "^Fra:" | tail -60 ) || true
+            ( xvfb-run -a -s "-screen 0 1280x1024x24" ~/blender/blender -b -P render3d/probe.py -- ~/rocketbox lab-out EEVEE 2>&1 | grep -v "^Fra:" | tail -40 ) || true
+          fi
+      - name: ফলাফল রেখে দেওয়া
+        if: always()
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          git fetch -q origin lab
+          git reset -q --soft origin/lab
+          git add -f lab-out && git commit -qm "lab result [skip ci]" && git push -q origin HEAD:lab || echo "nothing to push"
