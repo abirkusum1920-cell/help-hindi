@@ -1,0 +1,25 @@
+name: "🔑 YouTube চাবি পরীক্ষা"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: চাবি কোন চ্যানেল খোলে
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/yt_check.py
+      - name: ফলাফল রেখে দেওয়া
+        if: always()
+        run: |
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          git add state/yt-check.json && git commit -m "YouTube চাবি পরীক্ষার ফল" && git push || true
