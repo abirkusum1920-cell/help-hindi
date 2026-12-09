@@ -102,6 +102,20 @@ def main(folder):
         tags = ["Shorts"] + tags
     tags = BASE_TAGS + tags
 
+    # আগের (ভুল থাকা) সংস্করণ বদলানো: তার প্রকাশ বাতিল করে Private, খাতা থেকে বাদ
+    old = (os.environ.get("YT_REPLACE") or "").strip()
+    if old:
+        youtube.make_private(old)
+        p = config.STATE / "videos.json"
+        try:
+            vids = [x for x in json.loads(p.read_text(encoding="utf-8")) if x.get("video_id") != old]
+            p.write_text(json.dumps(vids, ensure_ascii=False, indent=1), encoding="utf-8")
+            q = [x for x in json.loads(PENDING.read_text(encoding="utf-8")) if x.get("video_id") != old]
+            PENDING.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+        summary(f"↩️ পুরনো সংস্করণ {old}: প্রকাশ বাতিল, Private রাখা হল")
+
     # ১) ভিডিও (AI দিয়ে তৈরি দৃশ্য — YouTube-কে জানানো হয়)
     v = youtube.upload(d / "video.mp4", title, desc, tags, privacy=privacy, ai_synthetic=True,
                        publish_at=publish_at, category_id="27")

@@ -627,6 +627,7 @@ def build_camera(hero_rig, hero_arm):
     con.up_axis = "UP_Y"
 
     def place(d, ang, z, f):
+        z = max(z, 0.5)  # ক্যামেরা কখনো মাটি/জলের নিচে নয়
         cam.location = (pel.x + math.sin(ang) * d, pel.y - math.cos(ang) * d, z)
         cam.keyframe_insert("location", frame=f)
 

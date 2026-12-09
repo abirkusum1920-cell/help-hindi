@@ -265,7 +265,10 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
     else:  # big_number
         num = card.get("number", "")
         s = min(1.0, t / 0.35)
-        f1 = font(int((300 if vertical else 260) * (0.6 + 0.4 * s)))
+        base = 300 if vertical else 260
+        while base > 90 and text_size(d, num, font(base))[0] > W * 0.86:  # লম্বা সংখ্যা/লেখা পর্দায় ধরানো
+            base -= 10
+        f1 = font(int(base * (0.6 + 0.4 * s)))
         outlined(d, (W / 2, H * (0.42 if vertical else 0.44)), num, f1, fill=pal["accent"], stroke=10)
         f2 = font(64 if vertical else 54, bold=False)
         for j, ln in enumerate(wrap(d, card.get("line", ""), f2, W * 0.8)[:3]):

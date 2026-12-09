@@ -109,6 +109,14 @@ def upload(video_path, title, description, tags, *, privacy="private", ai_synthe
     raise YTError("আপলোড বারবার ব্যর্থ (সার্ভার সমস্যা)")
 
 
+def make_private(video_id):
+    """নির্ধারিত প্রকাশ বাতিল করে ভিডিও Private রাখা (মুছে ফেলা নয়)"""
+    return _check(requests.put(f"{API}/videos", params={"part": "status"}, timeout=30,
+                               headers=_h({"Content-Type": "application/json"}),
+                               json={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                                                "containsSyntheticMedia": True}}), "Private করা")
+
+
 def set_thumbnail(video_id, jpg_path):
     with open(jpg_path, "rb") as f:
         r = requests.post(f"{UPLOAD}/thumbnails/set", params={"videoId": video_id}, timeout=120,
