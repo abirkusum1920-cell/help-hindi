@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, writer
+from . import config, match, writer
 
 IST = ZoneInfo("Asia/Kolkata")
 PAD = 0.18           # দৃশ্যের শেষে বিরতি (compose.py-র সঙ্গে মিল রাখতে হবে)
@@ -72,6 +72,18 @@ def plan(args):
 
     topic, cat = writer.pick_topic(kind, args.topic or "", args.category or "")
     log(f"বিষয়: {topic}  ({cat})")
+    match_notes = []
+    if args.topic_from != "user":
+        # আগের পর্বে কথা দেওয়া বা এজেন্টের বাছা বিষয় — 3D-তে দেখানো না গেলে অন্য বিষয়
+        for attempt in range(3):
+            ok, why = match.showable(topic)
+            log(f"  [দেখানো যাবে?] {'হ্যাঁ' if ok else 'না'} — {why}")
+            if ok:
+                break
+            match_notes.append(f"বিষয় বাদ: \"{topic}\" — 3D-তে দেখানো যায় না ({why})")
+            writer.remember_topic(topic)  # আবার যাতে না আসে
+            topic, cat = writer.pick_topic(kind)
+            log(f"নতুন বিষয়: {topic}  ({cat})")
     notes, sources = writer.research(topic)
     log(f"গবেষণা: {len(notes)} অক্ষর, {len(sources)}টা সূত্র")
     script = writer.write_script(topic, cat, kind, notes)
@@ -79,6 +91,11 @@ def plan(args):
     for p in problems:
         log("  [যাচাই]", p)
     script = writer.clean(script, kind)
+    script, changes = match.plan_check(script, writer.vocab())
+    script = writer.clean(script, kind)
+    match_notes += changes
+    for c in changes:
+        log("  [কথা-ছবি মিল]", c)
     if not any("112" in s.get("narration", "") for s in script["scenes"]):
         # ১১২ নম্বর না থাকলে শেষ তথ্য-দৃশ্যের সঙ্গে জোড়া
         script["scenes"][-1]["narration"] += " " + config.EMERGENCY_LINE
@@ -98,6 +115,7 @@ def plan(args):
         sc["audio"] = Path(files[i]).name
         sc["dur"] = round(durs[i], 3)
     meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources, "problems": problems,
+            "match_notes": match_notes,
             "voice": tts.LAST_VOICE, "total_sec": round(total, 1), "made": datetime.now(IST).isoformat(timespec="minutes"),
             "seed": random.randint(0, 10 ** 6)}
     dump(job / "meta.json", meta)
@@ -201,6 +219,19 @@ def assemble(args):
     music, used = music_library.build(moods, durs, work / "music.m4a", 1 if kind == "short" else 4)
     video = out / "video.mp4"
     starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=meta["seed"])
+    # শেষ যাচাই: তৈরি ছবি দেখে কথার সঙ্গে মিল — না মিললে সেই দৃশ্য কার্ড করে আবার জোড়া
+    n3d = sum(1 for s, d in zip(script["scenes"], dirs) if d and not s.get("is_end"))
+    bad, ran, why = match.frame_check(script, dirs)
+    for w in why:
+        log("  [ছবি যাচাই]", w)
+    visual_ok = None if not ran else (len(bad) <= max(1, n3d // 2))
+    if bad:
+        for i, card in bad.items():
+            script["scenes"][i].update({"visual": "card", "card": card, "locked_card": True})
+            dirs[i] = None
+        script = writer.clean(script, kind)
+        log(f"  {len(bad)}টা দৃশ্য কার্ডে বদলে আবার জোড়া হচ্ছে")
+        starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=meta["seed"])
     # থাম্বনেইল: প্রথম 3D দৃশ্যের মাঝের ফ্রেম
     first3d = next((d for d in dirs if d), None)
     fr = sorted(first3d.glob("f*.jpg")) if first3d else []
@@ -218,7 +249,8 @@ def assemble(args):
             "tags": seo.get("tags", [])[:15], "first_comment": script.get("first_comment", ""),
             "series": script.get("series", ""), "next_topic": script.get("next_topic", ""),
             "hook": scenes[0]["narration"][:80], "duration": round(total, 1), "voice": meta.get("voice"),
-            "music": used, "ai_synthetic": True, "made": meta["made"], "problems": meta.get("problems", [])}
+            "music": used, "ai_synthetic": True, "made": meta["made"], "problems": meta.get("problems", []),
+            "match_notes": meta.get("match_notes", []) + why, "visual_ok": visual_ok, "cards_from_check": len(bad)}
     dump(out / "info.json", info)
     shutil.copy(job / "script.json", out / "script.json")
     shutil.rmtree(work, ignore_errors=True)
@@ -231,6 +263,7 @@ def main():
     ap.add_argument("stage", choices=["plan", "reshot", "assemble"])
     ap.add_argument("--kind", default="short", choices=["short", "long"])
     ap.add_argument("--topic", default="")
+    ap.add_argument("--topic-from", default="user", choices=["user", "promise", "auto"])
     ap.add_argument("--category", default="")
     ap.add_argument("--job", default="job")
     ap.add_argument("--frames", default="frames")

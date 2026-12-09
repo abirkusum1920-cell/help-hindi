@@ -68,7 +68,7 @@ jobs:
           if [ -n "${{ steps.req.outputs.reuse }}" ]; then
             python -m studio.make reshot --job job
           else
-            python -m studio.make plan --kind "${{ steps.req.outputs.kind }}" --topic "$(cat /tmp/topic.txt)" --job job
+            python -m studio.make plan --kind "${{ steps.req.outputs.kind }}" --topic "$(cat /tmp/topic.txt)" --topic-from "$(python3 -c "import json;print(json.load(open('lab/make-request.json')).get('topic_from','user'))" 2>/dev/null || echo user)" --job job
           fi
           echo "matrix=$(python3 -c "import json;print(json.dumps({'include': json.load(open('job/matrix.json'))}))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -148,7 +148,9 @@ jobs:
         with:
           path: ~/.cache/help-music
           key: help-music-v1
-      - name: ভিডিও জোড়া
+      - name: ভিডিও জোড়া (আর শেষ ছবি-যাচাই)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m studio.make assemble --job job --frames frames --out out
       - uses: actions/upload-artifact@v4
         with:

@@ -47,7 +47,7 @@ def decide():
     forced = os.environ.get("FORCE", "").strip() == "1"  # হাতে চালালে আজকের হিসাব না দেখে বানায়
     if ctl.get("paused") and not forced:
         note("⏸️ নিয়ন্ত্রণ কেন্দ্রে এজেন্ট থামানো আছে — আজ কিছু বানানো হবে না।")
-        return out(skip="true", kind="", topic="", publish_at="")
+        return out(skip="true", kind="", topic="", topic_from="", publish_at="")
     t = load(TODAY, {})
     stale = False
     try:  # ৫ ঘণ্টার বেশি "চলছে" — মানে আটকে/বাতিল হয়েছিল
@@ -56,15 +56,16 @@ def decide():
         pass
     if t.get("date") == day and t.get("status") in ("running", "ok") and not stale and not forced:
         note(f"✅ আজকের ভিডিও আগেই শুরু/শেষ হয়েছে ({t.get('status')}) — দ্বিতীয়বার নয়।")
-        return out(skip="true", kind="", topic="", publish_at="")
+        return out(skip="true", kind="", topic="", topic_from="", publish_at="")
     kind = (os.environ.get("KIND") or "").strip() or ctl.get("next_kind") or config.WEEK_PLAN[now.weekday()]
     topic = (os.environ.get("TOPIC") or "").strip() or ctl.get("next_topic", "")
+    topic_from = "user" if topic else "auto"
     if not topic:
         # আগের ভিডিওতে "अगले एपिसोड में …" বলে যে কথা দেওয়া হয়েছে — সেটাই আজকের বিষয়
         vids = load(config.STATE / "videos.json", [])
         used = set(load(config.STATE / "used_topics.json", []))
         if vids and vids[-1].get("next_topic") and vids[-1]["next_topic"] not in used:
-            topic = vids[-1]["next_topic"]
+            topic, topic_from = vids[-1]["next_topic"], "promise"
     # প্রকাশ ঠিক সন্ধ্যা ৭টায়; বানাতে দেরি হয়ে ৭টা পেরোলে তৈরি হওয়ামাত্র
     seven = now.replace(hour=19, minute=0, second=0, microsecond=0)
     publish_at = seven.isoformat() if now < seven - timedelta(hours=1) else ""
@@ -79,7 +80,7 @@ def decide():
     note(f"🎬 আজ ({day}) বানানো হবে: **{'Short' if kind == 'short' else 'বড় ভিডিও'}**"
          + (f" — বিষয়: {topic}" if topic else " — বিষয় এজেন্ট নিজে বাছবে")
          + (f" · প্রকাশ: সন্ধ্যা ৭টা" if publish_at else " · তৈরি হলেই প্রকাশ"))
-    out(skip="false", kind=kind, topic=topic.replace("\n", " "), publish_at=publish_at)
+    out(skip="false", kind=kind, topic=topic.replace("\n", " "), topic_from=topic_from, publish_at=publish_at)
 
 
 def status(s):

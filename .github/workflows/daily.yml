@@ -68,8 +68,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           KIND_IN: ${{ steps.d.outputs.kind }}
           TOPIC_IN: ${{ steps.d.outputs.topic }}
+          FROM_IN: ${{ steps.d.outputs.topic_from }}
         run: |
-          python -m studio.make plan --kind "$KIND_IN" --topic "$TOPIC_IN" --job job
+          python -m studio.make plan --kind "$KIND_IN" --topic "$TOPIC_IN" --topic-from "${FROM_IN:-auto}" --job job
           echo "matrix=$(python3 -c "import json;print(json.dumps({'include': json.load(open('job/matrix.json'))}))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.d.outputs.skip != 'true'
@@ -154,7 +155,9 @@ jobs:
         with:
           path: ~/.cache/help-music
           key: help-music-v1
-      - name: ভিডিও জোড়া
+      - name: ভিডিও জোড়া (আর শেষ ছবি-যাচাই)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m studio.make assemble --job job --frames frames --out out
       - uses: actions/upload-artifact@v4
         with:
