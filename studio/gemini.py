@@ -1,4 +1,5 @@
 """Gemini API — গবেষণা, স্ক্রিপ্ট আর তথ্য যাচাই।"""
+import base64
 import json
 import re
 import time
@@ -55,13 +56,14 @@ def _call(model, body, timeout=240):
     return text, cands[0]
 
 
-def generate(prompt, *, json_mode=False, search=False, temperature=0.8, retries=1):
+def generate(prompt, *, json_mode=False, search=False, temperature=0.8, retries=1, images=None):
     """মডেলের তালিকা ধরে চেষ্টা করে; একটায় সমস্যা হলে পরেরটা।
     ফেরত দেয় (text, sources)। sources = [(title, url), ...] (শুধু search=True হলে)।"""
     if not config.GEMINI_API_KEY:
         raise GeminiError("GEMINI_API_KEY সেট করা নেই")
     body = {
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}] + [
+            {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(img).decode()}} for img in (images or [])]}],
         "generationConfig": {"temperature": temperature, "maxOutputTokens": 16384},
     }
     if json_mode:

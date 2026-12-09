@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import config
 from .gemini import generate, parse_json
+from .match import CAN_SHOW
 
 UA = {"User-Agent": "help-hindi-studio/1.0 (https://github.com/abirkusum1920-cell/help-hindi)"}
 USED = config.STATE / "used_topics.json"
@@ -25,6 +26,11 @@ BONES = ["head", "neck", "chest", "waist", "stomach", "back", "hand", "left_hand
 CAMS = ["wide", "medium", "closeup", "low", "high", "top"]
 MOVES = ["static", "push_in", "pull_out", "orbit", "rise"]
 EXTRAS = ["Female_Adult_05", "Male_Adult_05", "Medical_Male_02"]
+
+
+def vocab():
+    return {"set": SETS, "anim": ANIMS, "props": PROPS, "effects": EFFECTS, "labels.bone": BONES, "camera.shot": CAMS,
+            "camera.move": MOVES, "extra.char": EXTRAS, "sink": "[start, end] metres 0-1.4", "lean": "[start, end] 0-1"}
 
 
 def load(p, default):
@@ -72,6 +78,8 @@ Video type: {"YouTube Short (35-55 s, ONE danger, ONE key survival idea)" if kin
 Already used topics (do NOT repeat or closely paraphrase): {json.dumps(used[-60:], ensure_ascii=False)}
 Pick ONE topic that ordinary Indians actually face (village, city, travel, home), is highly clickable, and where the
 correct life-saving steps are well established by WHO / Red Cross / NDMA / government health bodies.
+The video is told with a simple 3D world. The MAIN danger and most main actions MUST be showable in it:
+{CAN_SHOW}
 Avoid topics whose correct answer is medicine dosing or anything that needs a doctor's diagnosis.
 Return JSON only: {{"topic_hi": "short Hindi topic line", "why": "one line"}}"""
     try:
@@ -218,7 +226,7 @@ SCHEMA = """{
     }
   ],
   "end_line": "for Shorts: 'अगले एपिसोड में <topic in <=6 words> — फॉलो करें HELP Hindi!' ; for long: closing line",
-  "next_topic": "the next episode topic in this series (one Hindi line)",
+  "next_topic": "the next episode topic in this series (one Hindi line) — it MUST be showable in the 3D world described above",
   "series": "one Hindi series name for this category",
   "first_comment": "Hindi first comment: a question to viewers + next episode tease",
   "thumbnail_text": "2-4 Hindi words, the most curiosity-raising, true",
@@ -261,11 +269,19 @@ Tips: quicksand/flood/river/beach use "sink" (0.85 = waist deep). Floating/sprea
 anim "arms_out". Calling for help = anim "phone". Explaining = set "studio" + anim "explain"/"point_left"/"point_right".
 Scared = "nervous"/"scared"/"look_around". Correct steps should SHOW the character doing the step when possible.
 Use labels to point at body parts when the narration mentions them (e.g. waist deep → {{"bone": "waist", "text": "कमर तक"}}).
+{CAN_SHOW}
+MOST IMPORTANT RULE: every 3d scene must SHOW exactly what its narration talks about (same place, same action). If the
+narration talks about something the 3D world cannot show (inside a car, a snake, a rope, first aid…), that scene MUST be
+visual="card" with the key point in big text. Never put an unrelated 3D picture under the words.
 {"Short: first scene MUST be a 3d scene with the character already in danger. EXACTLY 1 or 2 scenes must be visual='card' (e.g. a do_dont or steps summary, or a big_number fact) — never the first or last scene." if vertical else "Long: first scene a dramatic 3d scene. Make 5-7 of the scenes visual='card' (spread out, one every 4-6 scenes) and use all four card styles at least once. Vary camera shot/move/side every scene. Show a real story: the character walks into the situation, faces the danger, then does each correct step. Give 'chapter' names (5-8 chapters, first one on scene 1)."}
 
 Write natural spoken Hindi (Devanagari) like a caring elder brother — simple words, short sentences, no heavy Sanskrit.
 Return JSON only, exactly this shape:
 {SCHEMA}"""
+    series = list(load(config.STATE / "playlists.json", {}).keys())
+    if series:
+        prompt += ("\n\nEXISTING SERIES (playlists) — for \"series\" reuse one of these EXACT names if the topic fits, "
+                   "only invent a new one for a clearly different kind of danger: " + json.dumps(series, ensure_ascii=False))
     text, _ = generate(prompt, json_mode=True, temperature=0.85)
     return parse_json(text)
 
@@ -329,7 +345,7 @@ def clean(script, kind):
         sc["narration"] = re.sub(r"\s+", " ", str(sc.get("narration", ""))).strip()
         if sc.get("visual") not in ("3d", "card"):
             sc["visual"] = "3d" if sc.get("shot") else "card"
-        if i == 0 and kind == "short":
+        if i == 0 and kind == "short" and not sc.get("locked_card"):
             sc["visual"] = "3d"
         if sc["visual"] == "3d":
             s = sc.setdefault("shot", {}) or {}

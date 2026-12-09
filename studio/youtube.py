@@ -109,12 +109,38 @@ def upload(video_path, title, description, tags, *, privacy="private", ai_synthe
     raise YTError("আপলোড বারবার ব্যর্থ (সার্ভার সমস্যা)")
 
 
-def make_private(video_id):
-    """নির্ধারিত প্রকাশ বাতিল করে ভিডিও Private রাখা (মুছে ফেলা নয়)"""
+def _set_status(video_id, privacy, clear_schedule=True):
+    st = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    if clear_schedule:
+        st["publishAt"] = None
     return _check(requests.put(f"{API}/videos", params={"part": "status"}, timeout=30,
                                headers=_h({"Content-Type": "application/json"}),
-                               json={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
-                                                                "containsSyntheticMedia": True}}), "Private করা")
+                               json={"id": video_id, "status": st}), "অবস্থা বদল")
+
+
+def make_private(video_id):
+    """নির্ধারিত প্রকাশ বাতিল করে ভিডিও Private রাখা (মুছে ফেলা নয়)"""
+    _set_status(video_id, "private")
+    st = ((video_status(video_id) or {}).get("status") or {})
+    if st.get("publishAt"):
+        # সময় বাঁধা থেকে গেলে: এক মুহূর্ত Unlisted (শুধু লিংকে দেখা যায়) করে আবার Private — তাতে সময় মুছে যায়
+        _set_status(video_id, "unlisted")
+        _set_status(video_id, "private")
+    return video_status(video_id)
+
+
+def update_title(video_id, new_title):
+    """শিরোনাম বদল (বাকি snippet যেমন আছে তেমন রেখে)"""
+    v = video_status(video_id)
+    if not v:
+        raise YTError("ভিডিও পাওয়া যায়নি")
+    sn = v["snippet"]
+    body = {"id": video_id, "snippet": {"title": new_title.strip()[:100], "description": sn.get("description", ""),
+                                        "tags": sn.get("tags", []), "categoryId": sn.get("categoryId", "27"),
+                                        "defaultLanguage": sn.get("defaultLanguage", "hi"),
+                                        "defaultAudioLanguage": sn.get("defaultAudioLanguage", "hi")}}
+    return _check(requests.put(f"{API}/videos", params={"part": "snippet"}, timeout=30,
+                               headers=_h({"Content-Type": "application/json"}), json=body), "শিরোনাম বদল")
 
 
 def set_thumbnail(video_id, jpg_path):
@@ -199,8 +225,10 @@ def post_comment(video_id, text):
 
 
 def analytics(start, end, metrics="views,estimatedMinutesWatched,averageViewDuration,subscribersGained,likes,comments",
-              dimensions=None, sort=None, max_results=None):
+              dimensions=None, sort=None, max_results=None, filters=None):
     p = {"ids": "channel==MINE", "startDate": start, "endDate": end, "metrics": metrics}
+    if filters:
+        p["filters"] = filters
     if dimensions:
         p["dimensions"] = dimensions
     if sort:

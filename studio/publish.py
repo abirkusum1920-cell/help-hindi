@@ -94,6 +94,12 @@ def main(folder):
                 publish_at, privacy = None, "public"
         except ValueError:
             publish_at = None
+    held = False
+    if info.get("visual_ok") is False:
+        # শেষ যাচাইয়ে অনেক দৃশ্যে কথা আর ছবি মেলেনি — প্রকাশ নয়, Private রেখে মালিককে জানানো
+        privacy, publish_at, held = "private", None, True
+        summary("### ⚠️ কথা আর ছবি অনেক দৃশ্যে মেলেনি — ভিডিও Private রাখা হল, প্রকাশ হবে না\n"
+                + "\n".join(f"- {x}" for x in info.get("match_notes", [])))
     title, desc = info["title"], info.get("description") or ""
     tags = list(info.get("tags") or [])
     if info.get("kind") == "short":
@@ -119,7 +125,7 @@ def main(folder):
     # ১) ভিডিও (AI দিয়ে তৈরি দৃশ্য — YouTube-কে জানানো হয়)
     v = youtube.upload(d / "video.mp4", title, desc, tags, privacy=privacy, ai_synthetic=True,
                        publish_at=publish_at, category_id="27")
-    result = {"video_id": v["id"], "url": v["url"], "asked_privacy": privacy, "publish_at": publish_at}
+    result = {"video_id": v["id"], "url": v["url"], "asked_privacy": privacy, "publish_at": publish_at, "held": held}
     (d / "youtube.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # ২) থাম্বনেইল (Short-এ YouTube নিজে ফ্রেম বেছে নেয়, তবু চেষ্টা)

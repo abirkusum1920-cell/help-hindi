@@ -43,7 +43,9 @@ jobs:
         with:
           path: ~/.cache/help-music
           key: help-music-v1
-      - name: ভিডিও জোড়া
+      - name: ভিডিও জোড়া (আর শেষ ছবি-যাচাই)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m studio.make assemble --job job --frames frames --out out
       - uses: actions/upload-artifact@v4
         with:
