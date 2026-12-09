@@ -1,18 +1,52 @@
 {
- "title": "दलदल से सुरक्षित कैसे निकलें",
- "hook_style": "myth",
+ "title": "आसमानी बिजली से कैसे बचें",
+ "hook_style": "direct",
  "scenes": [
   {
-   "narration": "क्या चोरबालू या दलदल इंसान को पूरा निगल जाता है? बिलकुल नहीं!",
-   "on_screen": "क्या दलदल निगल जाएगा?",
-   "mark": "myth",
+   "narration": "सोचिए, आप खुले मैदान में हैं और अचानक आसमान में बिजली कड़कने लगती है! ऐसी स्थिति में आपकी एक छोटी सी भूल जानलेवा साबित हो सकती है। आज हम वैज्ञानिक और NDMA के दिशा-निर्देशों से जानेंगे कि आसमानी बिजली से कैसे बचें।",
+   "on_screen": "आसमानी बिजली से बचाव",
+   "mark": "warn",
    "visual": "3d",
    "shot": {
-    "set": "quicksand",
+    "set": "storm_field",
     "anim": "scared",
     "sink": [
-     0.8,
-     0.85
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "static",
+     "side": 0
+    },
+    "props": [],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "suspense",
+   "chapter": "तूफ़ान का ख़तरा",
+   "audio": "voice00.mp3",
+   "dur": 15.902
+  },
+  {
+   "narration": "जब आसमान में बिजली कड़कती है, तो इंसान के पास सोचने के लिए बहुत कम समय होता है। लेकिन घबराकर इधर-उधर भागने की जगह अगर आपको सही नियम पता हों, तो आप सुरक्षित बच सकते हैं।",
+   "on_screen": "घबराएं नहीं, सही कदम उठाएं",
+   "mark": "",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "run_fast",
+    "sink": [
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -21,28 +55,201 @@
     "camera": {
      "shot": "medium",
      "move": "push_in",
+     "side": -20
+    },
+    "props": [],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "suspense",
+   "chapter": "",
+   "audio": "voice01.mp3",
+   "dur": 12.005
+  },
+  {
+   "narration": "आसमानी बिजली यानी वज्रपात प्रकृति का एक बेहद ख़तरनाक रूप है। आइए सबसे पहले यह समझते हैं कि इसमें कितनी भयानक ताक़त होती है, ताकि हम इसके ख़तरे को गंभीरता से समझ सकें।",
+   "on_screen": "वज्रपात की भयानक ताक़त",
+   "mark": "warn",
+   "visual": "3d",
+   "shot": {
+    "set": "studio",
+    "anim": "explain",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "static",
      "side": 0
     },
     "props": [],
     "effects": [],
-    "extra": [],
-    "labels": []
+    "labels": [],
+    "extra": []
    },
-   "mood": "suspense",
-   "audio": "voice00.mp3",
-   "dur": 4.132
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice02.mp3",
+   "dur": 12.678
   },
   {
-   "narration": "दलदल का घनत्व इंसानी शरीर से दोगुना होता है। आप सिर्फ कमर तक ही डूब सकते हैं।",
-   "on_screen": "आप सिर्फ कमर तक डूबेंगे",
+   "narration": "एक बार बिजली गिरने पर 200 मेगाजूल से लेकर 7 गीगाजूल तक ऊर्जा निकलती है। इसका तापमान लगभग 30,000 डिग्री सेल्सियस तक पहुँच जाता है, जो सूरज की सतह से भी 5 गुना ज़्यादा गर्म है!",
+   "on_screen": "सूरज की सतह से 5 गुना गर्म!",
+   "mark": "warn",
+   "visual": "card",
+   "card": {
+    "style": "big_number",
+    "title": "बिजली की ख़तरनाक ताक़त",
+    "number": "30,000 °C",
+    "line": "सूरज की सतह से 5 गुना ज़्यादा तापमान और 7 गीगाजूल तक ऊर्जा!"
+   },
+   "mood": "epic",
+   "chapter": "",
+   "audio": "voice03.mp3",
+   "dur": 13.125
+  },
+  {
+   "narration": "जब बादलों और ज़मीन के बीच भारी इलेक्ट्रोस्टैटिक चार्ज बनता है, तो बिजली गिरती है। यह हवा को इतनी तेज़ी से गर्म करती है कि हवा में धमाका होता है, जिसे हम बादल गरजने की आवाज़ के रूप में सुनते हैं।",
+   "on_screen": "बिजली और गर्जन का विज्ञान",
    "mark": "",
    "visual": "3d",
    "shot": {
-    "set": "quicksand",
-    "anim": "shake_arms",
+    "set": "studio",
+    "anim": "point_left",
     "sink": [
-     0.85,
-     0.85
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "closeup",
+     "move": "orbit",
+     "side": 15
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "wonder",
+   "chapter": "बिजली गिरने का विज्ञान",
+   "audio": "voice04.mp3",
+   "dur": 12.353
+  },
+  {
+   "narration": "बिजली का सीधा झटका, साइड फ़्लैश या ज़मीन पर बहता करंट तुरंत दिल की धड़कन रोक सकता है, साँस बंद कर सकता है, कान के पर्दे फाड़ सकता है और शरीर को अंदर से जला सकता है।",
+   "on_screen": "शारीरिक ख़तरे और प्रभाव",
+   "mark": "warn",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "nervous",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "push_in",
+     "side": -10
+    },
+    "props": [],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [
+     {
+      "bone": "chest",
+      "text": "हृदयघात का ख़तरा"
+     }
+    ],
+    "extra": []
+   },
+   "mood": "suspense",
+   "chapter": "",
+   "audio": "voice05.mp3",
+   "dur": 11.62
+  },
+  {
+   "narration": "बिजली से बचने का सबसे पहला और सबसे ज़रूरी नियम है 30/30 का नियम। जैसे ही आप बिजली चमकते देखें, गरज की आवाज़ आने तक गिनती गिनें। अगर यह 30 सेकंड या उससे कम है, तो तुरंत शेल्टर में जाएं!",
+   "on_screen": "30/30 का नियम",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "look_around",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "pull_out",
+     "side": 20
+    },
+    "props": [],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "30/30 का नियम और अंदर सुरक्षा",
+   "audio": "voice06.mp3",
+   "dur": 13.379
+  },
+  {
+   "narration": "याद रखें, तूफ़ान थमने के बाद भी ख़तरा बना रहता है। आख़िरी बार बादल गरजने की आवाज़ सुनने के बाद कम से कम 30 मिनट तक सुरक्षित स्थान के अंदर ही रहें।",
+   "on_screen": "30 मिनट तक अंदर रहें",
+   "mark": "tip",
+   "visual": "card",
+   "card": {
+    "style": "steps",
+    "title": "30/30 का जीवनरक्षक नियम",
+    "steps": [
+     "बिजली और गरज में 30 सेकंड से कम अंतर हो तो शरण लें",
+     "आख़िरी गरज के 30 मिनट बाद ही बाहर निकलें"
+    ]
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice07.mp3",
+   "dur": 10.133
+  },
+  {
+   "narration": "पक्के मकान के अंदर पहुँचकर भी कुछ सावधानियां बहुत जरूरी हैं। तूफ़ान के दौरान नहाने, बर्तन धोने या नल चलाने से बचें, क्योंकि पानी के पाइपों के ज़रिए बिजली का करंट आपके घर तक पहुँच सकता है।",
+   "on_screen": "पानी और नल से दूर रहें",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "room",
+    "anim": "no",
+    "sink": [
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -55,29 +262,143 @@
     },
     "props": [],
     "effects": [],
-    "extra": [],
-    "labels": [
-     {
-      "bone": "waist",
-      "text": "कमर तक"
-     }
-    ]
+    "labels": [],
+    "extra": []
    },
    "mood": "calm",
-   "audio": "voice01.mp3",
-   "dur": 5.496
+   "chapter": "",
+   "audio": "voice08.mp3",
+   "dur": 11.719
   },
   {
-   "narration": "घबराकर छटपटाएं नहीं, वरना और धंसेंगे। भारी बैग तुरंत उतारकर फेंक दें।",
-   "on_screen": "छटपटाएं नहीं, बैग फेंकें",
+   "narration": "घर के बिजली वाले उपकरणों का प्लग निकाल दें और तार वाले फोन न छुएं। कंक्रीट की दीवारों और फ़र्श से दूर रहें, क्योंकि उनके अंदर धातु की छड़ें (सरिया) करंट को फैला सकती हैं।",
+   "on_screen": "कंक्रीट दीवार और तार न छुएं",
    "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "quicksand",
-    "anim": "breathe",
+    "set": "room",
+    "anim": "point_right",
     "sink": [
-     0.85,
-     0.85
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "closeup",
+     "move": "push_in",
+     "side": 10
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice09.mp3",
+   "dur": 11.394
+  },
+  {
+   "narration": "अगर आप सफ़र में हैं, तो पूरी तरह बंद लोहे की कार सबसे सुरक्षित ठिकाना है। कार की सभी खिड़कियाँ बंद कर लें। कार की धातु की बॉडी बिजली के करंट को आपके शरीर को छुए बिना बाहर से ज़मीन में भेज देती है।",
+   "on_screen": "बंद धातु कार सुरक्षित है",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "road",
+    "anim": "walk_slow",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "static",
+     "side": 25
+    },
+    "props": [
+     "car"
+    ],
+    "effects": [
+     "rain"
+    ],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "गाड़ी और बाहर सुरक्षा",
+   "audio": "voice10.mp3",
+   "dur": 13.058
+  },
+  {
+   "narration": "खुले शेड, बस स्टॉप या तंबू बिजली से कोई सुरक्षा नहीं देते। केवल पक्के मकान या पूरी तरह बंद धातु वाली कार ही आपको सुरक्षित रख सकती है।",
+   "on_screen": "कार बनाम खुला शेड",
+   "mark": "tip",
+   "visual": "card",
+   "card": {
+    "style": "compare",
+    "title": "सुरक्षित शरण की तुलना",
+    "left": "पूरी बंद कार / मकान",
+    "left_label": "धातु का ढाँचा करंट बाहर रखता है",
+    "right": "खुला शेड / बस स्टॉप",
+    "right_label": "बिजली से सुरक्षा शून्य मिलती है"
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice11.mp3",
+   "dur": 9.267
+  },
+  {
+   "narration": "अगर आप बाहर बिल्कुल खुले में फंस जाएं और कोई शेल्टर न मिले, तो सबसे पहले ऊँचे टीलों और मैदानों से तुरंत नीचे की तरफ़ आएं। तालाब, नदी या स्विमिंग पूल जैसे पानी से फौरन बाहर निकलें।",
+   "on_screen": "ऊँचाई और पानी से दूर हटें",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "run",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "pull_out",
+     "side": -30
+    },
+    "props": [],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "suspense",
+   "chapter": "",
+   "audio": "voice12.mp3",
+   "dur": 11.621
+  },
+  {
+   "narration": "बारिश से बचने के लिए कभी भी किसी अकेले या लंबे पेड़ के नीचे खड़े न हों! बिजली अक्सर ऊँचे पेड़ों पर गिरती है और वहां से छलांग लगाकर या ज़मीन के करंट के ज़रिए आप तक पहुँच सकती है।",
+   "on_screen": "❌ अकेले पेड़ के नीचे न रुकें",
+   "mark": "warn",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "scared",
+    "sink": [
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -85,89 +406,133 @@
     ],
     "camera": {
      "shot": "medium",
-     "move": "pull_out",
-     "side": 15
-    },
-    "props": [],
-    "effects": [],
-    "extra": [],
-    "labels": []
-   },
-   "mood": "calm",
-   "audio": "voice02.mp3",
-   "dur": 5.15
-  },
-  {
-   "narration": "अब धीरे से पीठ के बल पीछे लेट जाएं। इससे आपका वजन फैल जाएगा और आप तैरने लगेंगे।",
-   "on_screen": "पीठ के बल लेटें",
-   "mark": "tip",
-   "visual": "3d",
-   "shot": {
-    "set": "quicksand",
-    "anim": "arms_out",
-    "sink": [
-     0.85,
-     0.85
-    ],
-    "lean": [
-     0.1,
-     0.8
-    ],
-    "camera": {
-     "shot": "high",
      "move": "push_in",
      "side": 0
     },
-    "props": [],
-    "effects": [],
-    "extra": [],
-    "labels": []
+    "props": [
+     "tree"
+    ],
+    "effects": [
+     "rain",
+     "lightning"
+    ],
+    "labels": [],
+    "extra": []
    },
-   "mood": "epic",
-   "audio": "voice03.mp3",
-   "dur": 5.774
+   "mood": "suspense",
+   "chapter": "",
+   "audio": "voice13.mp3",
+   "dur": 11.164
   },
   {
-   "narration": "पैरों को धीरे-धीरे हिलाएं ताकि पानी अंदर जाकर वैक्यूम तोड़ दे, फिर रेंगकर बाहर निकलें।",
-   "on_screen": "पैरों को हिलाएं और रेंगें",
+   "narration": "अगर आप खुले मैदान में फंसे हैं और शरण लेने की कोई जगह न हो, तो 'लाइटनिंग क्राउच' की मुद्रा बनाएं। उकड़ूं नीचे बैठ जाएं और दोनों एड़ियों को आपस में सटा लें।",
+   "on_screen": "लाइटनिंग क्राउच मुद्रा",
    "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "quicksand",
-    "anim": "arms_out",
+    "set": "storm_field",
+    "anim": "crouch_down",
     "sink": [
-     0.85,
-     0.85
+     0,
+     0
     ],
     "lean": [
-     0.8,
-     0.8
+     0.0,
+     0.0
     ],
     "camera": {
-     "shot": "wide",
-     "move": "pull_out",
-     "side": -20
+     "shot": "low",
+     "move": "static",
+     "side": 20
     },
     "props": [],
-    "effects": [],
-    "extra": [],
-    "labels": []
+    "effects": [
+     "rain"
+    ],
+    "labels": [
+     {
+      "bone": "foot",
+      "text": "एड़ियाँ आपस में सटाएं"
+     }
+    ],
+    "extra": []
    },
-   "mood": "epic",
-   "audio": "voice04.mp3",
-   "dur": 5.938
+   "mood": "calm",
+   "chapter": "लाइटनिंग क्राउच तकनीक",
+   "audio": "voice14.mp3",
+   "dur": 9.506
   },
   {
-   "narration": "समुद्र तट पर फंसे हों या अकेले हों, तो तुरंत 112 पर कॉल करके मदद बुलाएं।",
-   "on_screen": "112 पर कॉल करें",
-   "mark": "warn",
+   "narration": "अपने सिर को छाती की तरफ़ झुकाएं और हाथों से कानों को ढंक लें। पंजों के बल संतुलन बनाएं ताकि ज़मीन से संपर्क का दायरा सबसे कम रहे। लेकिन याद रखें, ज़मीन पर पेट या पीठ के बल सीधा कभी न लेटें!",
+   "on_screen": "पंजों पर बैठें, सीधे न लेटें",
+   "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "quicksand",
-    "anim": "phone",
+    "set": "storm_field",
+    "anim": "crouch",
     "sink": [
-     0.85,
-     0.85
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "push_in",
+     "side": -15
+    },
+    "props": [],
+    "effects": [
+     "rain"
+    ],
+    "labels": [
+     {
+      "bone": "head",
+      "text": "कान ढंकें और सिर झुकाएं"
+     }
+    ],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice15.mp3",
+   "dur": 12.149
+  },
+  {
+   "narration": "ज़मीन पर सीधे लेटने से आपके शरीर और ज़मीन के बीच संपर्क बढ़ जाता है, जिससे ज़मीन पर बहने वाले करंट से जान का ख़तरा बहुत ज़्यादा बढ़ जाता है।",
+   "on_screen": "सही मुद्रा बनाम ग़लत मुद्रा",
+   "mark": "warn",
+   "visual": "card",
+   "card": {
+    "style": "do_dont",
+    "title": "लाइटनिंग क्राउच के नियम",
+    "do": [
+     "उकड़ूं बैठें और एड़ियाँ सटाकर पंजों पर रहें",
+     "सिर झुकाकर कानों को ढंक लें"
+    ],
+    "dont": [
+     "ज़मीन पर सीधा पेट या पीठ के बल न लेटें",
+     "पेड़ या लोहे के टॉवर के पास न रुकें"
+    ]
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice16.mp3",
+   "dur": 8.142
+  },
+  {
+   "narration": "अब आते हैं सबसे बड़ी अफ़वाह पर। लोग मानते हैं कि बिजली गिरे हुए व्यक्ति के शरीर में करंट रहता है और उन्हें छूना ख़तरनाक है। यह बिल्कुल ग़लत है! पीड़ित के शरीर में कोई करंट नहीं रुकता, आप तुरंत उनकी मदद कर सकते हैं।",
+   "on_screen": "❌ बिजली पीड़ित में करंट नहीं रहता",
+   "mark": "myth",
+   "visual": "3d",
+   "shot": {
+    "set": "storm_field",
+    "anim": "shake_arms",
+    "sink": [
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -180,19 +545,227 @@
     },
     "props": [],
     "effects": [],
-    "extra": [],
-    "labels": []
+    "labels": [],
+    "extra": []
    },
-   "mood": "suspense",
-   "audio": "voice05.mp3",
-   "dur": 4.626
+   "mood": "calm",
+   "chapter": "अफ़वाहें और सच",
+   "audio": "voice17.mp3",
+   "dur": 11.989
   },
   {
-   "narration": "अगले एपिसोड में बाढ़ में कार फंसना — फॉलो करें HELP Hindi!",
-   "on_screen": "फॉलो करें HELP Hindi",
-   "mark": "",
+   "narration": "एक और भ्रम यह है कि कार के रबर के टायर बिजली से बचाते हैं। हक़ीक़त यह है कि रबर के टायर लाखों वोल्ट के झटके के आगे बेअसर हैं। सुरक्षा केवल कार के लोहे के ढाँचे से मिलती है जो करंट को चारों तरफ से ज़मीन में मोड़ देता है।",
+   "on_screen": "रबर नहीं, लोहे का ढाँचा बचाता है",
+   "mark": "myth",
    "visual": "3d",
-   "mood": "epic",
+   "shot": {
+    "set": "road",
+    "anim": "explain",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "orbit",
+     "side": 20
+    },
+    "props": [
+     "car"
+    ],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice18.mp3",
+   "dur": 15.132
+  },
+  {
+   "narration": "अफ़वाहों पर भरोसा न करें। हमेशा वैज्ञानिक और प्रमाणित तरीकों को ही अपनाएं ताकि मुसीबत के समय आपकी और दूसरों की जान बच सके।",
+   "on_screen": "अफ़वाहें बनाम असली सच्चाई",
+   "mark": "tip",
+   "visual": "card",
+   "card": {
+    "style": "do_dont",
+    "title": "सच बनाम अफ़वाह",
+    "do": [
+     "पीड़ित को तुरंत छूकर प्राथमिक उपचार दें",
+     "पूरी तरह बंद इमारत या लोहे की कार चुनें"
+    ],
+    "dont": [
+     "रबर जूते या टायरों के भरोसे न रहें",
+     "खुले शेड या बस स्टॉप में आश्रय न लें"
+    ]
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice19.mp3",
+   "dur": 8.713
+  },
+  {
+   "narration": "अगर किसी व्यक्ति पर बिजली गिरती है, वे बेहोश हो जाते हैं या उनकी साँस बंद हो जाती है, तो बिना एक सेकंड गंवाए तुरंत 112 पर कॉल करके आपातकालीन मदद बुलाएं।",
+   "on_screen": "तुरंत 112 पर कॉल करें!",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "night_road",
+    "anim": "phone",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "closeup",
+     "move": "push_in",
+     "side": -10
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "suspense",
+   "chapter": "आपातकालीन उपचार और 112",
+   "audio": "voice20.mp3",
+   "dur": 10.325
+  },
+  {
+   "narration": "एम्बुलेंस आने तक, अगर पीड़ित साँस न ले रहा हो, तो तुरंत सीपीआर (CPR) देना शुरू करें और एईडी (AED) मशीन का उपयोग करें। आपकी तुरंत की गई मदद किसी की जान बचा सकती है।",
+   "on_screen": "तुरंत CPR शुरू करें",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "studio",
+    "anim": "explain",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "static",
+     "side": 15
+    },
+    "props": [],
+    "extra": [
+     {
+      "char": "Medical_Male_02",
+      "anim": "idle",
+      "pos": [
+       1,
+       0
+      ],
+      "turn": -30
+     }
+    ],
+    "effects": [],
+    "labels": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice21.mp3",
+   "dur": 10.358
+  },
+  {
+   "narration": "याद रखें, बिजली की चपेट में आए हर व्यक्ति को अस्पताल जाकर डॉक्टर से जांच कराना अनिवार्य है, भले ही बाहर कोई चोट न दिखे। अंदरूनी घाव और दिल की धड़कन की समस्या बाद में भी आ सकती है।",
+   "on_screen": "अस्पताल में जांच अनिवार्य है",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "studio",
+    "anim": "talk_excited",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "push_in",
+     "side": 0
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice22.mp3",
+   "dur": 11.653
+  },
+  {
+   "narration": "आपातकालीन स्थिति में सही कदम ही जीवन बचाते हैं। आइए एक बार फिर मुख्य बातों को दोहरा लें।",
+   "on_screen": "आपातकालीन सुरक्षा मंत्र",
+   "mark": "tip",
+   "visual": "card",
+   "card": {
+    "style": "steps",
+    "title": "इमरजेंसी एक्शन प्लान",
+    "steps": [
+     "तुरंत 112 आपातकालीन नंबर पर कॉल करें",
+     "साँस बंद होने पर फौरन CPR दें",
+     "हर पीड़ित को अस्पताल ले जाकर जांच करवाएं"
+    ]
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice23.mp3",
+   "dur": 6.03
+  },
+  {
+   "narration": "कुदरत के आगे सावधानी ही सबसे बड़ा बचाव है। मौसम ख़राब होते ही 30/30 का नियम याद रखें और सही समय पर सुरक्षित मकान के अंदर पहुँच जाएं।",
+   "on_screen": "सावधानी ही असली बचाव है",
+   "mark": "tip",
+   "visual": "3d",
+   "shot": {
+    "set": "studio",
+    "anim": "talk",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "medium",
+     "move": "static",
+     "side": 0
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "जीवन सुरक्षा निष्कर्ष",
+   "audio": "voice24.mp3",
+   "dur": 9.104
+  },
+  {
+   "narration": "इस जानकारी को अपने परिवार और दोस्तों के साथ ज़रूर शेयर करें ताकि हर कोई सुरक्षित रहे। ऐसी ही ज़िंदगी बचाने वाली जानकारियों के लिए HELP Hindi से जुड़े रहें। सुरक्षित रहें, सावधान रहें!",
+   "on_screen": "शेयर करें और HELP Hindi सब्सक्राइब करें!",
+   "mark": "tip",
+   "visual": "3d",
    "shot": {
     "set": "studio",
     "anim": "wave",
@@ -206,6 +779,38 @@
     ],
     "camera": {
      "shot": "medium",
+     "move": "pull_out",
+     "side": 0
+    },
+    "props": [],
+    "effects": [],
+    "labels": [],
+    "extra": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice25.mp3",
+   "dur": 11.069
+  },
+  {
+   "narration": "सावधान रहें, सुरक्षित रहें — HELP Hindi को सब्सक्राइब करें!",
+   "on_screen": "फॉलो करें HELP Hindi",
+   "mark": "",
+   "visual": "3d",
+   "mood": "epic",
+   "shot": {
+    "set": "studio",
+    "anim": "explain",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0,
+     0
+    ],
+    "camera": {
+     "shot": "medium",
      "move": "push_in",
      "side": 10
     },
@@ -215,40 +820,80 @@
     "labels": []
    },
    "is_end": true,
-   "audio": "voice06.mp3",
-   "dur": 3.856
+   "audio": "voice26.mp3",
+   "dur": 3.46
   }
  ],
- "end_line": "अगले एपिसोड में बाढ़ में कार फंसना — फॉलो करें HELP Hindi!",
- "next_topic": "बाढ़ के पानी में कार फंसने पर कैसे निकलें",
- "series": "प्राकृतिक आपदा सुरक्षा",
- "first_comment": "क्या आपको लगता था कि दलदल इंसान को निगल जाता है? कमेंट में बताएं! अगले एपिसोड में देखेंगे बाढ़ में कार फंसे तो क्या करें।",
- "thumbnail_text": "दलदल पूरा नहीं निगलेगा!",
+ "end_line": "सावधान रहें, सुरक्षित रहें — HELP Hindi को सब्सक्राइब करें!",
+ "next_topic": "भूकंप आए तो इमारत के अंदर खुद को कैसे बचाएं",
+ "series": "प्राकृतिक आपदा सुरक्षा गाइड",
+ "first_comment": "क्या आपको पहले 30/30 नियम के बारे में पता था? कमेंट करके बताइए! अगले एपिसोड में देखिए: भूकंप आने पर तुरंत क्या करें?",
+ "thumbnail_text": "बिजली गिरे तो क्या करें?",
  "seo": {
-  "title": "दलदल (Quicksand) में फंस जाएं तो कैसे बचें? | HELP Hindi",
-  "description": "अगर आप कभी दलदल या चोरबालू में फंस जाएं तो घबराएं नहीं। दलदल इंसान को पूरा नहीं निगलता। जानिए सही तरीका दलदल से सुरक्षित बाहर निकलने का।\n\n1. घबराएं नहीं और भारी बैग फेंक दें।\n2. पीठ के बल पीछे लेट जाएं।\n3. पैरों को धीरे-धीरे हिलाकर रेंगें।\n4. आपातस्थिति में 112 पर कॉल करें।",
+  "title": "आसमानी बिजली से कैसे बचें | Lightning Safety Tips NDMA Guide HELP Hindi",
+  "description": "आसमानी बिजली (वज्रपात) चमकने पर खुद को और दूसरों को कैसे सुरक्षित रखें। जानिए वैज्ञानिक और NDMA द्वारा प्रमाणित 30/30 नियम, लाइटनिंग क्राउच और आपातकालीन CPR तकनीक।\n\n1. 30/30 नियम का पालन करें\n2. पक्के मकान या बंद कार में शरण लें\n3. खुले मैदान और ऊंचे पेड़ों से दूर रहें\n4. आपातस्थिति में 112 पर कॉल करें",
   "hashtags": [
    "#HELPHindi",
-   "#Quicksand",
-   "#SafetyTips",
-   "#SurvivalGuide"
+   "#LightningSafety",
+   "#VajrapatSeBachav",
+   "#DisasterManagement"
   ],
   "tags": [
-   "daldal me kaise bache",
-   "quicksand survival hindi",
-   "chorbalu se kaise nikle",
-   "help hindi shorts",
-   "daldal me fasne par kya kare",
-   "112 emergency india"
+   "aasmani bijli se kaise bache",
+   "vajrapat se bachav",
+   "lightning safety tips hindi",
+   "bijli girne par kya kare",
+   "NDMA lightning safety",
+   "lightning crouch posture",
+   "HELP Hindi",
+   "help hindi tips",
+   "bijli se suraksha"
   ]
  },
- "chapters": [],
+ "chapters": [
+  {
+   "time": "0:00",
+   "title": "तूफ़ान का ख़तरा"
+  },
+  {
+   "time": "0:45",
+   "title": "बिजली गिरने का विज्ञान"
+  },
+  {
+   "time": "1:30",
+   "title": "30/30 का नियम और अंदर सुरक्षा"
+  },
+  {
+   "time": "2:30",
+   "title": "गाड़ी और बाहर सुरक्षा"
+  },
+  {
+   "time": "3:30",
+   "title": "लाइटनिंग क्राउच तकनीक"
+  },
+  {
+   "time": "4:20",
+   "title": "अफ़वाहें और सच"
+  },
+  {
+   "time": "5:10",
+   "title": "आपातकालीन उपचार और 112"
+  },
+  {
+   "time": "6:00",
+   "title": "जीवन सुरक्षा निष्कर्ष"
+  }
+ ],
  "facts_used": [
-  "Quicksand density (~2g/cm3) vs body density (~1g/cm3) prevents complete submergence - Archimedes Principle",
-  "Panicking agitates thixotropic fluid and worsens sinking; stop thrashing",
-  "Drop heavy gear to reduce downward force and increase buoyancy",
-  "Lean back horizontally to expand surface area and back-float",
-  "Slowly wiggle legs to let water trickle in and break the suction force",
-  "Call 112 immediately in coastal areas or if trapped alone"
+  "Mechanism & Energy: Electrostatic discharge producing 200MJ to 7GJ energy near-instantaneously (Source: Research Notes - Section 1)",
+  "Extreme Heat: Superheats air up to 30,000 °C, five times hotter than Sun surface (Source: Research Notes - Section 1)",
+  "Medical Hazards: Direct strike, side flash, ground currents cause cardiac arrest, respiratory failure, severe burns, eardrum burst (Source: Research Notes - Section 1)",
+  "30/30 Rule: Thunder <=30s after lightning -> take shelter; wait 30 mins after last thunder (Source: NDMA / CDC / NOAA Standards)",
+  "Indoor Plumbing/Electronics: Avoid water, sinks, corded electronics, concrete walls/floors with rebar (Source: CDC / Red Cross)",
+  "Vehicle Safety: Enclosed metal vehicle protects via metal shell conducting current around occupants, not rubber tires (Source: NOAA / CDC)",
+  "Outdoor Hazards: Avoid high ground, isolated tall trees, bodies of water (Source: NDMA / CDC)",
+  "Lightning Crouch: Squat low, heels together, head tucked, cover ears, balance on balls of feet; DO NOT lie flat (Source: NOAA / Red Cross)",
+  "Myths: Victim does NOT carry electrical charge, safe to give immediate CPR (Source: CDC / Red Cross)",
+  "Emergency 112 & First Aid: Call 112 immediately, start CPR + AED if unresponsive; hospital evaluation required for all struck victims (Source: Red Cross / Emergency Standards)"
  ]
 }
