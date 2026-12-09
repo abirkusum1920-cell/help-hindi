@@ -9,7 +9,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -88,6 +88,12 @@ def main(folder):
     if privacy not in ("public", "unlisted", "private"):
         privacy = "private"
     publish_at = (os.environ.get("YT_PUBLISH_AT") or "").strip() or None
+    if publish_at:
+        try:  # তৈরি হতে দেরি হয়ে প্রকাশের সময় পেরিয়ে গেলে — এখনই Public
+            if datetime.fromisoformat(publish_at) <= datetime.now(IST) + timedelta(minutes=10):
+                publish_at, privacy = None, "public"
+        except ValueError:
+            publish_at = None
     title, desc = info["title"], info.get("description") or ""
     tags = list(info.get("tags") or [])
     if info.get("kind") == "short":
