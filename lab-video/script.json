@@ -1,18 +1,18 @@
 {
- "title": "बाढ़ के पानी में कार फंसे तो कैसे निकलें?",
+ "title": "रसोई में LPG गैस लीक होने पर क्या करें?",
  "hook_style": "you",
  "scenes": [
   {
-   "narration": "अगर आपकी कार अचानक बाढ़ के पानी में फंस जाए, तो दरवाज़ा खोलने की कोशिश कभी मत करना!",
-   "on_screen": "दरवाज़ा मत खोलो!",
+   "narration": "क्या आप जानते हैं रसोई में LPG गैस लीक होने पर तुरंत क्या करना चाहिए और क्या नहीं?",
+   "on_screen": "गैस लीक होने पर क्या करें",
    "mark": "warn",
    "visual": "3d",
    "shot": {
-    "set": "flood",
-    "anim": "scared",
+    "set": "kitchen",
+    "anim": "nervous",
     "sink": [
-     0.4,
-     0.45
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -24,52 +24,28 @@
      "side": 0
     },
     "props": [
-     "car"
+     "gas_cylinder"
     ],
-    "effects": [
-     "rain",
-     "water_rise"
-    ],
+    "effects": [],
     "extra": [],
-    "labels": [
-     {
-      "bone": "waist",
-      "text": "पानी का दबाव"
-     }
-    ]
+    "labels": []
    },
    "mood": "suspense",
    "chapter": "",
    "audio": "voice00.mp3",
-   "dur": 5.429
+   "dur": 5.638
   },
   {
-   "narration": "बाहर पानी का भारी दबाव दरवाज़ा बंद कर देता है और सिर्फ 1 से 2 फ़ीट बहता पानी SUV तक को बहा सकता है।",
-   "on_screen": "अत्यधिक दबाव!",
-   "mark": "warn",
-   "visual": "card",
-   "card": {
-    "style": "big_number",
-    "title": "पानी का ख़तरा",
-    "number": "1 से 2 फ़ीट",
-    "line": "बहता पानी कार को आसानी से बहा सकता है"
-   },
-   "mood": "suspense",
-   "chapter": "",
-   "audio": "voice01.mp3",
-   "dur": 7.895
-  },
-  {
-   "narration": "पहले 30 से 60 सेकंड में अपनी सीटबेल्ट खोलें और तुरंत साइड विंडो नीचे करें।",
-   "on_screen": "शीशा नीचे करें",
+   "narration": "गैस लीक होने पर सबसे पहले किसी भी स्विच या लाइट को बिल्कुल न छुएं।",
+   "on_screen": "स्विच को बिल्कुल न छुएं",
    "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "flood",
-    "anim": "point_left",
+    "set": "kitchen",
+    "anim": "no",
     "sink": [
-     0.45,
-     0.5
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -78,34 +54,82 @@
     "camera": {
      "shot": "closeup",
      "move": "static",
-     "side": -15
+     "side": 0
     },
     "props": [
-     "car"
+     "gas_cylinder"
     ],
-    "effects": [
-     "rain",
-     "water_rise"
-    ],
+    "effects": [],
     "extra": [],
     "labels": []
    },
-   "mood": "epic",
+   "mood": "suspense",
    "chapter": "",
-   "audio": "voice02.mp3",
-   "dur": 5.276
+   "audio": "voice01.mp3",
+   "dur": 4.587
   },
   {
-   "narration": "पावर फेल हो तो हेडरेस्ट की लोहे की पिन से साइड शीशे के कोने पर मारें, सामने का विंडशील्ड न तोड़ें।",
-   "on_screen": "साइड विंडो तोड़ें",
+   "narration": "स्विच से निकलने वाली हल्की चिंगारी गैस में आग लगा सकती है।",
+   "on_screen": "चिंगारी से खतरा",
+   "mark": "warn",
+   "visual": "card",
+   "shot": {
+    "set": "kitchen",
+    "anim": "look_around",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "orbit",
+     "side": 10
+    },
+    "props": [
+     "gas_cylinder"
+    ],
+    "effects": [],
+    "extra": [],
+    "labels": []
+   },
+   "mood": "suspense",
+   "chapter": "",
+   "card": {
+    "style": "do_dont",
+    "title": "चिंगारी से रखें सावधानी",
+    "do": [
+     "शांत रहें"
+    ],
+    "dont": [
+     "स्विच को न छुएं"
+    ],
+    "number": "0",
+    "line": "चिंगारी गैस में आग लगा सकती है",
+    "left": "",
+    "left_label": "",
+    "right": "",
+    "right_label": "",
+    "steps": []
+   },
+   "locked_card": true,
+   "audio": "voice02.mp3",
+   "dur": 3.771
+  },
+  {
+   "narration": "तुरन्त बर्नर के नॉब बंद करें और सिलेंडर का मुख्य रेगुलेटर वाल्व बंद कर दें।",
+   "on_screen": "रेगुलेटर वाल्व बंद करें",
    "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "flood",
-    "anim": "shake_arms",
+    "set": "kitchen",
+    "anim": "crouch",
     "sink": [
-     0.5,
-     0.55
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -114,34 +138,106 @@
     "camera": {
      "shot": "medium",
      "move": "static",
-     "side": 15
+     "side": 0
     },
     "props": [
-     "car"
+     "gas_cylinder"
     ],
-    "effects": [
-     "rain",
-     "water_rise"
-    ],
+    "effects": [],
     "extra": [],
     "labels": []
    },
-   "mood": "epic",
+   "mood": "calm",
    "chapter": "",
    "audio": "voice03.mp3",
-   "dur": 6.898
+   "dur": 5.021
   },
   {
-   "narration": "खिड़की से निकलकर कार की छत पर चढ़ें और 112 पर कॉल करें। सुरक्षित होने पर अस्पताल ज़रूर जाएं।",
-   "on_screen": "112 पर कॉल करें",
+   "narration": "क्या करें और क्या न करें, इसे ध्यान से समझें।",
+   "on_screen": "सुरक्षित रहने के नियम",
+   "mark": "tip",
+   "visual": "card",
+   "card": {
+    "style": "do_dont",
+    "title": "LPG गैस सुरक्षा",
+    "do": [
+     "दरवाजे और खिड़कियां पूरी तरह खोलें",
+     "मुख्य रेगुलेटर वाल्व बंद करें",
+     "सुरक्षित बाहर निकलकर 112 पर कॉल करें"
+    ],
+    "dont": [
+     "कोई भी बिजली का स्विच ऑन-ऑफ न करें",
+     "एग्जॉस्ट फैन बिल्कुल न चलाएं",
+     "माचिस या लाइटर का इस्तेमाल न करें"
+    ]
+   },
+   "mood": "calm",
+   "chapter": "",
+   "audio": "voice04.mp3",
+   "dur": 3.865
+  },
+  {
+   "narration": "फिर सभी दरवाजे और खिड़कियां पूरी तरह खोल दें ताकि गैस बाहर निकल जाए।",
+   "on_screen": "खिड़कियां और दरवाजे खोलें",
+   "mark": "tip",
+   "visual": "card",
+   "shot": {
+    "set": "kitchen",
+    "anim": "explain",
+    "sink": [
+     0,
+     0
+    ],
+    "lean": [
+     0.0,
+     0.0
+    ],
+    "camera": {
+     "shot": "wide",
+     "move": "pull_out",
+     "side": 0
+    },
+    "props": [
+     "gas_cylinder"
+    ],
+    "effects": [],
+    "extra": [],
+    "labels": []
+   },
+   "mood": "calm",
+   "chapter": "",
+   "card": {
+    "style": "steps",
+    "title": "खिड़कियां और दरवाजे",
+    "do": [],
+    "dont": [],
+    "number": "",
+    "line": "तुरंत हवा आने दें",
+    "left": "",
+    "left_label": "",
+    "right": "",
+    "right_label": "",
+    "steps": [
+     "खिड़की खोलें",
+     "दरवाजा खोलें",
+     "बाहर जाएं"
+    ]
+   },
+   "locked_card": true,
+   "audio": "voice05.mp3",
+   "dur": 5.077
+  },
+  {
+   "narration": "घर के सभी लोगों को बाहर खुले में ले जाएं और तुरंत आपातकालीन सेवा 112 पर कॉल करें।",
+   "on_screen": "तुरंत 112 पर कॉल करें",
    "mark": "tip",
    "visual": "3d",
    "shot": {
-    "set": "flood",
+    "set": "room",
     "anim": "phone",
     "sink": [
-     0.55,
-     0.6
+     0,
+     0
     ],
     "lean": [
      0.0,
@@ -149,26 +245,21 @@
     ],
     "camera": {
      "shot": "medium",
-     "move": "pull_out",
+     "move": "static",
      "side": 0
     },
-    "props": [
-     "car"
-    ],
-    "effects": [
-     "rain",
-     "water_rise"
-    ],
+    "props": [],
+    "effects": [],
     "extra": [],
     "labels": []
    },
    "mood": "calm",
    "chapter": "",
-   "audio": "voice04.mp3",
-   "dur": 6.825
+   "audio": "voice06.mp3",
+   "dur": 6.12
   },
   {
-   "narration": "अगले एपिसोड में आकाशीय बिजली से बचाव — फॉलो करें HELP Hindi!",
+   "narration": "अगले एपिसोड में रसोई की आग बुझाने का सही तरीका — फॉलो करें HELP Hindi!",
    "on_screen": "फॉलो करें HELP Hindi",
    "mark": "",
    "visual": "3d",
@@ -195,41 +286,41 @@
     "labels": []
    },
    "is_end": true,
-   "audio": "voice05.mp3",
-   "dur": 4.243
+   "audio": "voice07.mp3",
+   "dur": 5.057
   }
  ],
- "end_line": "अगले एपिसोड में आकाशीय बिजली से बचाव — फॉलो करें HELP Hindi!",
- "next_topic": "आकाशीय बिजली से सुरक्षित कैसे रहें",
- "series": "प्राकृतिक आपदा से बचाव",
- "first_comment": "क्या आपको कार हेडरेस्ट निकालने का तरीका पता था? कमेंट में बताएं और अगले एपिसोड के लिए सब्सक्राइब करें!",
- "thumbnail_text": "बाढ़ में कार फंसे तो?",
+ "end_line": "अगले एपिसोड में रसोई की आग बुझाने का सही तरीका — फॉलो करें HELP Hindi!",
+ "next_topic": "रसोई में आग लगने पर क्या करें",
+ "series": "घरेलू सुरक्षा",
+ "first_comment": "क्या आपने कभी गैस लीक होने पर ये गलती की है? अगले एपिसोड में देखिए रसोई की आग से कैसे बचें!",
+ "thumbnail_text": "गैस लीक होने पर क्या करें?",
  "seo": {
-  "title": "बाढ़ के पानी में कार फंसे तो कैसे निकलें? Trapped in Flooded Car Rescue",
-  "description": "बाढ़ के पानी में कार फंसने पर दरवाज़ा खोलने की कोशिश न करें। 30-60 सेकंड में सीटबेल्ट खोलकर साइड विंडो से बाहर निकलें और छत पर चढ़कर 112 पर कॉल करें।",
+  "title": "रसोई में LPG गैस लीक होने पर क्या करें? सही तरीका",
+  "description": "रसोई में LPG गैस लीक होने पर क्या करना चाहिए और क्या नहीं? जानें सही सुरक्षा कदम: स्विच न छुएं, रेगुलेटर बंद करें और 112 पर कॉल करें।",
   "hashtags": [
    "#HELPHindi",
-   "#FloodSafety",
-   "#CarRescue"
+   "#GasLeakSafety",
+   "#KitchenSafety"
   ],
   "tags": [
-   "car in flood water hindi",
-   "baadh me car se kaise nikle",
-   "flood emergency car escape",
-   "car safety flood hindi",
-   "help hindi flood",
-   "ndma flood safety guidelines",
-   "112 emergency india",
-   "how to break car window"
+   "LPG gas leak safety",
+   "gas leak hone par kya kare",
+   "kitchen safety tips",
+   "NDMA safety guidelines",
+   "cylinder safety",
+   "helphindi",
+   "घर के खतरे",
+   "गैस लीक सुरक्षा"
   ]
  },
  "chapters": [],
  "facts_used": [
-  "1-2 feet of moving floodwater can sweep away vehicles including heavy SUVs (NOAA / NWS / NDMA)",
-  "Hydrostatic pressure makes opening doors underwater impossible until pressure equalizes (NDMA / NWS)",
-  "Act within 30-60 seconds to unbuckle seatbelts and open side windows before sinking or electrical failure (NDMA / Red Cross)",
-  "Use removable headrest metal pegs on side windows lower corners if power windows fail; front windshield is laminated safety glass and difficult to break (NDMA / Red Cross)",
-  "Climb onto car roof to signal for help and call emergency service 112 (NDMA)",
-  "Seek immediate hospital evaluation even after rescue due to delayed submersion complications like ARDS and aspiration pneumonia (WHO / Mayo Clinic)"
+  "Stay Calm & Keep Away From Ignition Sources - NDMA / Red Cross",
+  "Do NOT Touch Electrical Switches - NDMA / Red Cross",
+  "Shut Off the Main Gas Valve - NDMA / Red Cross",
+  "Ventilate the Premises - NDMA / Red Cross",
+  "Evacuate Everyone Immediately - NDMA / Red Cross",
+  "Call Emergency Services (112 / LPG Helpline 1906) - NDMA"
  ]
 }
