@@ -142,7 +142,7 @@ def subtitle(img, txt, W, H, vertical, low=False):
 def labels(img, track_pts, specs, W, H, vertical):
     """শরীরের অংশে তীর আর লেখা (যেমন 'कमर तक')"""
     d = ImageDraw.Draw(img)
-    size = 54 if vertical else 44
+    size = 66 if vertical else 50
     f = font(size)
     for lb in specs:
         p = track_pts.get(lb.get("bone"))
@@ -155,8 +155,11 @@ def labels(img, track_pts, specs, W, H, vertical):
         tx, ty = x + side * W * 0.24, y - H * 0.05
         tx = min(max(tx, W * 0.2), W * 0.8)
         d.line([(x, y), (tx - side * 10, ty + size * 0.6)], fill=YELLOW, width=5)
-        d.ellipse([x - 11, y - 11, x + 11, y + 11], fill=YELLOW, outline=BLACK, width=3)
-        outlined(d, (tx, ty), lb["text"], f, fill=YELLOW, stroke=6)
+        d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=YELLOW, outline=BLACK, width=3)
+        tw, th = text_size(d, lb["text"], f)
+        d.rounded_rectangle([tx - tw / 2 - 22, ty - th / 2 - 16, tx + tw / 2 + 22, ty + th / 2 + 22], radius=18,
+                            fill=(0, 0, 0), outline=YELLOW, width=4)
+        d.text((tx, ty + 3), lb["text"], font=f, fill=YELLOW, anchor="mm")
 
 
 def tag(img, txt, W, H):

@@ -504,7 +504,7 @@ def add_character(spec, hero=False):
     for f, sv, lv in ((1, sink[0], lean[0]), (NF, sink[1], lean[1])):
         if lv > 0.25 and SET in ("quicksand", "flood", "river", "beach"):
             # হেলে শুয়ে থাকলে কোমর কাদা/জলের ওপরে ভাসতে পারে না — কোমর থাকে প্রায় সমতলে
-            sv = max(sv, hp - 0.12)
+            sv = max(sv, hp + 0.05)  # কোমর সামান্য নিচে, পা পুরো কাদার তলায়; বুক-মাথা-হাত ওপরে
         th = math.radians(80 * lv)
         # কোমরকে কেন্দ্র করে পেছনে হেলানো (পা থেকে নয়), যাতে কোমর একই জায়গায় থাকে
         dy, dz = -hp * math.sin(th), (hp - sv) - hp * math.cos(th)
