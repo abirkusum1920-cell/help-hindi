@@ -1,0 +1,4 @@
+{"res": [720, 1280], "fps": 24, "frames": 48, "seed": 3, "set": "quicksand",
+ "hero": {"char": "Male_Adult_10", "anim": "nervous", "sink": [0.35, 0.85], "turn": 10},
+ "props": ["rocks"], "camera": {"shot": "medium", "move": "push_in", "side": 12},
+ "labels": [{"bone": "waist"}, {"bone": "right_hand"}]}

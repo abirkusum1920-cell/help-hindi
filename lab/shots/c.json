@@ -1,0 +1,4 @@
+{"res": [720, 1280], "fps": 24, "frames": 48, "seed": 7, "set": "kitchen",
+ "hero": {"char": "Male_Adult_10", "anim": "phone", "turn": -15},
+ "extra": [{"char": "Female_Adult_05", "anim": "cough", "pos": [1.3, 1.2], "turn": -30}],
+ "props": ["gas_cylinder"], "effects": ["fire_glow"], "camera": {"shot": "medium", "move": "static"}, "labels": []}
