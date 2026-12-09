@@ -1,0 +1,1 @@
+{"res": [1280, 720], "fps": 24, "frames": 40, "seed": 25, "set": "field", "hero": {"char": "Male_Adult_10", "anim": "walk", "sink": [0, 0], "lean": [0, 0]}, "props": [], "effects": [], "camera": {"shot": "wide", "move": "static", "side": -25}, "labels": [{"bone": "head"}]}

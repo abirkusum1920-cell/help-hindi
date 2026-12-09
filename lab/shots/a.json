@@ -1,1 +1,0 @@
-{"res": [720, 1280], "fps": 24, "frames": 145, "seed": 1051, "set": "quicksand", "samples": 6, "hero": {"char": "Male_Adult_10", "anim": "arms_out", "sink": [0.85, 0.85], "lean": [0.1, 0.8], "pos": [0, 0], "turn": 0}, "extra": [], "props": [], "effects": [], "camera": {"shot": "high", "move": "push_in", "side": 0}, "labels": [], "water_level": null}

@@ -1,0 +1,1 @@
+{"res": [1280, 720], "fps": 24, "frames": 40, "seed": 20, "set": "quicksand", "hero": {"char": "Male_Adult_10", "anim": "nervous", "sink": [0.85, 0.85], "lean": [0, 0]}, "props": [], "effects": [], "camera": {"shot": "medium", "move": "static", "side": 0}, "labels": [{"bone": "head"}]}

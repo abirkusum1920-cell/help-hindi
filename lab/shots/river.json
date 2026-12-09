@@ -1,0 +1,1 @@
+{"res": [1280, 720], "fps": 24, "frames": 40, "seed": 23, "set": "river", "hero": {"char": "Male_Adult_10", "anim": "arms_out", "sink": [1.0, 1.0], "lean": [0.6, 0.6]}, "props": [], "effects": [], "camera": {"shot": "wide", "move": "static", "side": 0}, "labels": [{"bone": "head"}]}
