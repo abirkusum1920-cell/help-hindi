@@ -172,13 +172,13 @@ jobs:
       - name: খাতা রেখে দেওয়া
         if: always()
         run: |
-          python -m studio.daily status ${{ job.status == 'success' && 'ok' || 'failed' }}
           git config user.name "help-hindi-bot"
           git config user.email "help-hindi-bot@users.noreply.github.com"
           # শুধু এই কাজে বদলানো খাতাগুলো (নিয়ন্ত্রণ কেন্দ্রের বদল যাতে মুছে না যায়)
           rm -rf /tmp/st && mkdir /tmp/st
-          for f in videos.json used_topics.json pending_comments.json playlists.json today.json; do
+          for f in videos.json used_topics.json pending_comments.json playlists.json; do
             [ -f state/$f ] && cp state/$f /tmp/st/; done
           git fetch -q origin "${GITHUB_REF_NAME}" && git checkout -q -f -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
-          cp /tmp/st/* state/
+          cp /tmp/st/* state/ 2>/dev/null || true
+          python -m studio.daily status ${{ job.status == 'success' && 'ok' || 'failed' }}
           git add state && git commit -qm "রোজকার ভিডিও: খাতা [skip ci]" && git push -q origin "HEAD:${GITHUB_REF_NAME}" || echo "nothing to push"

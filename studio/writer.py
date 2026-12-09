@@ -266,6 +266,10 @@ Use labels to point at body parts when the narration mentions them (e.g. waist d
 Write natural spoken Hindi (Devanagari) like a caring elder brother — simple words, short sentences, no heavy Sanskrit.
 Return JSON only, exactly this shape:
 {SCHEMA}"""
+    series = list(load(config.STATE / "playlists.json", {}).keys())
+    if series:
+        prompt += ("\n\nEXISTING SERIES (playlists) — for \"series\" reuse one of these EXACT names if the topic fits, "
+                   "only invent a new one for a clearly different kind of danger: " + json.dumps(series, ensure_ascii=False))
     text, _ = generate(prompt, json_mode=True, temperature=0.85)
     return parse_json(text)
 
