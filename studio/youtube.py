@@ -109,12 +109,24 @@ def upload(video_path, title, description, tags, *, privacy="private", ai_synthe
     raise YTError("আপলোড বারবার ব্যর্থ (সার্ভার সমস্যা)")
 
 
-def make_private(video_id):
-    """নির্ধারিত প্রকাশ বাতিল করে ভিডিও Private রাখা (মুছে ফেলা নয়)"""
+def _set_status(video_id, privacy, clear_schedule=True):
+    st = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+    if clear_schedule:
+        st["publishAt"] = None
     return _check(requests.put(f"{API}/videos", params={"part": "status"}, timeout=30,
                                headers=_h({"Content-Type": "application/json"}),
-                               json={"id": video_id, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
-                                                                "containsSyntheticMedia": True}}), "Private করা")
+                               json={"id": video_id, "status": st}), "অবস্থা বদল")
+
+
+def make_private(video_id):
+    """নির্ধারিত প্রকাশ বাতিল করে ভিডিও Private রাখা (মুছে ফেলা নয়)"""
+    _set_status(video_id, "private")
+    st = ((video_status(video_id) or {}).get("status") or {})
+    if st.get("publishAt"):
+        # সময় বাঁধা থেকে গেলে: এক মুহূর্ত Unlisted (শুধু লিংকে দেখা যায়) করে আবার Private — তাতে সময় মুছে যায়
+        _set_status(video_id, "unlisted")
+        _set_status(video_id, "private")
+    return video_status(video_id)
 
 
 def update_title(video_id, new_title):
