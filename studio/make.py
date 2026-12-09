@@ -163,7 +163,7 @@ def description(script, meta, music_names, chapters):
         lines += ["⏱️ अध्याय:"] + chapters + [""]
     lines += ["⚠️ " + config.EMERGENCY_LINE,
               "यह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।", ""]
-    src = meta.get("sources", [])[:6]
+    src = [x for x in meta.get("sources", []) if writer.good_source(x[0])][:6]
     if src:
         lines += ["📚 स्रोत:"] + [f"• {t} — {u}" for t, u in src] + [""]
     lines += ["🎬 दृश्य 3D एनिमेशन से बनाए गए हैं (असली घटना नहीं)।",

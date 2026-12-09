@@ -100,11 +100,18 @@ def recent_openings(n=10):
 
 
 # ------------------------------------------------------------------ গবেষণা
+BAD_SRC = re.compile(r"\b(film|song|album|character|novel|video game|band|TV series|season|episode|comics?|McQueen|Cars)\b", re.I)
+
+
+def good_source(title):
+    return not BAD_SRC.search(title or "")
+
+
 def wikipedia(terms, per_term=2, chars=4000):
     import requests
     api = "https://en.wikipedia.org/w/api.php"
     texts, sources, seen = [], [], set()
-    bad = re.compile(r"\b(film|song|album|character|novel|video game|band|TV series|season|episode|comics?)\b", re.I)
+    bad = BAD_SRC
     for term in terms:
         try:
             # আগে ঠিক ওই নামের নিবন্ধ; না পেলে খোঁজ — আর খোঁজে শব্দ মিলতে হবে (যেমন 'Lightning McQueen' বাদ)
