@@ -201,27 +201,38 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
         outlined(d, (W / 2, ty), title, font(80 if vertical else 66), fill=pal["accent"], stroke=6)
     appear = lambda k, n: t >= min(dur * 0.7, 0.35 + k * max(0.35, dur * 0.6 / max(1, n)))  # noqa: E731
     if st == "do_dont":
-        dos, donts = card.get("do", [])[:3], card.get("dont", [])[:3]
-        f = font(62 if vertical else 50, bold=True)
+        dos = [str(x) for x in (card.get("do") or []) if str(x).strip()][:3]
+        donts = [str(x) for x in (card.get("dont") or []) if str(x).strip()][:3]
         if vertical:
             boxes = [(GREEN, "करें", dos, "tip", H * 0.26), (RED, "न करें", donts, "myth", H * 0.52)]
-            bw = W * 0.86
+            bw, hgt = W * 0.86, H * 0.235
         else:
             boxes = [(GREEN, "करें", dos, "tip", H * 0.27), (RED, "न करें", donts, "myth", H * 0.27)]
-            bw = W * 0.42
+            bw, hgt = W * 0.42, H * 0.55
         n = len(dos) + len(donts)
         k = 0
         for bi, (col, head, items, kind, y) in enumerate(boxes):
             x0 = (W - bw) / 2 if vertical else (W * 0.06 if bi == 0 else W * 0.52)
-            hgt = H * (0.235 if vertical else 0.55)
             d.rounded_rectangle([x0, y, x0 + bw, y + hgt], radius=30, fill=pal["card"], outline=col, width=6)
             icon(d, x0 + 60, y + 60, 34, kind)
             d.text((x0 + 112, y + 60), head, font=font(56), fill=col, anchor="lm")
-            for i, it in enumerate(items):
+            # সব লেখা বাক্সে ধরাতে অক্ষরের মাপ ঠিক করা (লাইন একটার ওপর আরেকটা যাতে না পড়ে)
+            room = hgt - 125
+            for size in ((62, 56, 50, 44, 40) if vertical else (50, 46, 42, 38, 34)):
+                fi = font(size, bold=True)
+                wrapped = [wrap(d, "• " + it, fi, bw - 70)[:2] for it in items]
+                need = sum(len(w) for w in wrapped) * size * 1.3 + max(0, len(items) - 1) * size * 0.35
+                if need <= room:
+                    break
+            yy = y + 112
+            for w in wrapped:
                 if appear(k, n):
-                    for j, ln in enumerate(wrap(d, it, f, bw - 80)[:2]):
-                        d.text((x0 + 40, y + 130 + i * (hgt - 150) / max(1, len(items)) + j * 62), ln, font=f,
-                               fill=WHITE)
+                    for ln in w:
+                        d.text((x0 + 36, yy), ln, font=fi, fill=WHITE)
+                        yy += size * 1.3
+                else:
+                    yy += len(w) * size * 1.3
+                yy += size * 0.35
                 k += 1
     elif st == "compare":
         cols = [(card.get("left", ""), card.get("left_label", ""), RED), (card.get("right", ""), card.get("right_label", ""), GREEN)]

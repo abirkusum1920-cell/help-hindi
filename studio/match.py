@@ -62,13 +62,15 @@ def plan_check(script, vocab):
 
 Allowed shot values: {vocab}
 
-You are a strict video editor. For EVERY scene with visual "3d", check: does the picture described by its "shot"
-clearly SHOW what the narration of that scene is talking about (the same place, the same action, the same danger)?
-A viewer must never hear about X while seeing something unrelated.
-- If yes: verdict "ok".
-- If a different allowed shot would show it: verdict "reshot" and give a corrected full "shot" (same keys, allowed values only).
-- If the narration talks about something the 3D world cannot show: verdict "card" and give a "card" that shows the
-  narration's key point in big Hindi text ({CARD_SPEC}).
+You are a careful video editor. For EVERY scene with visual "3d", check: does the picture described by its "shot"
+fit what the narration of that scene is talking about — the same PLACE and SITUATION, and the person doing something
+that suits it? A viewer must never hear about X while seeing an unrelated place or situation.
+Small actions that the 3D world cannot show (turning a knob, pressing a switch) are acceptable in a 3d scene IF the place
+and situation are right — the big on-screen text names the action. Prefer keeping 3d scenes; at most 2 cards in a Short.
+- If it fits: verdict "ok".
+- If a different allowed shot would fit better: verdict "reshot" and give a corrected full "shot" (same keys, allowed values only).
+- Only if the MAIN object/place of the narration cannot be shown at all (inside a car, an animal, a rope rescue, first
+  aid on a body…): verdict "card" and give a "card" with the narration's key point in big Hindi text ({CARD_SPEC}).
 Do not touch narration. Scenes:
 {json.dumps(scenes, ensure_ascii=False)}
 JSON only: {{"scenes": [{{"i": 0, "verdict": "ok|reshot|card", "why": "short Bengali", "shot": {{}}, "card": {{}}}}]}}"""
@@ -123,10 +125,12 @@ def frame_check(script, dirs):
     if not items:
         return {}, True, []
     prompt = f"""These {len(imgs)} images are frames from a Hindi survival-tips video, in order. For each image, the Hindi
-narration heard at that moment is given. Judge ONLY whether the picture fits what is being said (same kind of place
-and situation, the person doing something that matches, nothing contradicting the words). Simple 3D graphics are fine.
-A frame FAILS if the narration talks about something clearly not in the picture (e.g. talks about a car, a snake, a
-door, first aid, but none is shown) or the picture shows the opposite of the advice.
+narration heard at that moment is given. Judge whether the picture fits what is being said: the same kind of place and
+situation, and nothing contradicting the words. Simple 3D graphics are fine, and small actions (a knob, a switch) need not
+be visible when the place and situation are right — the on-screen text names them.
+A frame FAILS only if the narration's MAIN subject is clearly absent (e.g. talks about being in a car, a snake, a boat,
+first aid on a person, but none is shown), the place is wrong (talks about a kitchen, picture is a road), or the picture
+shows the opposite of the advice.
 For every failed frame, also give an info card that shows the narration's key point in big Hindi text ({CARD_SPEC}).
 Items: {json.dumps(items, ensure_ascii=False)}
 JSON only: {{"frames": [{{"image": 1, "fits": true or false, "why": "short Bengali", "card": {{}}}}]}}"""

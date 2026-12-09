@@ -379,6 +379,12 @@ def clean(script, kind):
             c = sc["card"] = sc.get("card") or {}
             if c.get("style") not in ("do_dont", "big_number", "compare", "steps"):
                 c["style"] = "steps" if c.get("steps") else "big_number"
+            if c["style"] == "do_dont" and not (c.get("do") and c.get("dont")):
+                # এক দিক ফাঁকা "করুন/করবেন না" দেখতে খারাপ — ধাপের কার্ড বানানো
+                items = [x for x in (c.get("do") or []) + (c.get("dont") or []) if str(x).strip()]
+                c.update({"style": "steps", "steps": items or [sc.get("on_screen", "")]})
+            if c["style"] == "steps" and not [x for x in (c.get("steps") or []) if str(x).strip()]:
+                c.update({"style": "big_number", "number": "!", "line": sc.get("on_screen", "")})
             if c["style"] == "big_number" and not c.get("number"):
                 c.update({"number": "112", "line": c.get("line") or sc.get("on_screen", "")})
     # Short-এ অন্তত একটা কার্ড: শেষের দিকের ✅ দৃশ্যকে "ধাপের সারাংশ" কার্ড বানানো
