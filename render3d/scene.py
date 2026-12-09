@@ -29,11 +29,12 @@ import random
 import sys
 
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
 RB, SHOT_PATH, OUT = argv[0], argv[1], argv[2]
 F0, F1 = int(argv[3]), int(argv[4])
+STEP = int(argv[5]) if len(argv) > 5 else 1
 SHOT = json.load(open(SHOT_PATH, encoding="utf-8"))
 os.makedirs(OUT, exist_ok=True)
 random.seed(SHOT.get("seed", 1))
@@ -121,7 +122,7 @@ def ground(material, size=200):
     return add("plane", (0, 0, 0), material=material, size=size)
 
 
-def sky(top=None, bottom=None, strength=0.6, elev=40, dust=1.0):
+def sky(top=None, bottom=None, strength=0.38, elev=40, dust=0.4):
     """বাস্তবের মতো আকাশ (Nishita)। ঝড়ের দিনে কম আলো।"""
     w = bpy.data.worlds.new("sky")
     scene.world = w
@@ -204,9 +205,14 @@ def build_set():
     global water_obj
     s = SET
     if s == "quicksand":
-        ground(noise_mat("sand", (0.52, 0.39, 0.23), (0.8, 0.66, 0.44), 35))
-        add("circle", (0, 0, 0.004), material=mat("wet", (0.27, 0.2, 0.12), rough=0.35), vertices=64,
-            radius=1.3, fill_type="NGON")
+        ground(noise_mat("sand", (0.3, 0.2, 0.1), (0.5, 0.36, 0.2), 35))
+        add("circle", (0, 0, 0.004), material=noise_mat("wet", (0.07, 0.045, 0.025), (0.16, 0.11, 0.06), 9,
+                                                        rough=0.22, bump=0.4), vertices=64, radius=2.4, fill_type="NGON")
+        for i in range(10):  # কাদার ছোট ছোট গোল দাগ
+            a = random.uniform(0, 6.28)
+            r = random.uniform(1.0, 2.2)
+            add("circle", (math.cos(a) * r, math.sin(a) * r, 0.006), material=mat("mudspot", (0.05, 0.035, 0.02), rough=0.15),
+                vertices=16, radius=random.uniform(0.08, 0.25), fill_type="NGON")
         for i in range(14):
             a = random.uniform(0, 6.28)
             r = random.uniform(4, 14)
@@ -214,11 +220,11 @@ def build_set():
                 material=mat("rock", (0.4, 0.36, 0.3)), subdivisions=1)
         for i in range(9):
             add("uv_sphere", (random.uniform(-70, 70), random.uniform(45, 90), -9), (random.uniform(18, 30), 12, 11),
-                material=noise_mat("dune", (0.62, 0.47, 0.28), (0.78, 0.62, 0.4), 4, bump=0))
+                material=noise_mat("dune", (0.42, 0.29, 0.15), (0.58, 0.42, 0.24), 4, bump=0))
         sky()
-        sun(3.2, 45, 25)
+        sun(2.6, 40, 25)
     elif s in ("beach", "sea"):
-        ground(noise_mat("sand", (0.72, 0.62, 0.45), (0.88, 0.8, 0.62), 30))
+        ground(noise_mat("sand", (0.45, 0.36, 0.22), (0.62, 0.52, 0.34), 30))
         water_obj = water(0.0)
         water_obj.location = (0, 30, 0.02)
         sky()
@@ -330,6 +336,43 @@ def fix_textures(av_dir):
             m.blend_method = "HASHED"
 
 
+def skin_tint(meshes, rgb=(0.8, 0.64, 0.52)):
+    """ভারতীয় গায়ের রঙের কাছাকাছি করতে মুখ/শরীরের ছবিতে হালকা বাদামি গুণ"""
+    done = set()
+    for o in meshes:
+        for m in o.data.materials:
+            if not m or m.name in done or not m.use_nodes or "opacity" in m.name.lower():
+                continue
+            done.add(m.name)
+            nt = m.node_tree
+            b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if not b or not b.inputs["Base Color"].links:
+                continue
+            src = b.inputs["Base Color"].links[0].from_socket
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.blend_type = "MULTIPLY"
+            mix.inputs["Factor"].default_value = 1.0
+            nt.links.new(src, mix.inputs[6])
+            # মুখে পুরো, শরীরের ছবিতে (জামা-সহ) হালকা — জামার লাল রং যাতে না মরে
+            k = 1.0 if "head" in m.name.lower() else 0.45
+            mix.inputs[7].default_value = (*(1 - k * (1 - c) for c in rgb), 1)
+            nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+
+
+def attach_phone(arm):
+    pb = arm.pose.bones.get("Bip01 R Hand")
+    if not pb:
+        return
+    bpy.context.view_layer.update()
+    wpos = arm.matrix_world @ pb.tail
+    ph = add("cube", (0, 0, 0), material=mat("phone", (0.02, 0.02, 0.025), rough=0.25, metal=0.3), size=1)
+    ph.parent = arm
+    ph.parent_type = "BONE"
+    ph.parent_bone = pb.name
+    ph.matrix_world = Matrix.Translation(wpos) @ Matrix.Diagonal((0.075, 0.012, 0.15, 1))
+
+
 def find_anim(prefix, key):
     base = ANIMS.get(key, key)
     for d in ANIM_DIRS:
@@ -410,6 +453,8 @@ def add_character(spec, hero=False):
         if o.type == "EMPTY":
             o.hide_render = True
     fix_textures(d)
+    if hero and SHOT.get("skin_tint", True):
+        skin_tint(meshes)
     aarm = load_anim_rig(spec.get("anim", "idle"), female)
     # দুটো কঙ্কালই একই মাপে, একই জায়গায়
     aarm.scale = arm.scale
@@ -468,6 +513,9 @@ def add_character(spec, hero=False):
         for k in fc.keyframe_points:
             k.interpolation = "SINE"
             k.easing = "EASE_IN_OUT"
+    if spec.get("anim") == "phone":
+        scene.frame_set(1)
+        attach_phone(arm)
     return rig, arm
 
 
@@ -626,7 +674,7 @@ if "night" in EFFECTS or SET in ("night_road", "storm_field"):
 
 labels = SHOT.get("labels", [])
 track = {}
-for f in range(F0, F1 + 1):
+for f in range(F0, F1 + 1, STEP):
     scene.frame_set(f)
     r.filepath = f"{OUT}/f{f:05d}.jpg"
     bpy.ops.render.render(write_still=True)

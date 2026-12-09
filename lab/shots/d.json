@@ -1,0 +1,2 @@
+{"res": [720, 1280], "fps": 24, "frames": 40, "seed": 9, "set": "studio",
+ "hero": {"char": "Male_Adult_10", "anim": "wave"}, "camera": {"shot": "medium", "move": "push_in", "side": 10}, "labels": []}
