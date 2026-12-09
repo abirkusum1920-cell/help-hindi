@@ -224,7 +224,7 @@ def build_set():
         sky()
         sun(2.6, 40, 25)
     elif s in ("beach", "sea"):
-        ground(noise_mat("sand", (0.45, 0.36, 0.22), (0.62, 0.52, 0.34), 30))
+        ground(noise_mat("sand", (0.33, 0.24, 0.13), (0.5, 0.39, 0.23), 30))
         water_obj = water(0.0)
         water_obj.location = (0, 112, 0.02)  # সমুদ্র শুরু হয় চরিত্রের ১২ মিটার পেছনে
         sky()
@@ -557,7 +557,7 @@ def build_props(hero_rig):
             for i in range(5):
                 add("cone", (hx - 1.5 + random.uniform(-.3, .3), hy + 1.5 + random.uniform(-.3, .3), 0.4),
                     (0.25, 0.25, random.uniform(0.4, 0.8)),
-                    material=mat("flame", (1, 0.3, 0.02), emit=(1, 0.32, 0.03), emit_strength=2.5), vertices=8)
+                    material=mat("flame", (1, 0.25, 0.0), emit=(1, 0.22, 0.0), emit_strength=1.2), vertices=8)
     if "lightning" in EFFECTS:
         L = sun(0, 70, 10, (0.85, 0.9, 1.0))
         for f, e in ((1, 0), (int(NF * .3), 0), (int(NF * .3) + 1, 25), (int(NF * .3) + 3, 0),
