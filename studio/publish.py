@@ -44,6 +44,43 @@ def record(info, result):
     writer.remember_topic(info.get("topic", ""))
 
 
+PENDING = config.STATE / "pending_comments.json"
+
+
+def queue_comment(video_id, text):
+    try:
+        q = json.loads(PENDING.read_text(encoding="utf-8"))
+    except Exception:
+        q = []
+    q = [x for x in q if x.get("video_id") != video_id] + [{"video_id": video_id, "text": text}]
+    PENDING.parent.mkdir(exist_ok=True)
+    PENDING.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def post_pending():
+    """অপেক্ষায় থাকা প্রথম কমেন্ট — ভিডিও Public হয়ে গেলে পোস্ট করা। ফেরত: কতগুলো পোস্ট হল"""
+    try:
+        q = json.loads(PENDING.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    left, done = [], 0
+    for x in q:
+        st = ((youtube.video_status(x["video_id"]) or {}).get("status") or {})
+        if not st:  # ভিডিও মুছে ফেলা হয়েছে
+            continue
+        if st.get("privacyStatus") != "public":
+            left.append(x)
+            continue
+        try:
+            youtube.post_comment(x["video_id"], x["text"])
+            done += 1
+        except youtube.YTError as e:
+            print("  [প্রথম কমেন্ট] হয়নি:", str(e)[:200])
+            left.append(x)
+    PENDING.write_text(json.dumps(left, ensure_ascii=False, indent=1), encoding="utf-8")
+    return done
+
+
 def main(folder):
     d = Path(folder)
     info = json.loads((d / "info.json").read_text(encoding="utf-8"))
@@ -88,11 +125,17 @@ def main(folder):
     if pl_url:
         first += f"\n\n📚 \"{info['series']}\" के सभी वीडियो: {pl_url}"
     first += "\n\n🔔 मुसीबत में जान बचाने वाली ऐसी ही बातों के लिए HELP Hindi को फ़ॉलो करें!"
-    try:
-        youtube.post_comment(v["id"], first.strip())
-        result["first_comment"] = "ok"
-    except youtube.YTError as e:
-        result["first_comment"] = f"হয়নি: {e}"[:300]
+    if privacy == "public" and not publish_at:
+        try:
+            youtube.post_comment(v["id"], first.strip())
+            result["first_comment"] = "ok"
+        except youtube.YTError as e:
+            result["first_comment"] = f"হয়নি: {e}"[:300]
+            queue_comment(v["id"], first.strip())
+    else:
+        # Private ভিডিওতে কমেন্ট করা যায় না — Public হলে কমেন্টের কাজ নিজে থেকে পোস্ট করবে
+        queue_comment(v["id"], first.strip())
+        result["first_comment"] = "অপেক্ষায় (ভিডিও Public হলে পোস্ট হবে)"
 
     time.sleep(20)
     st = (youtube.video_status(v["id"]) or {}).get("status", {})
