@@ -37,7 +37,12 @@ def load(p, default):
 def lessons(kind):
     t = (config.ROOT / "knowledge" / "lessons.md").read_text(encoding="utf-8")
     drop = "[বড়]" if kind == "short" else "[Short]"
-    keep = [ln for ln in t.splitlines() if drop not in ln]
+    keep, skip = [], False
+    for ln in t.splitlines():
+        if ln.startswith("## "):  # পুরো অংশ বাদ, শুধু শিরোনাম নয়
+            skip = drop in ln
+        if not skip and drop not in ln:
+            keep.append(ln)
     return "\n".join(keep)
 
 
@@ -191,7 +196,8 @@ SCHEMA = """{
         "left": "for compare: left value", "left_label": "...", "right": "right value", "right_label": "...",
         "steps": ["for steps: 2-5 very short Hindi steps"]
       },
-      "mood": "suspense | epic | calm | emotional | wonder"
+      "mood": "suspense | epic | calm | emotional | wonder",
+      "chapter": "ONLY in long videos: short Hindi chapter name on the FIRST scene of each chapter (5-8 chapters), else ''"
     }
   ],
   "end_line": "for Shorts: 'अगले एपिसोड में <topic in <=6 words> — फॉलो करें HELP Hindi!' ; for long: closing line",
@@ -238,7 +244,7 @@ Tips: quicksand/flood/river/beach use "sink" (0.85 = waist deep). Floating/sprea
 anim "arms_out". Calling for help = anim "phone". Explaining = set "studio" + anim "explain"/"point_left"/"point_right".
 Scared = "nervous"/"scared"/"look_around". Correct steps should SHOW the character doing the step when possible.
 Use labels to point at body parts when the narration mentions them (e.g. waist deep → {{"bone": "waist", "text": "कमर तक"}}).
-{"Short: first scene MUST be a 3d scene with the character already in danger; use 1-2 cards max." if vertical else "Long: a 3d scene or card every scene; a card every 6-8 scenes; camera variety."}
+{"Short: first scene MUST be a 3d scene with the character already in danger. EXACTLY 1 or 2 scenes must be visual='card' (e.g. a do_dont or steps summary, or a big_number fact) — never the first or last scene." if vertical else "Long: first scene a dramatic 3d scene. Make 5-7 of the scenes visual='card' (spread out, one every 4-6 scenes) and use all four card styles at least once. Vary camera shot/move/side every scene. Show a real story: the character walks into the situation, faces the danger, then does each correct step. Give 'chapter' names (5-8 chapters, first one on scene 1)."}
 
 Write natural spoken Hindi (Devanagari) like a caring elder brother — simple words, short sentences, no heavy Sanskrit.
 Return JSON only, exactly this shape:
@@ -311,4 +317,17 @@ def clean(script, kind):
                 s["camera"]["shot"] = "medium"  # লেবেলের অংশ যাতে ছবিতে থাকে
         else:
             sc.setdefault("card", {"style": "big_number", "number": "112", "line": sc.get("on_screen", "")})
+            c = sc["card"] = sc.get("card") or {}
+            if c.get("style") not in ("do_dont", "big_number", "compare", "steps"):
+                c["style"] = "steps" if c.get("steps") else "big_number"
+            if c["style"] == "big_number" and not c.get("number"):
+                c.update({"number": "112", "line": c.get("line") or sc.get("on_screen", "")})
+    # Short-এ অন্তত একটা কার্ড: শেষের দিকের ✅ দৃশ্যকে "ধাপের সারাংশ" কার্ড বানানো
+    scenes = script.get("scenes", [])
+    if kind == "short" and scenes and not any(s.get("visual") == "card" for s in scenes):
+        tips = [s for s in scenes[1:] if s.get("mark") == "tip" and s.get("on_screen")]
+        if len(tips) >= 2:
+            last = tips[-1]
+            last["visual"] = "card"
+            last["card"] = {"style": "steps", "title": "बचने के कदम", "steps": [t["on_screen"] for t in tips][:5]}
     return script

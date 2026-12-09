@@ -21,7 +21,7 @@ from . import config, writer
 
 IST = ZoneInfo("Asia/Kolkata")
 PAD = 0.18           # দৃশ্যের শেষে বিরতি (compose.py-র সঙ্গে মিল রাখতে হবে)
-CHUNK = 72           # একটা রেন্ডার-মেশিন সর্বোচ্চ কত ফ্রেম করবে
+CHUNK = {"short": 72, "long": 110}  # একটা রেন্ডার-মেশিন সর্বোচ্চ কত ফ্রেম করবে
 HERO = "Male_Adult_10"
 RENDER_RES = {"short": [720, 1280], "long": [1280, 720]}
 
@@ -116,7 +116,7 @@ def build_shots(job, script, kind):
             continue
         frames = math.ceil((durs_i + PAD) * config.FPS) + 2
         dump(job / "shots" / f"{i:02d}.json", shot_spec(sc, i, kind, frames))
-        n = math.ceil(frames / CHUNK)          # সমান ভাগ — শেষে ১-২ ফ্রেমের ছোট ভাগ যাতে না হয়
+        n = math.ceil(frames / CHUNK[kind])          # সমান ভাগ — শেষে ১-২ ফ্রেমের ছোট ভাগ যাতে না হয়
         size = math.ceil(frames / n)
         for f0 in range(1, frames + 1, size):
             matrix.append({"scene": f"{i:02d}", "f0": f0, "f1": min(frames, f0 + size - 1)})
@@ -140,13 +140,18 @@ def reshot(args):
 
 # ------------------------------------------------------------------ assemble
 def chapters_for(script, starts):
-    out = []
+    """YouTube-এর নিয়ম: প্রথমটা 00:00, অন্তত ৩টা, প্রতিটা অন্তত ১০ সেকেন্ড"""
+    marks = []
     for sc, st in zip(script["scenes"], starts):
-        name = sc.get("chapter")
-        if name:
-            out.append(f"{int(st // 60):02d}:{int(st % 60):02d} {name}")
-    if out and not out[0].startswith("00:00"):
-        out.insert(0, "00:00 शुरुआत")
+        name = (sc.get("chapter") or "").strip()
+        if name and not sc.get("is_end"):
+            if marks and st - marks[-1][0] < 12:
+                continue
+            marks.append([st, name])
+    if not marks:
+        return []
+    marks[0][0] = 0
+    out = [f"{int(t // 60)}:{int(t % 60):02d} {n}" for t, n in marks]
     return out if len(out) >= 3 else []
 
 

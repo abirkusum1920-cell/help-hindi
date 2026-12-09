@@ -263,8 +263,9 @@ def card_frame(card, pal, W, H, t, dur, vertical, mark):
         icon(d, W / 2 - tw / 2 - 60, ty, 38, mark)
     # হালকা লোগো-জলছাপ, যাতে কার্ড ফাঁকা না লাগে
     if WM is not None:
-        wm = WM.resize((int(W * 0.5), int(W * 0.5)))
-        img.paste(wm, (int(W * 0.62), int(H - W * 0.38)), wm)
+        k = int(min(W, H) * 0.5)
+        wm = WM.resize((k, k))
+        img.paste(wm, (int(W - k * 0.75), int(H - k * 0.75)), wm)
     return img
 
 

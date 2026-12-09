@@ -122,7 +122,7 @@ def ground(material, size=200):
     return add("plane", (0, 0, 0), material=material, size=size)
 
 
-def sky(top=None, bottom=None, strength=0.38, elev=40, dust=0.4):
+def sky(top=None, bottom=None, strength=0.38, elev=40, dust=0.4, mixf=0.75):
     """বাস্তবের মতো আকাশ (Nishita)। ঝড়ের দিনে কম আলো।"""
     w = bpy.data.worlds.new("sky")
     scene.world = w
@@ -139,7 +139,7 @@ def sky(top=None, bottom=None, strength=0.38, elev=40, dust=0.4):
     if top is not None:  # রং মেশানো (ঝড়/রাত)
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
-        mix.inputs["Factor"].default_value = 0.75
+        mix.inputs["Factor"].default_value = 1 - mixf  # ০ = শুধু নিজের রং (A), ১ = শুধু আসল আকাশ (B)
         mix.inputs[6].default_value = (*top, 1)
         nt.links.new(sk.outputs["Color"], mix.inputs[7])
         nt.links.new(mix.outputs[2], nt.nodes["Background"].inputs["Color"])
@@ -176,15 +176,15 @@ def house(x, y, w=4, d=4, h=3, color=(0.8, 0.7, 0.55)):
     add("cube", (x, y, h + 0.25), (w / 2 + 0.2, d / 2 + 0.2, 0.25), material=mat("roof", (0.5, 0.2, 0.15)))
 
 
-def water(z, color=(0.08, 0.22, 0.28), size=200, muddy=False):
-    c = (0.32, 0.25, 0.15) if muddy else color
+def water(z, color=(0.03, 0.12, 0.16), size=200, muddy=False):
+    c = (0.16, 0.11, 0.05) if muddy else color
     m = bpy.data.materials.new("water")
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*c, 1)
-    b.inputs["Roughness"].default_value = 0.08
-    b.inputs["Specular IOR Level"].default_value = 0.7
+    b.inputs["Roughness"].default_value = 0.18
+    b.inputs["Specular IOR Level"].default_value = 0.25
     n = nt.nodes.new("ShaderNodeTexNoise")
     n.inputs["Scale"].default_value = 6
     bp = nt.nodes.new("ShaderNodeBump")
@@ -226,7 +226,7 @@ def build_set():
     elif s in ("beach", "sea"):
         ground(noise_mat("sand", (0.45, 0.36, 0.22), (0.62, 0.52, 0.34), 30))
         water_obj = water(0.0)
-        water_obj.location = (0, 30, 0.02)
+        water_obj.location = (0, 112, 0.02)  # সমুদ্র শুরু হয় চরিত্রের ১২ মিটার পেছনে
         sky()
         sun(3.5, 50, 20)
     elif s in ("flood", "river"):
@@ -236,7 +236,7 @@ def build_set():
             house(x, random.uniform(8, 14), color=(0.85, 0.78, 0.6))
         for x in (-14, 18):
             tree(x, 6)
-        sky((0.45, 0.5, 0.58), (0.7, 0.72, 0.75), 0.9) if s == "flood" else sky()
+        sky((0.45, 0.5, 0.58), (0.7, 0.72, 0.75), 0.35) if s == "flood" else sky()
         sun(2.2 if s == "flood" else 3.2, 45, 25)
     elif s in ("forest", "field", "storm_field"):
         ground(noise_mat("grass", (0.13, 0.3, 0.08), (0.3, 0.45, 0.15), 25))
@@ -249,7 +249,7 @@ def build_set():
             for i in range(6):
                 tree(random.uniform(-25, 25), random.uniform(12, 30))
         if s == "storm_field":
-            sky((0.12, 0.14, 0.2), (0.3, 0.32, 0.38), 0.5)
+            sky((0.12, 0.14, 0.2), (0.3, 0.32, 0.38), 0.35, mixf=0.9)
             sun(0.8, 40, 20, (0.7, 0.75, 0.9))
         else:
             sky()
@@ -266,7 +266,8 @@ def build_set():
                 add("cube", (side * random.uniform(11, 14), i * 9 - 10, h / 2), (3, 3.5, h / 2),
                     material=mat("bldg", (random.uniform(.5, .8), random.uniform(.45, .7), random.uniform(.4, .65))))
         if s == "night_road":
-            sky((0.02, 0.03, 0.07), (0.05, 0.06, 0.12), 0.4)
+            sky((0.01, 0.015, 0.04), (0.05, 0.06, 0.12), 0.25, mixf=1.0)
+            point((0, -3, 3), 120, (0.6, 0.7, 1.0), 2.0)  # চাঁদের মতো হালকা আলো, চরিত্র যাতে দেখা যায়
             for y in range(-10, 50, 12):
                 point((-5, y, 5), 800, (1, 0.8, 0.5), 0.2)
         else:
@@ -556,7 +557,7 @@ def build_props(hero_rig):
             for i in range(5):
                 add("cone", (hx - 1.5 + random.uniform(-.3, .3), hy + 1.5 + random.uniform(-.3, .3), 0.4),
                     (0.25, 0.25, random.uniform(0.4, 0.8)),
-                    material=mat("flame", (1, 0.4, 0.05), emit=(1, 0.45, 0.05), emit_strength=8), vertices=8)
+                    material=mat("flame", (1, 0.3, 0.02), emit=(1, 0.32, 0.03), emit_strength=2.5), vertices=8)
     if "lightning" in EFFECTS:
         L = sun(0, 70, 10, (0.85, 0.9, 1.0))
         for f, e in ((1, 0), (int(NF * .3), 0), (int(NF * .3) + 1, 25), (int(NF * .3) + 3, 0),
@@ -672,8 +673,10 @@ r.image_settings.file_format = "JPEG"
 r.image_settings.quality = 92
 scene.view_settings.view_transform = "AgX"
 scene.view_settings.look = "AgX - Punchy"
-if "night" in EFFECTS or SET in ("night_road", "storm_field"):
-    scene.view_settings.exposure = 0.6
+if "night" in EFFECTS or SET == "night_road":
+    scene.view_settings.exposure = 0.2
+elif SET == "storm_field":
+    scene.view_settings.exposure = -0.2
 elif SET not in ("room", "kitchen", "studio"):
     scene.view_settings.exposure = -0.35  # খোলা আকাশে রং যাতে ফ্যাকাশে না হয়
 

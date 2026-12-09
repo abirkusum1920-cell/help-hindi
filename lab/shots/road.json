@@ -1,1 +1,0 @@
-{"res": [1280, 720], "fps": 24, "frames": 40, "seed": 27, "set": "road", "hero": {"char": "Male_Adult_10", "anim": "phone", "sink": [0, 0], "lean": [0, 0]}, "props": ["car"], "effects": [], "camera": {"shot": "wide", "move": "static", "side": 20}, "labels": [{"bone": "head"}]}
