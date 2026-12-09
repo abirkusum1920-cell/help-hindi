@@ -1,0 +1,17 @@
+{
+ "time": "2026-12-09 11:33",
+ "scopes": [
+  "https://www.googleapis.com/auth/youtube",
+  "https://www.googleapis.com/auth/youtube.force-ssl",
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/yt-analytics.readonly"
+ ],
+ "channels": [
+  {
+   "id": "UCU_I45w202Dwg7n-ANaVfjQ",
+   "title": "power gaming abir",
+   "handle": "@powergamingabir"
+  }
+ ],
+ "ok": false
+}
