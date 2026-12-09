@@ -21,6 +21,7 @@ shot.json:
 }
 """
 import bpy
+import numpy as np
 import json
 import math
 import os
@@ -424,8 +425,15 @@ def add_character(spec, hero=False):
         zs = []
         for m in meshes:
             me = m.evaluated_get(dg2)
-            mw = me.matrix_world
-            zs += [(mw @ v.co).z for v in me.data.vertices[::25]]
+            mesh = me.to_mesh()
+            n = len(mesh.vertices)
+            co = np.empty(n * 3, dtype=np.float32)
+            mesh.vertices.foreach_get("co", co)
+            me.to_mesh_clear()
+            co = co.reshape(-1, 3)[::7]
+            mw = np.array(m.matrix_world)
+            z = co @ mw[2, :3] + mw[2, 3]
+            zs += [float(z.min()), float(z.max())]
         return min(zs), max(zs)
 
     # উচ্চতা ঠিক করা (দাঁড়ানো ভঙ্গিতে মাপা যায় না, তাই বিশ্রাম-ভঙ্গির মাপ)
