@@ -120,27 +120,27 @@ def ground(material, size=200):
     return add("plane", (0, 0, 0), material=material, size=size)
 
 
-def sky(top=(0.35, 0.55, 0.9), bottom=(0.85, 0.9, 0.95), strength=1.0):
+def sky(top=None, bottom=None, strength=0.6, elev=40, dust=1.0):
+    """বাস্তবের মতো আকাশ (Nishita)। ঝড়ের দিনে কম আলো।"""
     w = bpy.data.worlds.new("sky")
     scene.world = w
     w.use_nodes = True
     nt = w.node_tree
-    bg = nt.nodes["Background"]
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.45
-    ramp.color_ramp.elements[0].color = (*bottom, 1)
-    ramp.color_ramp.elements[1].position = 0.75
-    ramp.color_ramp.elements[1].color = (*top, 1)
-    mr = nt.nodes.new("ShaderNodeMapRange")
-    mr.inputs["From Min"].default_value = -1
-    mr.inputs["From Max"].default_value = 1
-    nt.links.new(tc.outputs["Normal"], sep.inputs[0])
-    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
-    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = strength
+    sk = nt.nodes.new("ShaderNodeTexSky")
+    sk.sky_type = "NISHITA"
+    sk.sun_elevation = math.radians(elev)
+    sk.sun_rotation = math.radians(200)
+    sk.dust_density = dust
+    sk.air_density = 1.0
+    nt.links.new(sk.outputs["Color"], nt.nodes["Background"].inputs["Color"])
+    nt.nodes["Background"].inputs["Strength"].default_value = strength
+    if top is not None:  # রং মেশানো (ঝড়/রাত)
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.inputs["Factor"].default_value = 0.75
+        mix.inputs[6].default_value = (*top, 1)
+        nt.links.new(sk.outputs["Color"], mix.inputs[7])
+        nt.links.new(mix.outputs[2], nt.nodes["Background"].inputs["Color"])
     return w
 
 
@@ -211,9 +211,9 @@ def build_set():
             r = random.uniform(4, 14)
             add("ico_sphere", (math.cos(a) * r, math.sin(a) * r, 0.1), (random.uniform(.2, .6),) * 3,
                 material=mat("rock", (0.4, 0.36, 0.3)), subdivisions=1)
-        for i in range(5):
-            add("uv_sphere", (random.uniform(-40, 40), random.uniform(30, 60), -6), (18, 10, 9),
-                material=noise_mat("dune", (0.7, 0.55, 0.35), (0.85, 0.72, 0.5), 3))
+        for i in range(9):
+            add("uv_sphere", (random.uniform(-70, 70), random.uniform(45, 90), -9), (random.uniform(18, 30), 12, 11),
+                material=noise_mat("dune", (0.62, 0.47, 0.28), (0.78, 0.62, 0.4), 4, bump=0))
         sky()
         sun(3.2, 45, 25)
     elif s in ("beach", "sea"):
@@ -341,24 +341,20 @@ def find_anim(prefix, key):
     return None
 
 
-def apply_anim(arm, key, female=False, offset=0, in_place=True):
+def load_anim_rig(key, female=False):
+    """অ্যানিমেশনের নিজের কঙ্কাল আনা (লুকোনো থাকবে) — দৃশ্যমান চরিত্র এর হাড় নকল করবে।"""
     path = find_anim("f" if female else "m", key) or find_anim("m", "idle")
     aobjs = import_fbx(path)
     aarm = next((o for o in aobjs if o.type == "ARMATURE"), None)
-    act = None
-    if aarm and aarm.animation_data and aarm.animation_data.action:
-        act = aarm.animation_data.action
-        # হাড়ের ঘোরার ধরন মেলানো — না মিললে অ্যানিমেশন শরীরে লাগে না
-        for pb in aarm.pose.bones:
-            if pb.name in arm.pose.bones:
-                arm.pose.bones[pb.name].rotation_mode = pb.rotation_mode
-        # বস্তুর নিজের নড়াচড়া বাদ (জায়গা আমরা ঠিক করব)
+    for o in aobjs:
+        if o is not aarm:
+            bpy.data.objects.remove(o, do_unlink=True)
+    act = aarm.animation_data.action if aarm and aarm.animation_data else None
+    if act:
         for fc in list(act.fcurves):
             if not fc.data_path.startswith("pose.bones"):
-                act.fcurves.remove(fc)
-            elif in_place and fc.data_path == 'pose.bones["Bip01"].location' and fc.array_index in (0, 1):
-                act.fcurves.remove(fc)
-            elif in_place and fc.data_path == 'pose.bones["Bip01 Pelvis"].location' and fc.array_index in (0, 1):
+                act.fcurves.remove(fc)  # বস্তুর নিজের সরে যাওয়া বাদ — জায়গা আমরা ঠিক করি
+            elif fc.data_path == 'pose.bones["Bip01 Pelvis"].location' and fc.array_index in (0, 1):
                 # হাঁটা/দৌড়ে সামনে এগোনো বন্ধ — শুধু ওঠা-নামা থাকে
                 kp = fc.keyframe_points
                 if len(kp) > 1:
@@ -367,25 +363,45 @@ def apply_anim(arm, key, female=False, offset=0, in_place=True):
                         k.co[1] = v0
                         k.handle_left[1] = v0
                         k.handle_right[1] = v0
-    for o in aobjs:
-        bpy.data.objects.remove(o, do_unlink=True)
-    if act:
-        if not arm.animation_data:
-            arm.animation_data_create()
-        arm.animation_data.action = act
-        # অ্যানিমেশন ছোট হলে ঘুরে ঘুরে চলবে
-        arm.animation_data.action_extrapolation = "HOLD"
-        tr = arm.animation_data.nla_tracks.new()
-        strip = tr.strips.new("a", int(act.frame_range[0]) + offset, act)
-        strip.repeat = max(1.0, (NF + 40) / max(1.0, act.frame_range[1] - act.frame_range[0]))
-        arm.animation_data.action = None
-    return act
+        # ছোট অ্যানিমেশন ঘুরে ঘুরে চলবে
+        aarm.animation_data.action = None
+        tr = aarm.animation_data.nla_tracks.new()
+        st = tr.strips.new("a", int(act.frame_range[0]), act)
+        st.repeat = max(1.0, (NF + 60) / max(1.0, act.frame_range[1] - act.frame_range[0]))
+        st.frame_start = act.frame_range[0] - random.randint(0, 20)
+    aarm.hide_render = True
+    aarm.hide_viewport = False
+    return aarm
+
+
+def drive_from(arm, aarm):
+    """প্রতিটা হাড়কে অ্যানিমেশন-কঙ্কালের একই নামের হাড়ের মতো ঘোরানো (বিশ্ব-স্থানে)।
+    এতে দুই ফাইলের বিশ্রাম-ভঙ্গি (T/A) আলাদা হলেও নড়াচড়া ঠিক থাকে।"""
+    n = 0
+    for pb in arm.pose.bones:
+        if pb.name not in aarm.pose.bones:
+            continue
+        c = pb.constraints.new("COPY_ROTATION")
+        c.target = aarm
+        c.subtarget = pb.name
+        c.target_space = "WORLD"
+        c.owner_space = "WORLD"
+        n += 1
+        if pb.name == "Bip01 Pelvis":
+            c2 = pb.constraints.new("COPY_LOCATION")
+            c2.target = aarm
+            c2.subtarget = pb.name
+            c2.target_space = "WORLD"
+            c2.owner_space = "WORLD"
+    return n
 
 
 def add_character(spec, hero=False):
     name = spec.get("char", "Male_Adult_10")
     female = name.startswith("Female") or "_Female_" in name
     d = find_char_dir(name)
+    rig = bpy.data.objects.new(f"rig_{name}", None)
+    scene.collection.objects.link(rig)
     objs = import_fbx(f"{d}/Export/{name}.fbx")
     arm = next(o for o in objs if o.type == "ARMATURE")
     meshes = [o for o in objs if o.type == "MESH"]
@@ -393,36 +409,57 @@ def add_character(spec, hero=False):
         if o.type == "EMPTY":
             o.hide_render = True
     fix_textures(d)
+    aarm = load_anim_rig(spec.get("anim", "idle"), female)
+    # দুটো কঙ্কালই একই মাপে, একই জায়গায়
+    aarm.scale = arm.scale
+    aarm.location = arm.location
+    aarm.rotation_euler = arm.rotation_euler
+    drive_from(arm, aarm)
+    scene.frame_set(1)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
-    zs = [(m.evaluated_get(dg).matrix_world @ Vector(c)).z for m in meshes for c in m.evaluated_get(dg).bound_box]
-    s = spec.get("height", 1.72 if not female else 1.6) / (max(zs) - min(zs))
-    arm.scale = tuple(v * s for v in arm.scale)
+
+    def zrange():
+        dg2 = bpy.context.evaluated_depsgraph_get()
+        zs = []
+        for m in meshes:
+            me = m.evaluated_get(dg2)
+            mw = me.matrix_world
+            zs += [(mw @ v.co).z for v in me.data.vertices[::25]]
+        return min(zs), max(zs)
+
+    # উচ্চতা ঠিক করা (দাঁড়ানো ভঙ্গিতে মাপা যায় না, তাই বিশ্রাম-ভঙ্গির মাপ)
+    arm.data.pose_position = "REST"
     bpy.context.view_layer.update()
-    dg = bpy.context.evaluated_depsgraph_get()
-    zs = [(m.evaluated_get(dg).matrix_world @ Vector(c)).z for m in meshes for c in m.evaluated_get(dg).bound_box]
-    base_z = -min(zs)
-    apply_anim(arm, spec.get("anim", "idle"), female, offset=random.randint(0, 20))
-    # মূল (root) আলাদা নিয়ন্ত্রক — এর মাধ্যমে ডোবা, হেলে পড়া, ঘোরা
-    rig = bpy.data.objects.new(f"rig_{name}", None)
-    scene.collection.objects.link(rig)
-    arm.parent = rig
-    arm.location = (0, 0, base_z)
+    lo, hi = zrange()
+    arm.data.pose_position = "POSE"
+    sc = spec.get("height", 1.6 if female else 1.72) / max(0.1, hi - lo)
+    for o in (arm, aarm):
+        o.scale = tuple(v * sc for v in o.scale)
+        o.location = tuple(v * sc for v in o.location)
+        o.parent = rig
+    bpy.context.view_layer.update()
+    # পা মাটিতে: প্রথম ফ্রেমে সবচেয়ে নিচের বিন্দু ০-তে (বসা/হামাগুড়ি হলেও)
+    lo, hi = zrange()
+    for o in (arm, aarm):
+        o.location.z -= lo
     x, y = spec.get("pos", [0, 0])
-    rig.location = (x, y, 0)
-    rig.rotation_euler = (0, 0, math.radians(spec.get("turn", 0)))
+    turn = math.radians(spec.get("turn", 0))
     sink = spec.get("sink", [0, 0])
-    lean = spec.get("lean", [0, 0])  # ০ = সোজা, ১ = পুরো চিত হয়ে শোয়া (পিঠ মাটির দিকে)
+    lean = spec.get("lean", [0, 0])  # ০ = সোজা, ১ = পুরো চিত হয়ে শোয়া
+    hp = 0.95 * (spec.get("height", 1.6 if female else 1.72) / 1.72)  # কোমরের উচ্চতা
     for f, sv, lv in ((1, sink[0], lean[0]), (NF, sink[1], lean[1])):
-        rig.location.z = -sv
-        rig.rotation_euler = (-math.radians(80 * lv), 0, math.radians(spec.get("turn", 0)))
+        th = math.radians(80 * lv)
+        # কোমরকে কেন্দ্র করে পেছনে হেলানো (পা থেকে নয়), যাতে কোমর একই জায়গায় থাকে
+        dy, dz = -hp * math.sin(th), (hp - sv) - hp * math.cos(th)
+        rig.location = (x + math.sin(turn) * dy * -1, y + math.cos(turn) * dy, dz)
+        rig.rotation_euler = (-th, 0, turn)
         rig.keyframe_insert("location", frame=f)
         rig.keyframe_insert("rotation_euler", frame=f)
-    if rig.animation_data and rig.animation_data.action:
-        for fc in rig.animation_data.action.fcurves:
-            for k in fc.keyframe_points:
-                k.interpolation = "SINE"
-                k.easing = "EASE_IN_OUT"
+    for fc in rig.animation_data.action.fcurves:
+        for k in fc.keyframe_points:
+            k.interpolation = "SINE"
+            k.easing = "EASE_IN_OUT"
     return rig, arm
 
 
@@ -575,7 +612,7 @@ ee.shadow_step_count = 2
 r.image_settings.file_format = "JPEG"
 r.image_settings.quality = 92
 scene.view_settings.view_transform = "AgX"
-scene.view_settings.look = "AgX - Medium High Contrast"
+scene.view_settings.look = "AgX - Punchy"
 if "night" in EFFECTS or SET in ("night_road", "storm_field"):
     scene.view_settings.exposure = 0.6
 
