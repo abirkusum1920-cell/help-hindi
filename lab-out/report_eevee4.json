@@ -1,0 +1,110 @@
+{
+ "mode": "EEVEE4",
+ "mesh_parent": "Bip01",
+ "mesh_parent_type": "OBJECT",
+ "mesh_mods": [
+  "ARMATURE:Bip01"
+ ],
+ "vgroups": 80,
+ "materials": [
+  "m024_body",
+  "m024_head",
+  "m024_opacity"
+ ],
+ "image_paths": {
+  "Bitmaptexture": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_body_specular.tga",
+  "Bitmaptexture.001": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_head_specular.tga",
+  "Map #0": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_body_color.tga",
+  "Map #2": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_body_normal.tga",
+  "Map #4": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_head_color.tga",
+  "Map #6": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_head_normal.tga",
+  "Map #8": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_opacity_color.tga",
+  "Map #8.001": "/home/runner/rocketbox/Assets/Avatars/Adults/Male_Adult_10/Export/../../../../../temp/Humans/with_opacity_version/m024/textures/m024_opacity_color.tga"
+ },
+ "tex_files": [
+  "m024_body_color.tga",
+  "m024_body_normal.tga",
+  "m024_body_specular.tga",
+  "m024_head_color.tga",
+  "m024_head_normal.tga",
+  "m024_head_specular.tga",
+  "m024_opacity_color.tga"
+ ],
+ "fixed_images": [
+  "m024_body_specular.tga",
+  "m024_head_specular.tga",
+  "m024_body_color.tga",
+  "m024_body_normal.tga",
+  "m024_head_color.tga",
+  "m024_head_normal.tga",
+  "m024_opacity_color.tga",
+  "m024_opacity_color.tga"
+ ],
+ "mat_nodes": {
+  "m024_body": [
+   "BSDF_PRINCIPLED:",
+   "OUTPUT_MATERIAL:",
+   "NORMAL_MAP:",
+   "TEX_IMAGE:Map #0",
+   "TEX_IMAGE:Map #2",
+   "TEX_IMAGE:Bitmaptexture"
+  ],
+  "m024_head": [
+   "BSDF_PRINCIPLED:",
+   "OUTPUT_MATERIAL:",
+   "NORMAL_MAP:",
+   "TEX_IMAGE:Map #4",
+   "TEX_IMAGE:Map #6",
+   "TEX_IMAGE:Bitmaptexture.001"
+  ],
+  "m024_opacity": [
+   "BSDF_PRINCIPLED:",
+   "OUTPUT_MATERIAL:",
+   "NORMAL_MAP:",
+   "TEX_IMAGE:Map #8",
+   "TEX_IMAGE:Map #8.001"
+  ]
+ },
+ "after_fit_z": [
+  0.0,
+  1.75
+ ],
+ "fcurves": 809,
+ "fcurve_sample": [
+  "location",
+  "location",
+  "location",
+  "rotation_euler",
+  "rotation_euler",
+  "rotation_euler"
+ ],
+ "bone_moves": {
+  "Bip01 L UpperArm": [
+   [
+    0.243,
+    0.308,
+    1.453
+   ],
+   [
+    0.26,
+    0.302,
+    1.465
+   ],
+   [
+    0.129,
+    0.306,
+    1.581
+   ]
+  ]
+ },
+ "z_after_anim": [
+  -0.002,
+  1.829
+ ],
+ "sec_per_frame": [
+  16.3,
+  3.69,
+  3.68,
+  3.71
+ ]
+}
