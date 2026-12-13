@@ -75,7 +75,7 @@ def pick_topic(kind, forced="", forced_cat=""):
     prompt = f"""You choose topics for "HELP Hindi", a Hindi YouTube channel teaching people in India what to do in
 dangerous situations, explained with 3D animation. Category: {config.CATEGORIES[cat]}.
 Video type: {"YouTube Short (35-55 s, ONE danger, ONE key survival idea)" if kind == "short" else "long video (5-10 min)"}.
-Already used topics (do NOT repeat or closely paraphrase): {json.dumps(used[-60:], ensure_ascii=False)}
+Already made (do NOT repeat the same danger, even in other words): {json.dumps(made_so_far()[-80:], ensure_ascii=False)}
 Pick ONE topic that ordinary Indians actually face (village, city, travel, home), is highly clickable, and where the
 correct life-saving steps are well established by WHO / Red Cross / NDMA / government health bodies.
 The video is told with a simple 3D world. The MAIN danger and most main actions MUST be showable in it:
@@ -93,6 +93,19 @@ Return JSON only: {{"topic_hi": "short Hindi topic line", "why": "one line"}}"""
         bank = [b for b in bank if b not in used] or ["चोरबालू (दलदल) में फंस जाएं तो क्या करें"]
         topic = bank[0]
     return topic, cat
+
+
+def made_so_far():
+    """আগে যা বানানো হয়েছে: বিষয় + শিরোনাম (পুনরাবৃত্তি ধরতে)"""
+    vids = load(VIDEOS, [])
+    out = list(load(USED, []))
+    out += [v.get("title", "") for v in vids if v.get("title")]
+    seen, res = set(), []
+    for x in out:
+        if x and x not in seen:
+            seen.add(x)
+            res.append(x)
+    return res
 
 
 def remember_topic(topic):
@@ -282,6 +295,8 @@ Return JSON only, exactly this shape:
     if series:
         prompt += ("\n\nEXISTING SERIES (playlists) — for \"series\" reuse one of these EXACT names if the topic fits, "
                    "only invent a new one for a clearly different kind of danger: " + json.dumps(series, ensure_ascii=False))
+    prompt += ("\n\n\"next_topic\" must be a NEW danger — not any of these already-made videos (even in other words): "
+               + json.dumps(made_so_far()[-60:], ensure_ascii=False))
     text, _ = generate(prompt, json_mode=True, temperature=0.85)
     return parse_json(text)
 

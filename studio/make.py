@@ -76,11 +76,11 @@ def plan(args):
     if args.topic_from != "user":
         # আগের পর্বে কথা দেওয়া বা এজেন্টের বাছা বিষয় — 3D-তে দেখানো না গেলে অন্য বিষয়
         for attempt in range(3):
-            ok, why = match.showable(topic)
+            ok, why = match.showable(topic, writer.made_so_far())
             log(f"  [দেখানো যাবে?] {'হ্যাঁ' if ok else 'না'} — {why}")
             if ok:
                 break
-            match_notes.append(f"বিষয় বাদ: \"{topic}\" — 3D-তে দেখানো যায় না ({why})")
+            match_notes.append(f"বিষয় বাদ: \"{topic}\" — {why}")
             writer.remember_topic(topic)  # আবার যাতে না আসে
             topic, cat = writer.pick_topic(kind)
             log(f"নতুন বিষয়: {topic}  ({cat})")

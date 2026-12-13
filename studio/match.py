@@ -31,19 +31,26 @@ smoke filling a room, electric sparks or wires, trains, lifts, boats, ladders, b
 Anything it cannot show must be told with an info card (big text: steps / do-don't / number / compare)."""
 
 
-def showable(topic):
-    """(True/False, কারণ)। ঠিকমতো জানা না গেলে True (তখন পরের ধাপগুলো সামলায়)।"""
+def showable(topic, done=None):
+    """(ঠিক আছে কি না, কারণ)। দুটো জিনিস দেখে: 3D-তে দেখানো যায় কি না, আর আগের কোনো ভিডিওর
+    একই বিষয় (অন্য নামে হলেও) কি না। ঠিকমতো জানা না গেলে True (তখন পরের ধাপগুলো সামলায়)।"""
     prompt = f"""{CAN_SHOW}
 
 A survival-tips video is planned on: "{topic}".
-Can the MAIN danger situation AND most of the main correct actions be shown with this 3D world (details may go on
+1) Can the MAIN danger situation AND most of the main correct actions be shown with this 3D world (details may go on
 cards)? Be strict: if the core of the topic happens inside a vehicle, needs animals, objects in hands, or first aid
 on a body, the answer is no.
-JSON only: {{"showable": true or false, "reason": "short reason in Bengali"}}"""
+2) Is it a REPEAT of any video the channel already made? Same danger + same advice counts as a repeat even if worded
+differently (e.g. "LPG गैस लीक" and "सिलेंडर लीक होने पर क्या करें" are the same). A clearly different danger is not
+a repeat (e.g. "तेल की कड़ाही में आग" vs "गैस लीक").
+Already made: {json.dumps((done or [])[-80:], ensure_ascii=False)}
+JSON only: {{"showable": true or false, "repeat": true or false, "reason": "short reason in Bengali"}}"""
     try:
         out, _ = generate(prompt, json_mode=True, temperature=0.1)
         j = parse_json(out)
-        return bool(j.get("showable", True)), str(j.get("reason", ""))
+        ok = bool(j.get("showable", True)) and not bool(j.get("repeat", False))
+        tag = "আগের ভিডিওর পুনরাবৃত্তি — " if j.get("repeat") else ""
+        return ok, tag + str(j.get("reason", ""))
     except Exception as e:
         return True, f"যাচাই হয়নি: {str(e)[:80]}"
 
