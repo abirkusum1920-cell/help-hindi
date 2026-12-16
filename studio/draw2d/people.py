@@ -35,7 +35,7 @@ POSES = {
     "run":        dict(armL=(30, -70), armR=(30, -70), face="scared", run=1),
     "crouch":     dict(armL=(150, -145), armR=(150, -145), legL=(62, -128), legR=(62, -128), dy=250, face="scared"),
     "cover_head": dict(armL=(150, -264), armR=(150, -264), legL=(62, -128), legR=(62, -128), dy=270, face="scared"),
-    "kneel":      dict(armL=(25, -60), armR=(25, -60), legL=(6, 0), legR=(6, 0), dy=235, leglens=(230, 6), face="serious"),
+    "kneel":      dict(armL=(35, -40), armR=(35, -40), legL=(62, -128), legR=(62, -128), dy=250, face="serious"),
     "hold_on":    dict(armL=(150, -264), armR=(75, 25), legL=(62, -128), legR=(62, -128), dy=270, face="serious"),
     "sit":        dict(armL=(45, 25), armR=(50, 20), face="serious", sit=1),
     "sit_hurt":   dict(armL=(45, 25), armR=(30, -120), face="scared", sit=1),

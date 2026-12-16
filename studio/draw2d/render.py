@@ -43,7 +43,7 @@ def _pair(v, default=(0.0, 0.0)):
     return default
 
 
-def sanitize(spec):
+def sanitize(spec, vertical=True, headline=""):
     """মডেলের ভুল নাম/সংখ্যা ঠিক করা — রেন্ডার যেন কখনো না আটকায়। ফেরত: (spec, সতর্কবার্তা)"""
     warn = []
     s = spec if isinstance(spec, dict) else {}
@@ -87,13 +87,20 @@ def sanitize(spec):
         if it["what"] == "table":
             for p in out["people"]:
                 if p["pose"] in UNDER_POSES and abs(p["x"] - it["x"]) < 0.18:
-                    it["size"], it["front"], it["y"] = "big", True, "ground"
+                    it["size"], it["front"], it["y"] = "medium", True, "ground"
+                    it["x"] = min(0.62, max(0.38, it["x"]))
                     p["x"] = it["x"]
-                    if p["size"] == "big":
-                        p["size"] = "medium"
+                    p["size"] = "small" if vertical else "medium"
+                    out["camera"] = "wide"
+    head_words = set(str(headline).replace(":", " ").replace("!", " ").split())
     for m in (s.get("marks") or [])[:6]:
         if not isinstance(m, dict) or m.get("type") not in kit.MARKS:
             continue
+        if m["type"] == "label" and head_words:
+            words = set(str(m.get("text", "")).replace(":", " ").replace("!", " ").split())
+            if words and len(words & head_words) >= max(1, len(words) - 1):
+                warn.append(f"লেবেল '{m.get('text')}' ওপরের লেখারই পুনরাবৃত্তি → বাদ")
+                continue
         out["marks"].append({"type": m["type"], "x": _num(m.get("x"), 0.5, 0.05, 0.95), "y": _num(m.get("y"), 0.45, 0.25, 0.95),
                              "text": str(m.get("text") or "")[:24], "to": list(_pair(m.get("to"), (0.6, 0.6))),
                              "at": _num(m.get("at"), 0.2, 0, 0.9)})
@@ -198,6 +205,20 @@ def svg(spec, W, H, t, dur):
         marks.append(kit.mark(m["type"], mx, my, u0, t, k, m["text"], to))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'{scene}{"".join(marks)}</svg>')
+
+
+def subtitle_y(spec, W, H):
+    """সাবটাইটেল কোথায় বসবে (ভগ্নাংশ): কারও মুখ নিচের দিকে থাকলে লেখা একটু ওপরে, যাতে মুখ না ঢাকে"""
+    vert = H > W
+    base = 0.775 if vert else 0.86
+    gy = kit.ground_y(W, H)
+    for p in spec.get("people", []):
+        s = PEOPLE_H["vertical" if vert else "horizontal"][p["size"]] * H / 1030
+        y = p["y"] * H if p.get("y") else gy
+        _, hy, r = people.head_point(p["x"] * W, y, s, p["pose"], p["who"])
+        if abs(hy - base * H) < r + H * 0.06:
+            return 0.6 if vert else 0.7
+    return base
 
 
 def to_png(svg_text, w=None):

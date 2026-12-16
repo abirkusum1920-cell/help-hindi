@@ -154,6 +154,9 @@ def check_agent(items, log=print):
 These {len(part)} images are the drawings, in order. For each one you get the Hindi narration heard while it is on
 screen and the planned picture. Simple cartoon style is fine. Judge:
 1. Does the drawing show what the narration says (same place, same situation, the key object/action is visible)?
+   Look at the BODY POSE carefully: if the narration says kneel / sit / crouch / lie / go under / hold, that pose must
+   be clearly visible; if it names an object (table, door, stairs, phone…), the object must be clearly recognisable.
+   A final judge will reject the video for any such mismatch, so do not pass a drawing you are unsure about.
 2. Is it safe and correct (a wrong action is crossed out, never shown as if right)?
 3. Is it readable (nobody cut off, things not piled on top of each other, nothing important tiny or hidden)?
 Score 1-5 (5 = perfect match). Be strict but fair: 4 or 5 means a viewer would understand the narration from the picture.
@@ -177,11 +180,14 @@ JSON only: {{"images": [{{"image": 1, "score": 5, "problem": "", "fix": ""}}]}}"
     return out
 
 
-def draw_and_check(script, pictures, kind, W, H, rounds=3, log=print):
-    """আঁকা → দেখা → না মিললে আবার আঁকা (সর্বোচ্চ rounds বার)। ফেরত: (specs {i: spec}, খাতা)"""
-    idx = [i for i, s in enumerate(script["scenes"]) if not s.get("is_end")]
+def draw_and_check(script, pictures, kind, W, H, rounds=3, log=print, only=None, feedback=None):
+    """আঁকা → দেখা → না মিললে আবার আঁকা (সর্বোচ্চ rounds বার)। ফেরত: (specs {i: spec}, খাতা)
+    only/feedback: শুধু এই দৃশ্যগুলো, এই কারণ জানিয়ে (বিচারক ফেরত পাঠালে)"""
+    idx = [i for i, s in enumerate(script["scenes"]) if not s.get("is_end") and (only is None or i in only)]
     best, best_score, report = {}, {}, {}
-    todo = [{"i": i, "narration": script["scenes"][i]["narration"], "picture": pictures.get(i, ""), "feedback": ""} for i in idx]
+    fb = feedback or {}
+    todo = [{"i": i, "narration": script["scenes"][i]["narration"], "picture": pictures.get(i, ""),
+             "feedback": fb.get(i, "")} for i in idx]
     for rnd in range(1, rounds + 1):
         if not todo:
             break
@@ -189,12 +195,13 @@ def draw_and_check(script, pictures, kind, W, H, rounds=3, log=print):
         items = []
         for t in todo:
             i = t["i"]
-            spec, warn = render.sanitize(drawn.get(i, {}))
+            spec, warn = render.sanitize(drawn.get(i, {}), vertical=H > W,
+                                         headline=script["scenes"][i].get("on_screen", ""))
             if warn:
                 log(f"  [আঁকা] দৃশ্য {i + 1}: " + "; ".join(warn))
             dur = script["scenes"][i].get("dur", 4.0)
             try:
-                img = render.still(spec, W, H, dur)
+                img = render.still(spec, W, H, dur, small=480)
             except Exception as e:
                 log(f"  [আঁকা] দৃশ্য {i + 1}: ছবি তৈরি ব্যর্থ ({str(e)[:80]})")
                 continue
@@ -218,7 +225,7 @@ def draw_and_check(script, pictures, kind, W, H, rounds=3, log=print):
         todo = nxt
     for i in idx:  # কিছুই আঁকা না গেলে নিরাপদ ছবি
         if i not in best:
-            best[i], _ = render.sanitize({"bg": "studio", "people": [{"who": "hero", "pose": "explain", "x": 0.5}]})
+            best[i], _ = render.sanitize({"bg": "studio", "people": [{"who": "hero", "pose": "explain", "x": 0.5}]}, H > W)
             best_score[i] = 0
             report[i] = {"round": 0, "score": 0, "fits": False, "problem": "আঁকা যায়নি — বোঝানোর ছবি", "fix": ""}
     return best, report
@@ -241,6 +248,7 @@ Judge the whole video:
 3. Is it watchable (clear pictures, readable text, nothing broken or empty)?
 4. Are the title and description honest about what the video says?
 Give a score 0-10. Verdict "pass" only if score >= 7 AND there is no safety problem; otherwise "fail".
+"bad_scenes" = the "scene" numbers of the scenes whose picture is wrong or broken.
 JSON only: {{"verdict": "pass|fail", "score": 0, "reasons": ["short Bengali points"], "bad_scenes": [0]}}"""
     try:
         res, _ = generate(prompt, json_mode=True, temperature=0.1, images=[f for _, f in frames])

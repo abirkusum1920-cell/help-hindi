@@ -35,10 +35,10 @@ def end_scene2d(script, kind):
             "mood": "epic", "is_end": True}
 
 
-def end_spec():
+def end_spec(vertical=True):
     spec, _ = render.sanitize({"bg": "studio", "camera": "wide",
                                "people": [{"who": "hero", "pose": "wave", "x": 0.5, "size": "big", "face": "happy"}],
-                               "marks": [{"type": "tick", "x": 0.78, "y": 0.42, "at": 0.15}]})
+                               "marks": [{"type": "tick", "x": 0.78, "y": 0.42, "at": 0.15}]}, vertical)
     return spec
 
 
@@ -143,26 +143,29 @@ def run(args):
     # ৩–৪. ছবি-আঁকা + যাচাই
     specs, report = agents2d.draw_and_check(script, pictures, kind, W, H, rounds=args.rounds, log=log)
     for i, sc in enumerate(script["scenes"]):
-        sc["spec"] = end_spec() if sc.get("is_end") else specs[i]
+        sc["spec"] = end_spec(vertical) if sc.get("is_end") else specs[i]
+        sc["sub_y"] = render.subtitle_y(sc["spec"], W, H)
     matched = sum(1 for r in report.values() if r.get("fits"))
     log(f"যাচাই শেষে: {matched}/{len(report)} দৃশ্য কথার সঙ্গে মিলেছে")
     dump(job / "script.json", script)
     dump(job / "check_report.json", report)
-    # আঁকা → ফ্রেম
     frames = out / "frames"
     step = 1 if vertical else 2
-    dirs = []
-    pool = render.make_pool()
-    try:
-        for i, sc in enumerate(script["scenes"]):
-            n = math.ceil((sc["dur"] + PAD) * FPS) + 2
-            d = frames / f"{i:02d}"
-            render.render_scene(sc["spec"], W, H, sc["dur"] + PAD, n, d, FPS, step, pool)
-            dirs.append(d)
-            log(f"  দৃশ্য {i + 1}/{len(script['scenes'])} আঁকা হল ({n} ফ্রেম)")
-    finally:
-        pool.shutdown()
-    # জোড়া
+    dirs = [frames / f"{i:02d}" for i in range(len(script["scenes"]))]
+
+    def draw_frames(which):
+        pool = render.make_pool()
+        try:
+            for i in which:
+                sc = script["scenes"][i]
+                n = math.ceil((sc["dur"] + PAD) * FPS) + 2
+                shutil.rmtree(dirs[i], ignore_errors=True)
+                render.render_scene(sc["spec"], W, H, sc["dur"] + PAD, n, dirs[i], FPS, step, pool)
+                log(f"  দৃশ্য {i + 1}/{len(script['scenes'])} আঁকা হল ({n} ফ্রেম)")
+        finally:
+            pool.shutdown()
+
+    draw_frames(range(len(script["scenes"])))
     work = out / "work"
     work.mkdir(exist_ok=True)
     scenes = script["scenes"]
@@ -176,29 +179,52 @@ def run(args):
         log(f"  মিউজিক পাওয়া গেল না ({str(e)[:80]}) — শুধু কণ্ঠ")
         music, used = None, []
     video = out / "video.mp4"
-    starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=seed)
-    fr = sorted(dirs[0].glob("f*.jpg"))
-    compose.thumbnail(fr[len(fr) // 2] if fr else None, script.get("thumbnail_text") or topic, out / "thumb.jpg",
-                      kind, seed=seed, mark="warn")
     meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources}
-    chapters = chapters_for(script, starts) if kind == "long" else []
     seo = script.get("seo", {})
     title = (seo.get("title") or topic).replace("#", "").strip()[:95]
     if vertical and "#shorts" not in title.lower():
         title = (title[:88] + " #shorts").strip()
-    info = {"kind": kind, "topic": topic, "category": cat, "title": title,
-            "description": description2d(script, meta, used, chapters),
-            "tags": seo.get("tags", [])[:15], "first_comment": script.get("first_comment", ""),
-            "series": script.get("series", ""), "next_topic": script.get("next_topic", ""),
-            "hook": scenes[0]["narration"][:80], "duration": round(total, 1), "voice": voice_name,
-            "music": used, "ai_synthetic": True, "made": datetime.now(IST).isoformat(timespec="minutes"),
-            "problems": problems, "match_notes": notes_log, "visual": "2d",
-            "scenes_matched": f"{matched}/{len(report)}"}
-    # ৫. বিচারক
-    verdict = agents2d.judge_agent(script, video_frames(video, starts, durs, W, H), info, report, log)
-    log(f"বিচারকের রায়: {verdict['verdict']} ({verdict.get('score')}/10)")
-    for r in verdict.get("reasons", []):
-        log("  •", r)
+    for attempt in (1, 2):
+        starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=seed)
+        chapters = chapters_for(script, starts) if kind == "long" else []
+        info = {"kind": kind, "topic": topic, "category": cat, "title": title,
+                "description": description2d(script, meta, used, chapters),
+                "tags": seo.get("tags", [])[:15], "first_comment": script.get("first_comment", ""),
+                "series": script.get("series", ""), "next_topic": script.get("next_topic", ""),
+                "hook": scenes[0]["narration"][:80], "duration": round(total, 1), "voice": voice_name,
+                "music": used, "ai_synthetic": True, "made": datetime.now(IST).isoformat(timespec="minutes"),
+                "problems": problems, "match_notes": notes_log, "visual": "2d",
+                "scenes_matched": f"{matched}/{len(report)}"}
+        # ৫. বিচারক
+        verdict = agents2d.judge_agent(script, video_frames(video, starts, durs, W, H), info, report, log)
+        log(f"বিচারকের রায় (চেষ্টা {attempt}): {verdict['verdict']} ({verdict.get('score')}/10)")
+        for r in verdict.get("reasons", []):
+            log("  •", r)
+        bad = []
+        for b in verdict.get("bad_scenes") or []:
+            try:
+                b = int(b)
+            except (TypeError, ValueError):
+                continue
+            if 0 <= b < len(scenes) and not scenes[b].get("is_end"):
+                bad.append(b)
+        if verdict["verdict"] == "pass" or attempt == 2 or not bad:
+            break
+        # বিচারক ফেল করালে: খারাপ দৃশ্যগুলো কারণসহ আবার আঁকা, তারপর আবার রায়
+        why = " | ".join(verdict.get("reasons", []))[:600]
+        log(f"  বিচারক দৃশ্য {[b + 1 for b in bad]} ফেরত পাঠাল — আবার আঁকা হচ্ছে")
+        new, rep2 = agents2d.draw_and_check(script, pictures, kind, W, H, rounds=2, log=log, only=bad,
+                                            feedback={b: "FINAL JUDGE REJECTED THIS PICTURE: " + why for b in bad})
+        for b in bad:
+            if b in new:
+                scenes[b]["spec"] = new[b]
+                scenes[b]["sub_y"] = render.subtitle_y(new[b], W, H)
+                report[b] = {**rep2.get(b, {}), "redo": True}
+        draw_frames(bad)
+    fr = sorted(dirs[0].glob("f*.jpg"))
+    compose.thumbnail(fr[len(fr) // 2] if fr else None, script.get("thumbnail_text") or topic, out / "thumb.jpg",
+                      kind, seed=seed, mark="warn")
+    dump(job / "check_report.json", report)
     info["judge"] = verdict
     # পাশ না হলে (ফেল বা রায় দেওয়া যায়নি) প্রকাশের সময় Private থাকবে
     info["visual_ok"] = verdict["verdict"] == "pass"

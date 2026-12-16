@@ -341,7 +341,7 @@ def scene_frames(sc, frames_dir, track, W, H, fps, n, pal, vertical, tag_text):
             headline(img, sc.get("on_screen", ""), sc.get("mark", ""), W, H, t, vertical)
         cur = next((g for a, b, g in subs if a <= t < b), "")
         if sc.get("visual") == "2d":  # আঁকা ছবিতে লেখা চরিত্রের বুকের ওপর নয়, একটু নিচে
-            subtitle(img, cur, W, H, vertical, y_frac=0.775 if vertical else 0.86)
+            subtitle(img, cur, W, H, vertical, y_frac=sc.get("sub_y") or (0.775 if vertical else 0.86))
         else:
             subtitle(img, cur, W, H, vertical, low=sc.get("visual") != "3d")
         yield img
