@@ -1,0 +1,46 @@
+{
+ "kind": "short",
+ "topic": "भूकंप आए तो घर के अंदर तुरंत क्या करें?",
+ "category": "nature",
+ "title": "भूकंप आए तो घर के अंदर तुरंत क्या करें? Earthquake Safety #shorts",
+ "description": "भूकंप के झटके महसूस होते ही भागने की बजाय तुरंत 'ड्रॉप, कवर और होल्ड ऑन' नियम अपनाएं। जानिए भूकंप के समय घर के अंदर सुरक्षित रहने का सही और NDMA द्वारा प्रामाणिक तरीका।\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Earthquake — https://en.wikipedia.org/wiki/Earthquake\n• Wikipedia — Earthquake preparedness — https://en.wikipedia.org/wiki/Earthquake_preparedness\n• Wikipedia — First aid — https://en.wikipedia.org/wiki/First_aid\n\n🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।\n🎵 संगीत: \"Fearless First\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #EarthquakeSafety #NDMA",
+ "tags": [
+  "earthquake safety hindi",
+  "bhukamp se kaise bache",
+  "earthquake safety tips",
+  "drop cover hold on hindi",
+  "bhukamp me kya kare",
+  "natural disaster safety",
+  "help hindi shorts"
+ ],
+ "first_comment": "क्या आपको पता था कि भूकंप के दौरान दरवाज़े के नीचे खड़े होना भी असुरक्षित हो सकता है? अगले एपिसोड में देखिए बाढ़ से बचने के सही उपाय! सब्सक्राइब करें HELP Hindi!",
+ "series": "प्राकृतिक आपदा सुरक्षा",
+ "next_topic": "बाढ़ का पानी अचानक बढ़ने पर सुरक्षित जगह कैसे पहुंचे?",
+ "hook": "अचानक भूकंप से घर हिलने लगे, तो घबराकर बाहर भागने की ग़लती मत कीजिए!",
+ "duration": 37.0,
+ "voice": "Gemini Charon",
+ "music": [
+  "Fearless First"
+ ],
+ "ai_synthetic": true,
+ "made": "2026-12-16T11:20+05:30",
+ "problems": [
+  "ন্যারেশনের ১ম ও ২য় দৃশ্যে শিরোনামের প্রধান শব্দ 'भूकंप' ও 'घर' এর স্পষ্ট উপস্থিতি নিশ্চিত করা হয়েছে।",
+  "জরুরি ক্ষেত্রে সাহায্য চাওয়ার জন্য '112 पर कॉल करें' ন্যারেশনে সঠিকভাবে অন্তর্ভুক্ত আছে।",
+  "পর্দার লেখায় কোনো আতঙ্কের শব্দ রাখা হয়নি এবং নির্দেশিকা অনুযায়ী 'ড্রপ, কভার, হোল্ড অন' কৌশল পুরোপুরি বজায় রাখা হয়েছে।"
+ ],
+ "match_notes": [],
+ "visual": "2d",
+ "scenes_matched": "6/6",
+ "judge": {
+  "verdict": "pass",
+  "score": 10,
+  "reasons": [
+   "ভিডিওটি সুন্দরভাবে ভূমিকম্পের নিরাপত্তা নির্দেশিকা তুলে ধরেছে।",
+   "ছবি এবং বর্ণনার মধ্যে সম্পূর্ণ মিল রয়েছে।",
+   "জরুরি নম্বর 112 সঠিকভাবে উল্লেখ করা হয়েছে এবং কোনো ভুল বা ক্ষতিকর পরামর্শ নেই।"
+  ],
+  "bad_scenes": []
+ },
+ "visual_ok": true
+}

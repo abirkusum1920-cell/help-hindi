@@ -1,0 +1,44 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "2": {
+  "round": 2,
+  "score": 4,
+  "fits": true,
+  "problem": "কাউসারটি ঠিকঠাক দাঁড়িয়ে নেই, মেঝেতে হাঁটু গেড়ে বসার ভঙ্গিটি স্পষ্ট নয়।",
+  "fix": "Change the character pose to a clear kneeling position on the floor as per the drop instruction."
+ },
+ "3": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "4": {
+  "round": 2,
+  "score": 4,
+  "fits": true,
+  "problem": "টেবিলের পায়ের কাছে হাত দিয়ে ধরার ভঙ্গিটি নিখুঁতভাবে স্পষ্ট নয়।",
+  "fix": "Adjust the character's hand to firmly grip the table leg while keeping the other hand covering the head."
+ },
+ "5": {
+  "round": 3,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}

@@ -1,0 +1,81 @@
+বিষয়: भूकंप आए तो घर के अंदर तुरंत क्या करें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+গবেষণা: 4031 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+  [নিরাপত্তা যাচাই] ন্যারেশনের ১ম ও ২য় দৃশ্যে শিরোনামের প্রধান শব্দ 'भूकंप' ও 'घर' এর স্পষ্ট উপস্থিতি নিশ্চিত করা হয়েছে।
+  [নিরাপত্তা যাচাই] জরুরি ক্ষেত্রে সাহায্য চাওয়ার জন্য '112 पर कॉल करें' ন্যারেশনে সঠিকভাবে অন্তর্ভুক্ত আছে।
+  [নিরাপত্তা যাচাই] পর্দার লেখায় কোনো আতঙ্কের শব্দ রাখা হয়নি এবং নির্দেশিকা অনুযায়ী 'ড্রপ, কভার, হোল্ড অন' কৌশল পুরোপুরি বজায় রাখা হয়েছে।
+  [Gemini] gemini-3.5-flash ✓
+  [কণ্ঠ] Gemini Charon ✓ (7টা দৃশ্য, 1টা অনুরোধে)
+কণ্ঠ: Gemini Charon, মোট 37.0 সে.
+  [Gemini] gemini-3.5-flash ✓
+দৃশ্য-এজেন্ট: 6টা দৃশ্যের ছবির পরিকল্পনা
+  [Gemini] gemini-3.5-flash ✓
+  [আঁকা] দৃশ্য 1: লেবেল 'अंदर रहें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 2: লেবেল 'गिरते सामान' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 3: লেবেল '1. DROP' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 4: লেবেল '2. COVER' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 5: লেবেল '3. HOLD ON' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 6: অজানা জিনিস 'lift' বাদ
+  [Gemini] gemini-3.5-flash ✓
+  [যাচাই] দৃশ্য 2 (রাউন্ড 1, 3/5): আলমারি হেলে পড়ছে না এবং কাঁচ ভাঙেনি → ফেরত
+  [যাচাই] দৃশ্য 3 (রাউন্ড 1, 3/5): হাঁটু গেড়ে বসার বদলে বাবু হয়ে বসে আছে → ফেরত
+  [যাচাই] দৃশ্য 5 (রাউন্ড 1, 2/5): টেবিলের পা না ধরে হাত শূন্যে বাড়িয়ে আছে → ফেরত
+  [যাচাই] দৃশ্য 6 (রাউন্ড 1, 2/5): লিফটের বদলে এক্সিট চিহ্নে ক্রস দেওয়া হয়েছে এবং সিঁড়ি নেই → ফেরত
+  রাউন্ড 1: 2/6 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-3.5-flash: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-flash-latest: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 3: লেবেল '1. DROP' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 5: লেবেল '3. HOLD ON' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 6: অজানা জিনিস 'lift' বাদ
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 6 (রাউন্ড 2, 3/5): লিফটের বদলে সিঁড়ি ব্যবহার করার বিষয়টি সঠিকভাবে দেখানো হয়নি এবং সাইনগুলো বিভ্রান্তিকর। → ফেরত
+  রাউন্ড 2: 3/4 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  রাউন্ড 3: 1/1 দৃশ্য মিলেছে
+যাচাই শেষে: 6/6 দৃশ্য কথার সঙ্গে মিলেছে
+  দৃশ্য 1/7 আঁকা হল (111 ফ্রেম)
+  দৃশ্য 2/7 আঁকা হল (130 ফ্রেম)
+  দৃশ্য 3/7 আঁকা হল (142 ফ্রেম)
+  দৃশ্য 4/7 আঁকা হল (129 ফ্রেম)
+  দৃশ্য 5/7 আঁকা হল (123 ফ্রেম)
+  দৃশ্য 6/7 আঁকা হল (148 ফ্রেম)
+  দৃশ্য 7/7 আঁকা হল (122 ফ্রেম)
+  [মিউজিক] অংশ 1: calm — "Fearless First" (37.0 সে.)
+  [Gemini] gemini-3.5-flash-lite ✓
+বিচারকের রায় (চেষ্টা 1): pass (10/10)
+  • ভিডিওটি সুন্দরভাবে ভূমিকম্পের নিরাপত্তা নির্দেশিকা তুলে ধরেছে।
+  • ছবি এবং বর্ণনার মধ্যে সম্পূর্ণ মিল রয়েছে।
+  • জরুরি নম্বর 112 সঠিকভাবে উল্লেখ করা হয়েছে এবং কোনো ভুল বা ক্ষতিকর পরামর্শ নেই।
+ভিডিও তৈরি: out/video.mp4 (37.0 সে.) — মোট সময় 9.8 মিনিট
