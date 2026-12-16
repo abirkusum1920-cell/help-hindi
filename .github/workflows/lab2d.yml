@@ -31,7 +31,8 @@ jobs:
           cache: pip
       - name: যন্ত্রপাতি
         run: |
-          sudo apt-get update -qq
+          # GitHub-এর মেশিনে কখনো বাড়তি (Microsoft) উৎস ভাঙা থাকে — তখন সেটা বাদ দিয়ে আবার
+          sudo apt-get update -qq || (sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get update -qq)
           sudo apt-get install -y -qq ffmpeg librsvg2-bin fonts-freefont-ttf libfribidi0 libharfbuzz0b libraqm0 > /dev/null
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
           pip install -q -r requirements.txt
