@@ -140,6 +140,7 @@ def svg(spec, W, H, t, dur):
         x = (p["x"] + p["move"][0] * prog) * W
         y = (p["y"] * H if p["y"] else gy) + p["move"][1] * prog * H
         ppl.append((p, x, y, s))
+    heads0 = [people.head_point(x, y, s, p["pose"], p["who"]) for p, x, y, s in ppl]
     back, front = [], []
     for it in spec["items"]:
         k = _pop(t, it["at"] * dur)
@@ -161,6 +162,11 @@ def svg(spec, W, H, t, dur):
             else:
                 y = it["y"] * H
             y += it["move"][1] * prog * H
+            if anchor == "center":  # ভাসমান জিনিস (১১২, সূর্য…) কারও মুখের ওপর পড়লে পাশে সরানো
+                for hx, hy, r in heads0:
+                    if math.hypot(x - hx, y - hy) < r + 150 * u:
+                        x = hx + (1 if hx < W / 2 else -1) * (r + 170 * u)
+                        x = min(W - 140 * u, max(140 * u, x))
         sx = -u if it["flip"] else u
         dy = 150 if anchor == "center" else 0
         el = f'<g transform="translate({x:.1f} {y:.1f}) scale({sx * k:.4f} {u * k:.4f}) translate(0 {dy})">{g}</g>'
