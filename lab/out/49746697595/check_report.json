@@ -1,0 +1,45 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "2": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "3": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": "",
+  "redo": true
+ },
+ "4": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "সিপিআর করার কথা থাকলেও শুধুমাত্র ফোন ধরা আছে।",
+  "fix": "Add a second character lying down on the ground to show CPR being performed along with the phone showing 112."
+ },
+ "5": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}

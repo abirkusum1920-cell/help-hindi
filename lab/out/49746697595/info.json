@@ -1,0 +1,46 @@
+{
+ "kind": "short",
+ "topic": "तेज़ आंधी-तूफ़ान में घर से बाहर फंस जाएं तो क्या करें?",
+ "category": "nature",
+ "title": "तेज़ आंधी-तूफ़ान में बाहर फंस जाएं तो क्या करें? Storm Safety Tips #shorts",
+ "description": "तेज़ आंधी-तूफ़ान और आकाशीय बिजली चमकने पर खुले में फंस जाने पर जान कैसे बचाएं। जानिए पेड़ के नीचे खड़े होने का ख़तरा और NDMA द्वारा सुझाए गए सुरक्षित बचाव के नियम।\n\n🙏 यह जानकारी सच में बहुत ज़रूरी है — इसे अपने पड़ोसियों, दोस्तों और रिश्तेदारों के साथ ज़रूर शेयर करें, ताकि वे भी मुसीबत से सुरक्षित रह सकें।\n🔔 ऐसे ही मुसीबत से बचने के और ज़रूरी तरीके जानने के लिए हमें फॉलो करें — HELP Hindi\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Thunderstorm — https://en.wikipedia.org/wiki/Thunderstorm\n• Wikipedia — Lightning strike — https://en.wikipedia.org/wiki/Lightning_strike\n• Wikipedia — First aid — https://en.wikipedia.org/wiki/First_aid\n\n🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।\n🎵 संगीत: \"Wholesome\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #StormSafety #LightningSafety #DisasterManagement",
+ "tags": [
+  "aandhi toofan se bachav",
+  "bijli girne se kaise bache",
+  "thunderstorm safety tips",
+  "lightning safety tips hindi",
+  "toofan me kya kare",
+  "storm safety rules hindi",
+  "NDMA lightning safety",
+  "help hindi",
+  "help hindi tips"
+ ],
+ "first_comment": "क्या आंधी-तूफ़ान आने पर आप भी कभी पेड़ के नीचे रुके हैं? अगले एपिसोड में जानिए भूकंप से बचने का सही तरीका!",
+ "series": "प्राकृतिक आपदा से बचाव",
+ "next_topic": "भूकंप के तेज़ झटके महसूस होने पर खुद को कैसे बचाएं",
+ "hook": "तूफ़ान और बिजली कड़कते ही किसी पेड़ के नीचे छुपने की ग़लती कभी मत करना!",
+ "duration": 45.3,
+ "voice": "Gemini Charon",
+ "music": [
+  "Wholesome"
+ ],
+ "ai_synthetic": true,
+ "made": "2026-12-16T13:26+05:30",
+ "problems": [
+  "No safety violations or contradictions found in the scenes compared to NDMA/WHO/Red Cross guidelines. All steps, mentions of 112, on_screen marks, and tone are accurate."
+ ],
+ "match_notes": [],
+ "visual": "2d",
+ "scenes_matched": "5/6",
+ "judge": {
+  "verdict": "pass",
+  "score": 9,
+  "reasons": [
+   "All safety steps accurately follow standard storm safety guidelines.",
+   "Visual elements and text are clear and match the narration.",
+   "Correct usage of red crosses and green ticks for danger and safety actions."
+  ],
+  "bad_scenes": []
+ },
+ "visual_ok": true
+}

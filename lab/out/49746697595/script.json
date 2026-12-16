@@ -1,0 +1,655 @@
+{
+ "title": "आंधी-तूफ़ान में बाहर फंस जाएं तो क्या करें?",
+ "hook_style": "direct",
+ "scenes": [
+  {
+   "narration": "तूफ़ान और बिजली कड़कते ही किसी पेड़ के नीचे छुपने की ग़लती कभी मत करना!",
+   "on_screen": "पेड़ के नीचे न रुकें",
+   "mark": "myth",
+   "picture_idea": "Hero in red jacket looks scared under a dark stormy sky as lightning strikes near a big tree, with a red cross over the tree.",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice00.mp3",
+   "dur": 4.564,
+   "picture": "storm background, hero in red jacket stands scared under a big tree while lightning flashes in the dark sky, red cross sign on the tree.",
+   "spec": {
+    "bg": "storm",
+    "night": true,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.45,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "tree",
+      "x": 0.7,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "lightning",
+      "x": 0.3,
+      "y": 0.3,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.7,
+      "y": 0.4,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "पेड़ पर गिरते ही बिजली ज़मीन के ज़रिए आपके शरीर में घातक करंट दौड़ा सकती है।",
+   "on_screen": "ज़मीनी करंट का ख़तरा",
+   "mark": "warn",
+   "picture_idea": "Hero runs away from the tree while a bright lightning bolt flashes and yellow electric sparks spread across the ground.",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice01.mp3",
+   "dur": 5.099,
+   "picture": "storm background, hero in red jacket runs away from a big tree while yellow spark_wire and lightning flash on the ground, yellow warning triangle sign.",
+   "spec": {
+    "bg": "storm",
+    "night": true,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.2,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "tree",
+      "x": 0.8,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "spark_wire",
+      "x": 0.6,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.6,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "तुरंत किसी पक्के मकान या खिड़कियां बंद धातु की कार में शरण लें।",
+   "on_screen": "पक्के मकान या कार में जाएं",
+   "mark": "tip",
+   "picture_idea": "Hero walks quickly towards a sturdy brick house with a safe car parked beside it, green tick overhead.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice02.mp3",
+   "dur": 4.499,
+   "picture": "road background, hero in red jacket walks towards a house and a car, green tick sign overhead, label 'पक्के मकान में जाएं'.",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.15,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "house",
+      "x": 0.75,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "car",
+      "x": 0.15,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.75,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "खुले में हों तो छाता फेंक दें, और पैर आपस में सटाकर रखें—ज़मीन पर कभी न लेटें।",
+   "on_screen": "पैर सटाकर खड़े रहें",
+   "mark": "tip",
+   "picture_idea": "Hero stands in an open field with both feet touching closely together, metal umbrella discarded on the side.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice03.mp3",
+   "dur": 5.355,
+   "picture": "storm background, hero in red jacket stands in the field with feet close together, umbrella thrown on the ground, green tick sign overhead, label 'पैर सटाकर रखें'.",
+   "spec": {
+    "bg": "storm",
+    "night": true,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "umbrella",
+      "x": 0.25,
+      "y": "ground",
+      "size": "medium",
+      "flip": true,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "कोई बिजली से झुलस जाए तो तुरंत 112 पर कॉल करें और सीपीआर शुरू करें।",
+   "on_screen": "112 पर कॉल करें",
+   "mark": "tip",
+   "picture_idea": "Hero holds a mobile phone next to a big red 112 badge while kneeling in a first-aid posture.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice04.mp3",
+   "dur": 5.029,
+   "picture": "field background, hero in red jacket kneels on the ground holding phone next to a number_112 badge, green tick sign, label '112 पर कॉल करें'.",
+   "spec": {
+    "bg": "field",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "kneel",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone",
+      "x": 0.6,
+      "y": 0.55,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     },
+     {
+      "what": "number_112",
+      "x": 0.65,
+      "y": 0.4,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.65,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "आख़िरी गड़गड़ाहट के तीस मिनट बाद ही सुरक्षित जगह से बाहर कदम रखें।",
+   "on_screen": "30 मिनट इंतज़ार करें",
+   "mark": "tip",
+   "picture_idea": "Hero stands inside a room looking calmly out the window beside a wall clock showing time passing.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice05.mp3",
+   "dur": 4.271,
+   "picture": "room background, hero in red jacket stands calmly looking out the window, a clock on the wall, green tick sign overhead, label '30 मिनट इंतज़ार'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "calm",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "clock",
+      "x": 0.7,
+      "y": 0.35,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.7,
+      "y": 0.5,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "यह जानकारी सच में बहुत ज़रूरी है — इसे अपने पड़ोसियों, दोस्तों और रिश्तेदारों के साथ ज़रूर शेयर करें, ताकि वे भी मुसीबत से सुरक्षित रह सकें।",
+   "on_screen": "शेयर करें",
+   "mark": "",
+   "visual": "2d",
+   "mood": "emotional",
+   "is_end": true,
+   "end_kind": "share",
+   "audio": "voice06.mp3",
+   "dur": 7.991,
+   "spec": {
+    "bg": "village",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "woman",
+      "pose": "happy",
+      "x": 0.2,
+      "size": "medium",
+      "flip": false,
+      "face": "",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     },
+     {
+      "who": "hero",
+      "pose": "hold",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     },
+     {
+      "who": "elder",
+      "pose": "yes",
+      "x": 0.8,
+      "size": "medium",
+      "flip": true,
+      "face": "",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone_share",
+      "x": 0.7,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "arrow",
+      "x": 0.28,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.16,
+       0.36
+      ],
+      "at": 0.3
+     },
+     {
+      "type": "arrow",
+      "x": 0.72,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.84,
+       0.36
+      ],
+      "at": 0.45
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "ऐसे ही मुसीबत से बचने के और ज़रूरी तरीके जानने के लिए हमें फॉलो करें — अगले एपिसोड में भूकंप आने पर क्या करें, HELP Hindi!",
+   "on_screen": "फॉलो करें HELP Hindi",
+   "mark": "",
+   "visual": "2d",
+   "mood": "epic",
+   "is_end": true,
+   "end_kind": "follow",
+   "audio": "voice07.mp3",
+   "dur": 7.01,
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "wave",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.78,
+      "y": 0.42,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.15
+     }
+    ]
+   },
+   "sub_y": 0.775
+  }
+ ],
+ "end_line": "अगले एपिसोड में भूकंप आने पर क्या करें — फॉलो करें HELP Hindi!",
+ "next_short": "भूकंप आने पर क्या करें",
+ "next_topic": "भूकंप के तेज़ झटके महसूस होने पर खुद को कैसे बचाएं",
+ "series": "प्राकृतिक आपदा से बचाव",
+ "first_comment": "क्या आंधी-तूफ़ान आने पर आप भी कभी पेड़ के नीचे रुके हैं? अगले एपिसोड में जानिए भूकंप से बचने का सही तरीका!",
+ "thumbnail_text": "तूफ़ान में ये मत करना!",
+ "seo": {
+  "title": "तेज़ आंधी-तूफ़ान में बाहर फंस जाएं तो क्या करें? Storm Safety Tips",
+  "description": "तेज़ आंधी-तूफ़ान और आकाशीय बिजली चमकने पर खुले में फंस जाने पर जान कैसे बचाएं। जानिए पेड़ के नीचे खड़े होने का ख़तरा और NDMA द्वारा सुझाए गए सुरक्षित बचाव के नियम।",
+  "hashtags": [
+   "#HELPHindi",
+   "#StormSafety",
+   "#LightningSafety",
+   "#DisasterManagement"
+  ],
+  "tags": [
+   "aandhi toofan se bachav",
+   "bijli girne se kaise bache",
+   "thunderstorm safety tips",
+   "lightning safety tips hindi",
+   "toofan me kya kare",
+   "storm safety rules hindi",
+   "NDMA lightning safety",
+   "help hindi",
+   "help hindi tips"
+  ]
+ },
+ "facts_used": [
+  "Trees act as lightning rods causing side-splash and deadly ground current (NOAA / NDMA).",
+  "Safe shelter requires a sturdy enclosed building or a hard-topped metal vehicle with rolled-up windows (Faraday cage effect) (NOAA).",
+  "Lying flat increases ground-contact area and ground-current risk; keeping feet close together minimizes voltage difference (Red Cross / NOAA).",
+  "Metal objects like umbrellas should be dropped immediately outdoors (NDMA).",
+  "It is safe to touch lightning strike victims; call emergency 112 and administer immediate CPR/AED if unresponsive (AHA / Red Cross).",
+  "The 30-30 Rule: Wait at least 30 minutes indoors after hearing the last thunderclap before leaving shelter (NDMA / NOAA)."
+ ]
+}

@@ -1,0 +1,100 @@
+বিষয়: तेज़ आंधी-तूफ़ान में घर से बाहर फंस जाएं तो क्या करें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-3.5-flash: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-flash-latest ✓
+গবেষণা: 4841 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest ✓
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-flash-latest: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-3.5-flash-lite ✓
+  [নিরাপত্তা যাচাই] No safety violations or contradictions found in the scenes compared to NDMA/WHO/Red Cross guidelines. All steps, mentions of 112, on_screen marks, and tone are accurate.
+  [Gemini] gemini-3.5-flash-lite ✓
+  [কণ্ঠ] Gemini Charon ✓ (8টা দৃশ্য, 1টা অনুরোধে)
+কণ্ঠ: Gemini Charon, মোট 45.3 সে.
+  [Gemini] gemini-3.5-flash-lite ✓
+দৃশ্য-এজেন্ট: 6টা দৃশ্যের ছবির পরিকল্পনা
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 3: লেবেল 'पक्के मकान' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 4: লেবেল 'पैर सटाकर' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 5: লেবেল '112 कॉल' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 6: লেবেল '30 मिनट' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 4 (রাউন্ড 1, 3/5): ছবিতে ভুল ভঙ্গিমা এবং দৃশ্য অস্পষ্ট। → ফেরত
+  রাউন্ড 1: 5/6 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 4: লেবেল 'पैर सटाकर रखें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 4 (রাউন্ড 2, 2/5): হ্যাঁ, প্যার সাটানো আছে কিন্তু হ্যান্ডি ওয়াস বা সিটাইল সঠিক নয়, এবং ছাতা ফেলার জায়গাটা স্পষ্ট নয়। → ফেরত
+  রাউন্ড 2: 0/1 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 4: লেবেল 'पैर सटाकर रखें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 4 (রাউন্ড 3, 2/5): স্যাইন্যের নির্দেশ মতো ছাতা দূরে ফেলা হয়নি ৫এবং খ্যারেক্টারটি দাঁড়াৎছে না বলে মেঝেয়ে বেসে আছে। → ফেরত
+  রাউন্ড 3: 0/1 দৃশ্য মিলেছে
+যাচাই শেষে: 5/6 দৃশ্য কথার সঙ্গে মিলেছে
+  দৃশ্য 1/8 আঁকা হল (116 ফ্রেম)
+  দৃশ্য 2/8 আঁকা হল (129 ফ্রেম)
+  দৃশ্য 3/8 আঁকা হল (115 ফ্রেম)
+  দৃশ্য 4/8 আঁকা হল (135 ফ্রেম)
+  দৃশ্য 5/8 আঁকা হল (128 ফ্রেম)
+  দৃশ্য 6/8 আঁকা হল (109 ফ্রেম)
+  দৃশ্য 7/8 আঁকা হল (199 ফ্রেম)
+  দৃশ্য 8/8 আঁকা হল (175 ফ্রেম)
+  [মিউজিক] অংশ 1: calm — "Wholesome" (45.3 সে.)
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+বিচারকের রায় (চেষ্টা 1): fail (6/10)
+  • দৃশ্য ৩-এ ছাতা মাটিতে ফেলে দূরে সরানোর কথা বলা হলেও তা সঠিকভাবে চিত্রায়িত হয়নি এবং চরিত্রটি দাঁড়িয়ে থাকার বদলে বসে আছে।
+  বিচারক দৃশ্য [4] ফেরত পাঠাল — আবার আঁকা হচ্ছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 4: লেবেল 'पैर सटाकर रखें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite ✓
+  রাউন্ড 1: 1/1 দৃশ্য মিলেছে
+  দৃশ্য 4/8 আঁকা হল (135 ফ্রেম)
+  [Gemini] gemini-3.5-flash-lite ✓
+বিচারকের রায় (চেষ্টা 2): pass (9/10)
+  • All safety steps accurately follow standard storm safety guidelines.
+  • Visual elements and text are clear and match the narration.
+  • Correct usage of red crosses and green ticks for danger and safety actions.
+ভিডিও তৈরি: out/video.mp4 (45.3 সে.) — মোট সময় 10.3 মিনিট
