@@ -1,0 +1,284 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "2": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "3": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "ধোঁয়া আরও ঘন হতে পারত।",
+  "fix": "Increase the density of dark smoke filling the upper part of the room."
+ },
+ "4": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "5": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "6": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "7": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "8": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "9": {
+  "round": 3,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "10": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "11": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "12": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "13": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "14": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "15": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "16": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "17": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "18": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "19": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "20": {
+  "round": 2,
+  "score": 3,
+  "fits": false,
+  "problem": "করের সাহয্যে দরজা খোলার ভঙ্গি নেই।",
+  "fix": "Reposition the character so his shoulder is firmly braced against the door, showing him cautiously opening it.",
+  "redo": true
+ },
+ "21": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "22": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "23": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "24": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "25": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "26": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "27": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "28": {
+  "round": 2,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "29": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "30": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "31": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "32": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "33": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "34": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "35": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "36": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "37": {
+  "round": 2,
+  "score": 2,
+  "fits": false,
+  "problem": "সামারি চেকলিস্ট অনুপস্থিত।",
+  "fix": "Add a summary checklist board next to the character with green ticks and the label 'मुख्य बातें याद रखें'.",
+  "redo": true
+ },
+ "38": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "39": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}
