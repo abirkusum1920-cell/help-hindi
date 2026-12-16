@@ -11,6 +11,7 @@ python -m studio.make2d --kind short --topic "..." --topic-from user --out out
 """
 import argparse
 import math
+import re
 import random
 import shutil
 import subprocess
@@ -30,17 +31,41 @@ def log(*a):
     print(*a, flush=True)
 
 
-def end_scene2d(script, kind):
-    line = (script.get("end_line") or "").strip() or "ऐसी ही जान बचाने वाली बातों के लिए फॉलो करें HELP Hindi!"
-    return {"narration": writer.plain(line), "on_screen": "फॉलो करें HELP Hindi", "mark": "", "visual": "2d",
-            "mood": "epic", "is_end": True}
+def next_short(script):
+    """পরের পর্বের ছোট নাম (৬ শব্দের মধ্যে) — না পেলে ফাঁকা"""
+    ns = writer.plain(script.get("next_short", ""))
+    m = re.search(r"अगले एपिसोड में\s*(.+?)\s*(?:—|-|–|,|फॉलो|$)", writer.plain(script.get("end_line", "")))
+    if m and len(m.group(1).split()) <= 7:
+        ns = m.group(1).strip(" ,।!")
+    return ns if ns and len(ns.split()) <= 7 else ""
 
 
-def end_spec(vertical=True):
-    spec, _ = render.sanitize({"bg": "studio", "camera": "wide",
-                               "people": [{"who": "hero", "pose": "wave", "x": 0.5, "size": "big", "face": "happy"}],
-                               "marks": [{"type": "tick", "x": 0.78, "y": 0.42, "at": 0.15}]}, vertical)
-    return spec
+def end_scenes2d(script, kind):
+    """শেষের দুটো স্থির দৃশ্য: শেয়ার করার অনুরোধ, তারপর ফলো করার অনুরোধ (প্রতিটা ভিডিওতে)"""
+    nxt = next_short(script)
+    follow = config.FOLLOW_LINE + (f" — अगले एपिसोड में {nxt}, HELP Hindi!" if nxt else " — HELP Hindi!")
+    share = {"narration": config.SHARE_LINE, "on_screen": "शेयर करें", "mark": "", "visual": "2d", "mood": "emotional",
+             "is_end": True, "end_kind": "share"}
+    fol = {"narration": follow, "on_screen": "फॉलो करें HELP Hindi", "mark": "", "visual": "2d", "mood": "epic",
+           "is_end": True, "end_kind": "follow"}
+    return [share, fol]
+
+
+def end_spec(vertical=True, end_kind="follow"):
+    if end_kind == "share":
+        spec = {"bg": "village", "camera": "wide",
+                "people": [{"who": "woman", "pose": "happy", "x": 0.2, "size": "medium"},
+                           {"who": "hero", "pose": "hold", "x": 0.5, "size": "big", "face": "happy"},
+                           {"who": "elder", "pose": "yes", "x": 0.8, "size": "medium", "flip": True}],
+                "items": [{"what": "phone_share", "in_hand": True}],
+                "marks": [{"type": "arrow", "x": 0.28, "y": 0.45, "to": [0.16, 0.36], "at": 0.3},
+                          {"type": "arrow", "x": 0.72, "y": 0.45, "to": [0.84, 0.36], "at": 0.45}]}
+    else:
+        spec = {"bg": "studio", "camera": "wide",
+                "people": [{"who": "hero", "pose": "wave", "x": 0.5, "size": "big", "face": "happy"}],
+                "marks": [{"type": "tick", "x": 0.78, "y": 0.42, "at": 0.15}]}
+    out, _ = render.sanitize(spec, vertical)
+    return out
 
 
 def plan_story(kind, topic_in, topic_from, category=""):
@@ -73,7 +98,7 @@ def plan_story(kind, topic_in, topic_from, category=""):
         notes_log.append(note)
     if not any("112" in s.get("narration", "") for s in script["scenes"]):
         script["scenes"][-1]["narration"] += " " + config.EMERGENCY_LINE
-    script["scenes"].append(end_scene2d(script, kind))
+    script["scenes"] += end_scenes2d(script, kind)
     return topic, cat, script, notes, sources, problems, notes_log
 
 
@@ -105,7 +130,8 @@ def voice(script, kind, job, notes=""):
                 target = job / "voice" / f"extra{j:02d}{Path(f).suffix}"
                 shutil.move(str(f), target)
                 e["audio"], e["dur"] = target.name, round(d, 3)
-            script["scenes"][-1:-1] = extra  # শেষের "ফলো করুন" দৃশ্যের আগে
+            k = next((n for n, sc in enumerate(script["scenes"]) if sc.get("is_end")), len(script["scenes"]))
+            script["scenes"][k:k] = extra  # শেষের "শেয়ার/ফলো" দৃশ্যের আগে
             total = sum(sc["dur"] for sc in script["scenes"]) + PAD * len(script["scenes"])
             log(f"  {len(extra)}টা দৃশ্য যোগ হল → মোট {total:.1f} সে.")
     if total < fmt["min_sec"] - 3:
@@ -115,6 +141,9 @@ def voice(script, kind, job, notes=""):
 
 def description2d(script, meta, used, chapters):
     text = description(script, meta, used, chapters)
+    ask = (f"🙏 {config.SHARE_LINE}\n🔔 {config.FOLLOW_LINE} — HELP Hindi")
+    head, sep, rest = text.partition("\n\n")
+    text = (head + "\n\n" + ask + (sep + rest if rest else ""))[:4900]
     text = text.replace("🎬 दृश्य 3D एनिमेशन से बनाए गए हैं (असली घटना नहीं)।",
                         "🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।")
     return text.replace("\n3D पात्र: Microsoft Rocketbox (MIT License).", "")
@@ -160,7 +189,7 @@ def run(args):
     # ৩–৪. ছবি-আঁকা + যাচাই
     specs, report = agents2d.draw_and_check(script, pictures, kind, W, H, rounds=args.rounds, log=log)
     for i, sc in enumerate(script["scenes"]):
-        sc["spec"] = end_spec(vertical) if sc.get("is_end") else specs[i]
+        sc["spec"] = end_spec(vertical, sc.get("end_kind", "follow")) if sc.get("is_end") else specs[i]
         sc["sub_y"] = render.subtitle_y(sc["spec"], W, H)
     matched = sum(1 for r in report.values() if r.get("fits"))
     log(f"যাচাই শেষে: {matched}/{len(report)} দৃশ্য কথার সঙ্গে মিলেছে")

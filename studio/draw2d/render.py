@@ -25,7 +25,7 @@ ITEM_U = {"small": 0.9, "medium": 1.4, "big": 2.1}
 DEPTH = {"none": 0.0, "knee": 0.25, "waist": 0.48, "chest": 0.66, "neck": 0.8}
 ZOOM = {"wide": 1.0, "medium": 1.12, "close": 1.32}
 # হাতে ধরা যায় শুধু এগুলো (টেবিল, গাড়ি ইত্যাদি হাতে নয়)
-HANDHELD = {"phone", "torch", "whistle", "knife", "watch", "water_bottle", "glass_water", "cloth", "wet_cloth",
+HANDHELD = {"phone", "phone_share", "torch", "whistle", "knife", "watch", "water_bottle", "glass_water", "cloth", "wet_cloth",
             "extinguisher", "stick", "rope", "umbrella", "bucket", "helmet", "life_ring", "first_aid_box", "ice", "diya"}
 UNDER_POSES = {"cover_head", "hold_on", "crouch", "kneel"}
 
@@ -148,8 +148,8 @@ def svg(spec, W, H, t, dur):
             continue
         g, anchor = kit.item(it["what"], t)
         u = ITEM_U[it["size"]] * u0
-        if it["in_hand"] and ppl:
-            p0, x0, y0, s0 = ppl[0]
+        if it["in_hand"] and ppl:  # নায়কের হাতে (নায়ক না থাকলে প্রথম জনের)
+            p0, x0, y0, s0 = next((q for q in ppl if q[0]["who"] == "hero"), ppl[0])
             x, y = people.hand_point(x0, y0, s0, p0["pose"], p0["flip"])
             u *= 0.55
             anchor = "center"

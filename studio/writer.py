@@ -434,7 +434,8 @@ SCHEMA_2D = """{
       "chapter": "ONLY in long videos: short Hindi chapter name on the FIRST scene of each chapter (5-8 chapters), else ''"
     }
   ],
-  "end_line": "for Shorts: 'अगले एपिसोड में <topic in <=6 words> — फॉलो करें HELP Hindi!' ; for long: closing line",
+  "end_line": "'अगले एपिसोड में <next topic in <=6 words> — फॉलो करें HELP Hindi!'",
+  "next_short": "the next episode topic in at most 6 Hindi words (e.g. 'बाढ़ से बचाव')",
   "next_topic": "the next episode topic in this series (one Hindi line) — it MUST be showable in the cartoon world described above",
   "series": "one Hindi series name for this category",
   "first_comment": "Hindi first comment: a question to viewers + next episode tease",
@@ -473,6 +474,8 @@ Openings used in the last videos (do NOT reuse their style or first words): {jso
 THE PICTURES CAN ONLY SHOW WHAT THIS CARTOON WORLD HAS:
 {CAN_SHOW}
 Write each scene so that its words can be pictured with this world (give the idea in "picture_idea").
+Do NOT write a "share this video" or "follow us" scene — the system adds two fixed closing scenes (share with
+neighbours/friends/relatives + follow for more) after your last scene. End your scenes with the last useful point.
 {"Short: the first scene shows the hero already in danger." if vertical else "Long: tell a real story — the hero walks into the situation, faces the danger, then does each correct step; include a myth-vs-truth part and a recap. Give 'chapter' names (5-8 chapters, first one on scene 1)."}
 
 Write natural spoken Hindi (Devanagari) like a caring elder brother — simple words, short sentences, no heavy Sanskrit.

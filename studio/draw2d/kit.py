@@ -614,6 +614,13 @@ def it_phone(t):
             f'<text x="0" y="-140" {FONT} font-size="68" fill="#e01010" text-anchor="middle">112</text>')
 
 
+def it_phone_share(t):
+    k = 1 + 0.08 * math.sin(t * 6)
+    return ('<rect x="-90" y="-320" width="180" height="320" rx="26" fill="#1c1c1c"/><rect x="-74" y="-290" width="148" height="250" rx="10" fill="#5fc8ff"/>'
+            f'<g transform="translate(0 -165) scale({k:.3f})"><path d="M -35 0 L 35 -40 M -35 0 L 35 40" stroke="#fff" stroke-width="12"/>'
+            '<circle cx="-35" cy="0" r="22" fill="#fff"/><circle cx="35" cy="-40" r="22" fill="#fff"/><circle cx="35" cy="40" r="22" fill="#fff"/></g>')
+
+
 def it_torch(t):
     return ('<rect x="-40" y="-60" width="160" height="60" rx="14" fill="#333"/><path d="M -40 -70 L -80 -90 L -80 10 L -40 -10 Z" fill="#555"/>'
             '<path d="M -80 -90 L -360 -200 L -360 120 L -80 10 Z" fill="#fff6b0" opacity="0.4"/>')
@@ -823,6 +830,7 @@ ITEMS = {
     "door": (it_door, "ground", "a door"),
     "window": (it_window, "center", "a window"),
     "phone": (it_phone, "center", "big mobile phone showing 112"),
+    "phone_share": (it_phone_share, "center", "mobile phone showing a share icon"),
     "torch": (it_torch, "center", "torch/flashlight with beam"),
     "whistle": (it_whistle, "center", "a whistle being blown"),
     "first_aid_box": (it_first_aid_box, "ground", "green first-aid box"),
