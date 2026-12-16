@@ -1,0 +1,188 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "2": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "3": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "4": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "5": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "6": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "7": {
+  "round": 2,
+  "score": 3,
+  "fits": false,
+  "problem": "চরিত্রটি সঠিকভাবে রেম্বড়ানোর ভঙ্গিতে নেই, পা ক্রস করে বসে আছে।",
+  "fix": "Change the hero's pose from cross-legged sitting to crawling on hands and knees.",
+  "redo": true
+ },
+ "8": {
+  "round": 2,
+  "score": 3,
+  "fits": false,
+  "problem": "চরিত্রের হাতে ভেজা কাপড় দৃশ্যমান নয়, এবং সঠিক ভঙ্গি অনুপস্থিত।",
+  "fix": "Show the hero holding a wet cloth over their nose and mouth while crawling on hands and knees.",
+  "redo": true
+ },
+ "9": {
+  "round": 2,
+  "score": 3,
+  "fits": false,
+  "problem": "চরিত্রটি দরজার হ্যান্ডেল স্পর্শ করছে না।",
+  "fix": "Reposition the hero closer to the door, kneeling and touching the metal handle with the back of their hand.",
+  "redo": true
+ },
+ "10": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "11": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "12": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "13": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "14": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "15": {
+  "round": 2,
+  "score": 2,
+  "fits": false,
+  "problem": "চরিত্রটি দরজার নিচের ফাঁক ভেজা কাপড় দিয়ে সিল করার কাজটি করছে না।",
+  "fix": "Show the hero crouching directly in front of the bottom gap of the door, actively using a wet cloth to seal the crack.",
+  "redo": true
+ },
+ "16": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "17": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "18": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "মোবাইলটা মুখের সামনে বড় করে ধরা হয়েছে, যা কোল করার সঠিক ভঙ্গি নয়।",
+  "fix": "Position the mobile phone correctly next to the hero's ear for making a call."
+ },
+ "19": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "20": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "21": {
+  "round": 3,
+  "score": 2,
+  "fits": false,
+  "problem": "হিরো শুয়ে নেই বা গড়িয়ে পড়ার ভঙ্গিতে নেই, বসে আছে এবং তার কাপড়ে আগুন দেখা যাচ্ছে না।",
+  "fix": "Show the hero lying flat on the ground with a rolling pose, covering his head, and flames on clothes."
+ },
+ "22": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "আইস কিউব বা বরফের ওপর লাল ক্রস চিহ্নটি খুব ছোট এবং অস্পষ্ট।",
+  "fix": "Make the ice cube larger and place a clear red cross mark directly over it."
+ },
+ "23": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "24": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "25": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}
