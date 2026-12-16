@@ -73,12 +73,12 @@ def pick_topic(kind, forced="", forced_cat=""):
     fresh = [c for c in cats if c not in recent] or cats
     cat = random.choice(fresh)
     prompt = f"""You choose topics for "HELP Hindi", a Hindi YouTube channel teaching people in India what to do in
-dangerous situations, explained with 3D animation. Category: {config.CATEGORIES[cat]}.
+dangerous situations, explained with {"2D cartoon pictures" if config.VISUAL == "2d" else "3D animation"}. Category: {config.CATEGORIES[cat]}.
 Video type: {"YouTube Short (35-55 s, ONE danger, ONE key survival idea)" if kind == "short" else "long video (5-10 min)"}.
 Already made (do NOT repeat the same danger, even in other words): {json.dumps(made_so_far()[-80:], ensure_ascii=False)}
 Pick ONE topic that ordinary Indians actually face (village, city, travel, home), is highly clickable, and where the
 correct life-saving steps are well established by WHO / Red Cross / NDMA / government health bodies.
-The video is told with a simple 3D world. The MAIN danger and most main actions MUST be showable in it:
+The video is told with a simple {"2D cartoon" if config.VISUAL == "2d" else "3D"} world. The MAIN danger and most main actions MUST be showable in it:
 {CAN_SHOW}
 Avoid topics whose correct answer is medicine dosing or anything that needs a doctor's diagnosis.
 For now NEVER pick: vehicles/driving/road accidents/tyres, medical emergencies or first aid (heart attack, CPR,
@@ -303,7 +303,10 @@ Return JSON only, exactly this shape:
     return parse_json(text)
 
 
-def safety_check(script, notes, kind):
+def safety_check(script, notes, kind, mode="3d"):
+    vocab_rule = ("- all 3d fields must use only the allowed vocabulary: "
+                  f"SETS={SETS} ANIMS={ANIMS} PROPS={PROPS} EFFECTS={EFFECTS} BONES={BONES} CAMS={CAMS} MOVES={MOVES} EXTRAS={EXTRAS}."
+                  if mode == "3d" else "- keep every scene's \"picture_idea\" consistent with its narration.")
     prompt = f"""You are a strict safety and fact editor for a Hindi survival-tips channel. Check every scene of the
 script against the research notes and official guidance (WHO / Red Cross / NDMA).
 --- notes ---
@@ -318,8 +321,7 @@ Fix (keep the same JSON shape, scene count and lively tone):
 - title / seo.title / thumbnail_text / first two description lines must only claim what the narration says, and the
   main topic words of the title must appear in the first two scenes' narration;
 - on_screen must have no abusive or panic words; labels must match narration;
-- all 3d fields must use only the allowed vocabulary: SETS={SETS} ANIMS={ANIMS} PROPS={PROPS} EFFECTS={EFFECTS}
-  BONES={BONES} CAMS={CAMS} MOVES={MOVES} EXTRAS={EXTRAS}.
+{vocab_rule}
 {lessons(kind)}
 Return JSON only: {{"problems": ["what you fixed, in Bengali"], "script": <the full corrected script>}}"""
     text, _ = generate(prompt, json_mode=True, temperature=0.2)
@@ -412,4 +414,93 @@ def clean(script, kind):
             last = tips[-1]
             last["visual"] = "card"
             last["card"] = {"style": "steps", "title": "बचने के कदम", "steps": [t["on_screen"] for t in tips][:5]}
+    return script
+
+
+# ------------------------------------------------------------------ 2D (আঁকা ছবি) — প্রধান এজেন্টের স্ক্রিপ্ট
+SCHEMA_2D = """{
+  "title": "in-video Hindi title (short)",
+  "hook_style": "question | myth | number | you | direct  (which opening style you used)",
+  "scenes": [
+    {
+      "narration": "Hindi spoken text for this scene, natural spoken Hindi (Devanagari), 1-2 short sentences",
+      "on_screen": "big Hindi words on screen, 1-5 words (Devanagari)",
+      "mark": "myth | tip | warn | ''   (myth = this scene states a wrong idea, gets a red cross; tip = a correct step, green tick; warn = danger)",
+      "picture_idea": "one English line: what the picture should show for these words (the storyboard artist refines it)",
+      "mood": "suspense | epic | calm | emotional | wonder",
+      "chapter": "ONLY in long videos: short Hindi chapter name on the FIRST scene of each chapter (5-8 chapters), else ''"
+    }
+  ],
+  "end_line": "for Shorts: 'अगले एपिसोड में <topic in <=6 words> — फॉलो करें HELP Hindi!' ; for long: closing line",
+  "next_topic": "the next episode topic in this series (one Hindi line) — it MUST be showable in the cartoon world described above",
+  "series": "one Hindi series name for this category",
+  "first_comment": "Hindi first comment: a question to viewers + next episode tease",
+  "thumbnail_text": "2-4 Hindi words, the most curiosity-raising, true",
+  "seo": {
+    "title": "YouTube title in Hindi, main topic in the first words, curious but honest, <= 70 chars, NO hashtags",
+    "description": "Hindi description; first 2 lines = true summary of what the video says; then the steps in short",
+    "hashtags": ["2-4 specific hashtags, e.g. #HELPHindi"],
+    "tags": ["8-15 Hindi + Hinglish + English search tags"]
+  },
+  "facts_used": ["each fact / step used, one English line each, with which source says it"]
+}"""
+
+
+def write_script2d(topic, category, kind, notes):
+    f = config.FORMATS[kind]
+    vertical = kind == "short"
+    prompt = f"""You are the head writer of "HELP Hindi" (YouTube @HelpHindiTips): Hindi videos that teach ordinary
+Indians how to survive dangerous situations, told with simple, colourful 2D cartoon pictures of one hero (a young
+Indian man in a red track jacket) who faces the danger while a warm, energetic Hindi narrator explains.
+Every sentence gets its own picture, so write short scenes — one idea per scene.
+
+Topic: "{topic}"  | Category: {config.CATEGORIES.get(category, category)}
+Format: {"YouTube Short, vertical 9:16" if vertical else "long video, horizontal 16:9"}; spoken length {f['min_sec']}-{f['max_sec']} s;
+{f['scenes']} scenes; total narration about {f['words']} Hindi words.
+{"" if vertical else "IMPORTANT: the long video must really be at least 5 minutes of speech — reach the word count."}
+
+RESEARCH NOTES (use ONLY these facts; never invent; skip anything marked UNCERTAIN):
+{notes[:12000]}
+
+CHANNEL RULES (lessons learned — follow every one; written in Bengali):
+{lessons(kind)}
+
+Openings used in the last videos (do NOT reuse their style or first words): {json.dumps(recent_openings(), ensure_ascii=False)}
+
+THE PICTURES CAN ONLY SHOW WHAT THIS CARTOON WORLD HAS:
+{CAN_SHOW}
+Write each scene so that its words can be pictured with this world (give the idea in "picture_idea").
+{"Short: the first scene shows the hero already in danger." if vertical else "Long: tell a real story — the hero walks into the situation, faces the danger, then does each correct step; include a myth-vs-truth part and a recap. Give 'chapter' names (5-8 chapters, first one on scene 1)."}
+
+Write natural spoken Hindi (Devanagari) like a caring elder brother — simple words, short sentences, no heavy Sanskrit.
+Return JSON only, exactly this shape:
+{SCHEMA_2D}"""
+    series = list(load(config.STATE / "playlists.json", {}).keys())
+    if series:
+        prompt += ("\n\nEXISTING SERIES (playlists) — for \"series\" reuse one of these EXACT names if the topic fits, "
+                   "only invent a new one for a clearly different kind of danger: " + json.dumps(series, ensure_ascii=False))
+    prompt += ("\n\n\"next_topic\" must be a NEW danger — not any of these already-made videos (even in other words): "
+               + json.dumps(made_so_far()[-60:], ensure_ascii=False))
+    text, _ = generate(prompt, json_mode=True, temperature=0.85)
+    return parse_json(text)
+
+
+def clean2d(script, kind):
+    """2D স্ক্রিপ্ট পরিষ্কার: অদ্ভুত চিহ্ন বাদ, সব দৃশ্য আঁকা ছবি (কার্ড নেই)"""
+    scenes = []
+    for sc in script.get("scenes", []):
+        if not isinstance(sc, dict):
+            continue
+        sc["narration"] = plain(sc.get("narration", ""))
+        if not sc["narration"]:
+            continue
+        sc["on_screen"] = plain(sc.get("on_screen", ""))
+        sc["visual"] = "2d"
+        sc.pop("card", None)
+        sc.pop("shot", None)
+        if sc.get("mark") not in ("myth", "tip", "warn"):
+            sc["mark"] = ""
+        scenes.append(sc)
+    script["scenes"] = scenes
+    script["thumbnail_text"] = plain(script.get("thumbnail_text", ""))
     return script

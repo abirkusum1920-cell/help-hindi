@@ -50,10 +50,14 @@ def decide():
         return out(skip="true", kind="", topic="", topic_from="", publish_at="")
     t = load(TODAY, {})
     stale = False
-    try:  # ৫ ঘণ্টার বেশি "চলছে" — মানে আটকে/বাতিল হয়েছিল
-        stale = t.get("status") == "running" and now - datetime.fromisoformat(t["started"]) > timedelta(hours=5)
+    try:  # ৭ ঘণ্টার বেশি "চলছে" — মানে আটকে/বাতিল হয়েছিল (একটা কাজ সর্বোচ্চ ~৬ ঘণ্টা চলে)
+        stale = t.get("status") == "running" and now - datetime.fromisoformat(t["started"]) > timedelta(hours=7)
     except Exception:
         pass
+    if t.get("status") == "running" and not stale:
+        # আগের ভিডিওর কাজ এখনো চলছে — সেটা প্রকাশ (বা শেষ) না হওয়া পর্যন্ত নতুন কাজ নয়
+        note(f"⏳ আগের ভিডিওর কাজ ({t.get('date')}) এখনো চলছে — শেষ হলে তবে পরেরটা।")
+        return out(skip="true", kind="", topic="", topic_from="", publish_at="")
     if t.get("date") == day and t.get("status") in ("running", "ok") and not stale and not forced:
         note(f"✅ আজকের ভিডিও আগেই শুরু/শেষ হয়েছে ({t.get('status')}) — দ্বিতীয়বার নয়।")
         return out(skip="true", kind="", topic="", topic_from="", publish_at="")

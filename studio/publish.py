@@ -98,8 +98,10 @@ def main(folder):
     if info.get("visual_ok") is False:
         # শেষ যাচাইয়ে অনেক দৃশ্যে কথা আর ছবি মেলেনি — প্রকাশ নয়, Private রেখে মালিককে জানানো
         privacy, publish_at, held = "private", None, True
-        summary("### ⚠️ কথা আর ছবি অনেক দৃশ্যে মেলেনি — ভিডিও Private রাখা হল, প্রকাশ হবে না\n"
-                + "\n".join(f"- {x}" for x in info.get("match_notes", [])))
+        j = info.get("judge") or {}
+        head = (f"### ⚠️ বিচারক-এজেন্টের রায়: {j.get('verdict')} ({j.get('score')}/10) — ভিডিও Private রাখা হল, প্রকাশ হবে না\n"
+                if j else "### ⚠️ কথা আর ছবি অনেক দৃশ্যে মেলেনি — ভিডিও Private রাখা হল, প্রকাশ হবে না\n")
+        summary(head + "\n".join(f"- {x}" for x in (j.get("reasons") or []) + info.get("match_notes", [])))
     title, desc = info["title"], info.get("description") or ""
     tags = list(info.get("tags") or [])
     if info.get("kind") == "short":

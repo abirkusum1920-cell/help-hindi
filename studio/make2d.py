@@ -1,0 +1,231 @@
+"""৫-এজেন্টের পুরো ভিডিও, একটা মেশিনে, শুরু থেকে শেষ:
+
+  ১. প্রধান এজেন্ট     বিষয় → গবেষণা → গল্প (স্ক্রিপ্ট) → নিরাপত্তা যাচাই → কণ্ঠ
+  ২. দৃশ্য-এজেন্ট      প্রতিটা কথার জন্য কী ছবি
+  ৩. ছবি-আঁকা এজেন্ট   ছবির নির্দেশ → কোড দিয়ে আঁকা
+  ৪. যাচাই-এজেন্ট      আঁকা ছবি দেখে মেলানো; না মিললে আবার আঁকা (সর্বোচ্চ ৩ বার)
+  ৫. বিচারক-এজেন্ট     তৈরি ভিডিও দেখে রায় → info.json-এ visual_ok (ফেল হলে প্রকাশের সময় Private)
+
+python -m studio.make2d --kind short --topic "..." --topic-from user --out out
+"""
+import argparse
+import math
+import random
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+from . import agents2d, config, match, writer
+from .draw2d import render
+from .make import IST, PAD, chapters_for, description, dump
+
+FPS = config.FPS
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def end_scene2d(script, kind):
+    line = (script.get("end_line") or "").strip() or "ऐसी ही जान बचाने वाली बातों के लिए फॉलो करें HELP Hindi!"
+    return {"narration": writer.plain(line), "on_screen": "फॉलो करें HELP Hindi", "mark": "", "visual": "2d",
+            "mood": "epic", "is_end": True}
+
+
+def end_spec():
+    spec, _ = render.sanitize({"bg": "studio", "camera": "wide",
+                               "people": [{"who": "hero", "pose": "wave", "x": 0.5, "size": "big", "face": "happy"}],
+                               "marks": [{"type": "tick", "x": 0.78, "y": 0.42, "at": 0.15}]})
+    return spec
+
+
+def plan_story(kind, topic_in, topic_from, category=""):
+    """প্রধান এজেন্ট: বিষয় থেকে কণ্ঠসহ স্ক্রিপ্ট পর্যন্ত"""
+    topic, cat = writer.pick_topic(kind, topic_in or "", category or "")
+    log(f"বিষয়: {topic}  ({cat})")
+    notes_log = []
+    if topic_from != "user":
+        for _ in range(3):
+            ok, why = match.showable(topic, writer.made_so_far())
+            log(f"  [দেখানো যাবে?] {'হ্যাঁ' if ok else 'না'} — {why}")
+            if ok:
+                break
+            notes_log.append(f"বিষয় বাদ: \"{topic}\" — {why}")
+            writer.remember_topic(topic)
+            topic, cat = writer.pick_topic(kind)
+            log(f"নতুন বিষয়: {topic}  ({cat})")
+    notes, sources = writer.research(topic)
+    log(f"গবেষণা: {len(notes)} অক্ষর, {len(sources)}টা সূত্র")
+    script = writer.write_script2d(topic, cat, kind, notes)
+    script, problems = writer.safety_check(script, notes, kind, mode="2d")
+    for p in problems:
+        log("  [নিরাপত্তা যাচাই]", p)
+    script = writer.clean2d(script, kind)
+    if not script.get("scenes"):
+        raise RuntimeError("স্ক্রিপ্টে কোনো দৃশ্য নেই")
+    script, note = match.fix_next(script, writer.made_so_far() + [topic])
+    if note:
+        log("  [পরের পর্ব]", note)
+        notes_log.append(note)
+    if not any("112" in s.get("narration", "") for s in script["scenes"]):
+        script["scenes"][-1]["narration"] += " " + config.EMERGENCY_LINE
+    script["scenes"].append(end_scene2d(script, kind))
+    return topic, cat, script, notes, sources, problems, notes_log
+
+
+def voice(script, kind, job):
+    from . import tts
+    fmt = config.FORMATS[kind]
+    texts = [s["narration"] for s in script["scenes"]]
+    files, durs = tts.speak_all(texts, "male", job / "voice")
+    total = sum(durs) + PAD * len(durs)
+    log(f"কণ্ঠ: {tts.LAST_VOICE}, মোট {total:.1f} সে.")
+    if total > fmt["max_sec"] + 2:
+        fac = min(1.15, total / fmt["max_sec"])
+        durs = tts.speed_up(files, fac)
+        total = sum(durs) + PAD * len(durs)
+        log(f"  একটু দ্রুত করা হল (×{fac:.2f}) → {total:.1f} সে.")
+    if total < fmt["min_sec"] - 3:
+        log(f"  ⚠️ ভিডিও ছোট হয়েছে ({total:.0f} সে., নিয়ম অন্তত {fmt['min_sec']} সে.)")
+    for i, sc in enumerate(script["scenes"]):
+        sc["audio"] = Path(files[i]).name
+        sc["dur"] = round(durs[i], 3)
+    return total, tts.LAST_VOICE
+
+
+def description2d(script, meta, used, chapters):
+    text = description(script, meta, used, chapters)
+    text = text.replace("🎬 दृश्य 3D एनिमेशन से बनाए गए हैं (असली घटना नहीं)।",
+                        "🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।")
+    return text.replace("\n3D पात्र: Microsoft Rocketbox (MIT License).", "")
+
+
+def video_frames(video, starts, durs, W, H):
+    """তৈরি ভিডিও থেকে প্রতিটা দৃশ্যের মাঝের একটা ছোট ছবি (বিচারকের জন্য)"""
+    out = []
+    for i, (st, d) in enumerate(zip(starts, durs)):
+        t = st + d * 0.6
+        try:
+            jpg = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
+                                  "-vf", f"scale={360 if H > W else 640}:-2", "-f", "image2", "-c:v", "mjpeg", "-"],
+                                 capture_output=True, check=True).stdout
+            if jpg:
+                out.append((i, jpg))
+        except subprocess.CalledProcessError:
+            pass
+    return out
+
+
+def run(args):
+    from . import compose, music_library
+    t0 = time.time()
+    kind = args.kind
+    vertical = kind == "short"
+    W, H = (1080, 1920) if vertical else (1920, 1080)
+    out = Path(args.out)
+    if out.exists():
+        shutil.rmtree(out)
+    job = out / "job"
+    (job / "voice").mkdir(parents=True)
+    # ১. প্রধান এজেন্ট
+    topic, cat, script, notes, sources, problems, notes_log = plan_story(kind, args.topic, args.topic_from, args.category)
+    total, voice_name = voice(script, kind, job)
+    dump(job / "script_story.json", script)
+    # ২. দৃশ্য-এজেন্ট
+    pictures = agents2d.scene_agent(script, kind, log)
+    for i, sc in enumerate(script["scenes"]):
+        if i in pictures:
+            sc["picture"] = pictures[i]
+    log(f"দৃশ্য-এজেন্ট: {len(pictures)}টা দৃশ্যের ছবির পরিকল্পনা")
+    # ৩–৪. ছবি-আঁকা + যাচাই
+    specs, report = agents2d.draw_and_check(script, pictures, kind, W, H, rounds=args.rounds, log=log)
+    for i, sc in enumerate(script["scenes"]):
+        sc["spec"] = end_spec() if sc.get("is_end") else specs[i]
+    matched = sum(1 for r in report.values() if r.get("fits"))
+    log(f"যাচাই শেষে: {matched}/{len(report)} দৃশ্য কথার সঙ্গে মিলেছে")
+    dump(job / "script.json", script)
+    dump(job / "check_report.json", report)
+    # আঁকা → ফ্রেম
+    frames = out / "frames"
+    step = 1 if vertical else 2
+    dirs = []
+    pool = render.make_pool()
+    try:
+        for i, sc in enumerate(script["scenes"]):
+            n = math.ceil((sc["dur"] + PAD) * FPS) + 2
+            d = frames / f"{i:02d}"
+            render.render_scene(sc["spec"], W, H, sc["dur"] + PAD, n, d, FPS, step, pool)
+            dirs.append(d)
+            log(f"  দৃশ্য {i + 1}/{len(script['scenes'])} আঁকা হল ({n} ফ্রেম)")
+    finally:
+        pool.shutdown()
+    # জোড়া
+    work = out / "work"
+    work.mkdir(exist_ok=True)
+    scenes = script["scenes"]
+    audio = [(job / "voice" / sc["audio"], sc["dur"]) for sc in scenes]
+    moods = [sc.get("mood", "suspense") for sc in scenes]
+    durs = [sc["dur"] + PAD for sc in scenes]
+    seed = random.randint(0, 10 ** 6)
+    try:
+        music, used = music_library.build(moods, durs, work / "music.m4a", 1 if vertical else 4)
+    except Exception as e:
+        log(f"  মিউজিক পাওয়া গেল না ({str(e)[:80]}) — শুধু কণ্ঠ")
+        music, used = None, []
+    video = out / "video.mp4"
+    starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=seed)
+    fr = sorted(dirs[0].glob("f*.jpg"))
+    compose.thumbnail(fr[len(fr) // 2] if fr else None, script.get("thumbnail_text") or topic, out / "thumb.jpg",
+                      kind, seed=seed, mark="warn")
+    meta = {"kind": kind, "topic": topic, "category": cat, "sources": sources}
+    chapters = chapters_for(script, starts) if kind == "long" else []
+    seo = script.get("seo", {})
+    title = (seo.get("title") or topic).replace("#", "").strip()[:95]
+    if vertical and "#shorts" not in title.lower():
+        title = (title[:88] + " #shorts").strip()
+    info = {"kind": kind, "topic": topic, "category": cat, "title": title,
+            "description": description2d(script, meta, used, chapters),
+            "tags": seo.get("tags", [])[:15], "first_comment": script.get("first_comment", ""),
+            "series": script.get("series", ""), "next_topic": script.get("next_topic", ""),
+            "hook": scenes[0]["narration"][:80], "duration": round(total, 1), "voice": voice_name,
+            "music": used, "ai_synthetic": True, "made": datetime.now(IST).isoformat(timespec="minutes"),
+            "problems": problems, "match_notes": notes_log, "visual": "2d",
+            "scenes_matched": f"{matched}/{len(report)}"}
+    # ৫. বিচারক
+    verdict = agents2d.judge_agent(script, video_frames(video, starts, durs, W, H), info, report, log)
+    log(f"বিচারকের রায়: {verdict['verdict']} ({verdict.get('score')}/10)")
+    for r in verdict.get("reasons", []):
+        log("  •", r)
+    info["judge"] = verdict
+    # পাশ না হলে (ফেল বা রায় দেওয়া যায়নি) প্রকাশের সময় Private থাকবে
+    info["visual_ok"] = verdict["verdict"] == "pass"
+    dump(out / "info.json", info)
+    dump(out / "script.json", script)
+    shutil.rmtree(work, ignore_errors=True)
+    if not args.keep_frames:
+        shutil.rmtree(frames, ignore_errors=True)
+    log(f"ভিডিও তৈরি: {video} ({total:.1f} সে.) — মোট সময় {(time.time() - t0) / 60:.1f} মিনিট")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kind", default="short", choices=["short", "long"])
+    ap.add_argument("--topic", default="")
+    ap.add_argument("--topic-from", default="user", choices=["user", "promise", "auto"])
+    ap.add_argument("--category", default="")
+    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--keep-frames", action="store_true")
+    args = ap.parse_args()
+    if args.kind not in config.FORMATS:
+        args.kind = "short"
+    if not args.topic.strip():
+        args.topic_from = "auto" if args.topic_from == "user" else args.topic_from
+    run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

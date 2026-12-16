@@ -1,0 +1,71 @@
+name: "🧪 পরীক্ষা: ৫-এজেন্টের আঁকা ভিডিও (YouTube-এ ওঠে না)"
+
+# lab শাখায় lab/run2d.json বদলালে চলে। ভিডিও YouTube-এ তোলা হয় না —
+# তৈরি ভিডিও আর খাতা lab শাখার lab/out/ ফোল্ডারে রেখে দেওয়া হয়।
+on:
+  push:
+    branches: [lab]
+    paths: ["lab/run2d.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab2d
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  VISUAL: "2d"
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: যন্ত্রপাতি
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg librsvg2-bin fonts-freefont-ttf libfribidi0 libharfbuzz0b libraqm0 > /dev/null
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/help-music
+          key: help-music-v1
+      - name: ভিডিও তৈরি (৫ এজেন্ট)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          KIND=$(python3 -c "import json;print(json.load(open('lab/run2d.json')).get('kind','short'))")
+          TOPIC=$(python3 -c "import json;print(json.load(open('lab/run2d.json')).get('topic',''))")
+          python -m studio.make2d --kind "$KIND" --topic "$TOPIC" --topic-from user --out out 2>&1 | tee out.log
+          test -f out/video.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab2d-video
+          path: |
+            out/video.mp4
+            out/thumb.jpg
+            out/info.json
+            out/script.json
+            out/job/check_report.json
+            out.log
+          retention-days: 14
+      - name: ফল lab শাখায় রাখা
+        if: always()
+        run: |
+          D=lab/out/${{ github.run_id }}
+          mkdir -p $D
+          cp out.log $D/ 2>/dev/null || true
+          for f in video.mp4 thumb.jpg info.json script.json job/check_report.json; do [ -f out/$f ] && cp out/$f $D/; done
+          git config user.name "help-hindi-bot"
+          git config user.email "help-hindi-bot@users.noreply.github.com"
+          git add $D && git commit -qm "পরীক্ষার ভিডিও ${{ github.run_id }} [skip ci]" && git push -q origin HEAD:lab || echo "nothing to push"

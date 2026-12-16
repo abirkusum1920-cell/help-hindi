@@ -124,14 +124,14 @@ def headline(img, txt, mark, W, H, t, vertical):
         icon(d, ix, y + (len(lines) - 1) * lh / 2, r, mark)
 
 
-def subtitle(img, txt, W, H, vertical, low=False):
+def subtitle(img, txt, W, H, vertical, low=False, y_frac=None):
     if not txt:
         return
     d = ImageDraw.Draw(img)
     size = (84 if low else 96) if vertical else 66
     f = font(size)
     lines = wrap(d, txt, f, W * 0.86)[:2]
-    y0 = H * ((0.86 if low else 0.66) if vertical else (0.88 if low else 0.84))
+    y0 = H * (y_frac or ((0.86 if low else 0.66) if vertical else (0.88 if low else 0.84)))
     if len(lines) > 1 and low:
         y0 -= size * 0.6
     for i, ln in enumerate(lines):
@@ -327,7 +327,7 @@ def scene_frames(sc, frames_dir, track, W, H, fps, n, pal, vertical, tag_text):
     files = sorted(Path(frames_dir).glob("f*.jpg")) if frames_dir else []
     for i in range(n):
         t = i / fps
-        if sc.get("visual") == "3d" and files:
+        if sc.get("visual") in ("3d", "2d") and files:
             src = files[min(i, len(files) - 1)]
             img = Image.open(src).convert("RGB").resize((W, H), Image.LANCZOS)
             fno = int(src.stem[1:])
@@ -337,10 +337,13 @@ def scene_frames(sc, frames_dir, track, W, H, fps, n, pal, vertical, tag_text):
                 tag(img, tag_text, W, H)
         else:
             img = card_frame(sc.get("card", {}), pal, W, H, t, n / fps, vertical, sc.get("mark", ""))
-        if sc.get("visual") == "3d":
+        if sc.get("visual") in ("3d", "2d"):
             headline(img, sc.get("on_screen", ""), sc.get("mark", ""), W, H, t, vertical)
         cur = next((g for a, b, g in subs if a <= t < b), "")
-        subtitle(img, cur, W, H, vertical, low=sc.get("visual") != "3d")
+        if sc.get("visual") == "2d":  # আঁকা ছবিতে লেখা চরিত্রের বুকের ওপর নয়, একটু নিচে
+            subtitle(img, cur, W, H, vertical, y_frac=0.775 if vertical else 0.86)
+        else:
+            subtitle(img, cur, W, H, vertical, low=sc.get("visual") != "3d")
         yield img
 
 
@@ -380,7 +383,7 @@ def build(script, scene_audio, scene_frames_dirs, out_path, kind, workdir, music
         if fdir and Path(fdir).exists():
             for tj in Path(fdir).glob("track_*.json"):
                 track.update(json.loads(tj.read_text()))
-        tag_text = "3D चित्रण"
+        tag_text = "3D चित्रण" if sc.get("visual") == "3d" else ""
         for img in scene_frames(sc, fdir, track, W, H, fps, n, pal, vertical, tag_text):
             p.stdin.write(img.tobytes())
         total_frames += n

@@ -12,6 +12,8 @@ CHANNEL_NAME = "HELP Hindi"
 CHANNEL_HANDLE = "@HelpHindiTips"
 CHANNEL_ID = "UC_zbWrnEpF9cg_PUX7F2Sgw"
 LANG = "hi"
+# ছবির ধরন: "2d" = কোড দিয়ে আঁকা কার্টুন (৫-এজেন্ট), "3d" = পুরোনো Blender ব্যবস্থা
+VISUAL = os.environ.get("VISUAL", "2d").strip() or "2d"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # দ্রুত মডেল আগে (পরীক্ষায় flash-latest কখনো খুব ধীর ছিল)

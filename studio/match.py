@@ -1,6 +1,6 @@
 """কথা আর ছবি মেলানো — তিন স্তরে:
 
-1. showable(topic)   বিষয়ের মূল দৃশ্যগুলো আমাদের 3D-তে দেখানো যায় কি না (না গেলে বিষয় বাদ)
+1. showable(topic)   বিষয়ের মূল দৃশ্যগুলো আমাদের ছবিতে দেখানো যায় কি না (না গেলে বিষয় বাদ)
 2. plan_check(script) স্ক্রিপ্টের প্রতিটা 3D দৃশ্য তার কথাটা সত্যিই দেখায় কি না — না দেখালে দৃশ্য বদল বা তথ্য-কার্ড
 3. frame_check(...)  তৈরি হওয়া ছবি দেখে শেষ যাচাই — না মিললে সেই দৃশ্য কার্ড; তবু না মিললে ভিডিও Private
 """
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from . import config
 from .gemini import generate, parse_json
 
 CAN_SHOW = """WHAT THE 3D WORLD CAN SHOW (nothing else):
@@ -29,15 +30,17 @@ IT CANNOT SHOW: the inside of any vehicle, opening doors, windows or glass break
 first aid done on a body, bandages, swimming strokes, climbing, jumping, falling, fire spreading through a building,
 smoke filling a room, electric sparks or wires, trains, lifts, boats, ladders, buildings collapsing.
 Anything it cannot show must be told with an info card (big text: steps / do-don't / number / compare)."""
+if config.VISUAL == "2d":
+    from .agents2d import CAN_DRAW as CAN_SHOW  # noqa: E402,F811  (আঁকা ছবির জগৎ)
 
 
 def showable(topic, done=None):
-    """(ঠিক আছে কি না, কারণ)। দুটো জিনিস দেখে: 3D-তে দেখানো যায় কি না, আর আগের কোনো ভিডিওর
+    """(ঠিক আছে কি না, কারণ)। দুটো জিনিস দেখে: ছবিতে দেখানো যায় কি না, আর আগের কোনো ভিডিওর
     একই বিষয় (অন্য নামে হলেও) কি না। ঠিকমতো জানা না গেলে True (তখন পরের ধাপগুলো সামলায়)।"""
     prompt = f"""{CAN_SHOW}
 
 A survival-tips video is planned on: "{topic}".
-1) Can the MAIN danger situation AND most of the main correct actions be shown with this 3D world (details may go on
+1) Can the MAIN danger situation AND most of the main correct actions be shown with this picture world (details may go on
 cards)? Be VERY strict. The answer is ALWAYS no for these kinds of topics (for now):
    - anything about vehicles: driving, cars, bikes, buses, tyres, breakdowns, road accidents, being inside a car;
    - any medical emergency or first aid: heart attack, stroke, choking, CPR, bleeding, burns, fractures, fainting,
@@ -109,9 +112,9 @@ JSON only: {{"scenes": [{{"i": 0, "verdict": "ok|reshot|card", "why": "short Ben
             sc[i]["visual"] = "card"
             sc[i]["card"] = r["card"]
             sc[i]["locked_card"] = True
-            changes.append(f"দৃশ্য {i + 1}: 3D-তে দেখানো যায় না, তাই কার্ড — {r.get('why', '')}")
+            changes.append(f"দৃশ্য {i + 1}: ছবিতে দেখানো যায় না, তাই কার্ড — {r.get('why', '')}")
     if script["scenes"] and script["scenes"][0].get("visual") == "card":
-        changes.append("প্রথম দৃশ্য কার্ড হয়ে গেছে — বিষয়টা 3D-তে দেখানো কঠিন")
+        changes.append("প্রথম দৃশ্য কার্ড হয়ে গেছে — বিষয়টা ছবিতে দেখানো কঠিন")
     return script, changes
 
 
@@ -179,7 +182,7 @@ def fix_next(script, done):
     prompt = f"""{CAN_SHOW}
 
 A Hindi survival-tips video ends by announcing the next episode. The planned next episode "{nt}" cannot be made
-({why}). Pick a NEW next episode in the same spirit that the 3D world CAN show (a danger of a place or the weather
+({why}). Pick a NEW next episode in the same spirit that this picture world CAN show (a danger of a place or the weather
 the hero can stand in: flood, river current, lightning, quicksand, heat wave, kitchen gas/fire, sea waves, lost in a
 forest, earthquake indoors, dust storm…) and that is not one of these already-made videos: {json.dumps(done[-60:], ensure_ascii=False)}
 Old closing line: "{script.get('end_line', '')}"
