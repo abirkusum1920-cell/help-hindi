@@ -42,6 +42,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: পাইথনের প্যাকেজ
+        run: pip install -q -r requirements.txt
       - name: আজ কী বানাতে হবে
         id: d
         env:
@@ -56,7 +58,6 @@ jobs:
           sudo apt-get update -qq || (sudo rm -f /etc/apt/sources.list.d/microsoft* && sudo apt-get update -qq)
           sudo apt-get install -y -qq ffmpeg librsvg2-bin fonts-freefont-ttf libfribidi0 libharfbuzz0b libraqm0 > /dev/null
           mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f > /dev/null
-          pip install -q -r requirements.txt
       - name: "খাতায় লেখা: আজকের কাজ শুরু"
         if: steps.d.outputs.skip != 'true'
         run: |
