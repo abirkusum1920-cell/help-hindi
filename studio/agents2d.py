@@ -133,15 +133,17 @@ Draw these scenes. Follow "picture" closely; if "feedback" is given, the checker
 reason — fix exactly that. Use ONLY the names listed above.
 Scenes: {json.dumps(part, ensure_ascii=False)}
 JSON only: {{"scenes": [{{"i": 0, "spec": {{...}}}}]}}"""
-        try:
-            res, _ = generate(prompt, json_mode=True, temperature=0.5)
-            for r in parse_json(res).get("scenes", []):
-                try:
-                    out[int(r["i"])] = r.get("spec") or {}
-                except (KeyError, TypeError, ValueError):
-                    continue
-        except Exception as e:
-            log(f"  [ছবি-আঁকা এজেন্ট] ব্যর্থ: {str(e)[:120]}")
+        for attempt in (1, 2):  # উত্তর ভাঙা এলে আরেকবার
+            try:
+                res, _ = generate(prompt, json_mode=True, temperature=0.5)
+                for r in parse_json(res).get("scenes", []):
+                    try:
+                        out[int(r["i"])] = r.get("spec") or {}
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                break
+            except Exception as e:
+                log(f"  [ছবি-আঁকা এজেন্ট] ব্যর্থ (চেষ্টা {attempt}): {str(e)[:120]}")
     return out
 
 

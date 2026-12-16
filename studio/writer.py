@@ -508,6 +508,28 @@ def clean2d(script, kind):
     return script
 
 
+def scenes_from(text):
+    """মডেলের উত্তর থেকে দৃশ্যের তালিকা — {"scenes": [...]}, সরাসরি [...], বা একটাই দৃশ্য, সবই চলে"""
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    try:
+        j = json.loads(t, strict=False)
+    except json.JSONDecodeError:
+        j = parse_json(t)
+    if isinstance(j, dict):
+        if isinstance(j.get("scenes"), list):
+            return [x for x in j["scenes"] if isinstance(x, dict)]
+        return [j] if j.get("narration") else []
+    if isinstance(j, list):
+        out = []
+        for x in j:
+            if isinstance(x, dict) and isinstance(x.get("scenes"), list):
+                out += [y for y in x["scenes"] if isinstance(y, dict)]
+            elif isinstance(x, dict) and x.get("narration"):
+                out.append(x)
+        return out
+    return []
+
+
 def extend_script2d(script, notes, kind, need_words):
     """বড় ভিডিও ছোট হলে: আরও কিছু দৃশ্য (আরও বিস্তারিত ধাপ, ভুল ধারণা বনাম সত্যি, মনে রাখার তালিকা)।
     ফেরত: নতুন দৃশ্যের তালিকা (শেষের "ফলো করুন" দৃশ্যের আগে বসবে)"""
@@ -522,12 +544,16 @@ ALREADY SAID (in order): {json.dumps(have, ensure_ascii=False)}
 THE PICTURES CAN ONLY SHOW: {CAN_SHOW[:2500]}
 Each scene: 1-2 short sentences. Give the first new scene a "chapter" name.
 JSON only: {{"scenes": [{{"narration": "...", "on_screen": "1-5 Hindi words", "mark": "myth|tip|warn|", "picture_idea": "...", "mood": "calm", "chapter": ""}}]}}"""
-    try:
-        text, _ = generate(prompt, json_mode=True, temperature=0.7)
-        extra = parse_json(text).get("scenes", [])
-    except Exception as e:
-        print("  [লম্বা করা] ব্যর্থ:", str(e)[:120])
-        return []
+    extra = []
+    for _ in range(2):
+        try:
+            text, _ = generate(prompt, json_mode=True, temperature=0.7)
+            extra = scenes_from(text)
+        except Exception as e:
+            print("  [লম্বা করা] ব্যর্থ:", str(e)[:120])
+        if extra:
+            break
+        print("  [লম্বা করা] দৃশ্য পাওয়া যায়নি — আবার চাওয়া হচ্ছে")
     tmp = clean2d({"scenes": [x for x in extra if isinstance(x, dict)]}, kind)
     return tmp["scenes"]
 

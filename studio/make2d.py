@@ -94,7 +94,7 @@ def voice(script, kind, job, notes=""):
         sc["dur"] = round(durs[i], 3)
     if total < fmt["min_sec"] - 3 and notes:
         # বড় ভিডিও ৫ মিনিটের কম — প্রধান এজেন্ট আরও দৃশ্য লেখে, শুধু সেগুলোর কণ্ঠ নতুন করে
-        need = int((fmt["min_sec"] + 25 - total) * 3)
+        need = int((fmt["min_sec"] + 60 - total) * 2.6)  # হিন্দি কথন ~২.৬ শব্দ/সেকেন্ড; লক্ষ্য ~৬ মিনিট
         log(f"  ভিডিও ছোট ({total:.0f} সে.) — আরও প্রায় {need} শব্দের দৃশ্য লেখা হচ্ছে")
         extra = writer.extend_script2d(script, notes, kind, need)
         if extra:
