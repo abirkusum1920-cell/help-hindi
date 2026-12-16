@@ -1,0 +1,500 @@
+{
+ "title": "भूकंप में घर के अंदर तुरंत क्या करें?",
+ "hook_style": "direct",
+ "scenes": [
+  {
+   "narration": "अचानक भूकंप से घर हिलने लगे, तो घबराकर बाहर भागने की ग़लती मत कीजिए!",
+   "on_screen": "अंदर रहें, सुरक्षित रहें",
+   "mark": "warn",
+   "picture_idea": "Hero in red jacket with scared pose in room while floor shakes and window rattles.",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice00.mp3",
+   "dur": 4.36,
+   "picture": "Medium shot in a room. The hero in a red track jacket has a scared pose and a scared face as the floor and window shake from earthquake tremors. A yellow warning triangle sign floats above, along with a label reading 'अंदर रहें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "window",
+      "x": 0.8,
+      "y": 0.4,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.32,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "भूकंप में ज़्यादातर चोटें भागते समय गिरते सामान और कांच टूटने से लगती हैं।",
+   "on_screen": "गिरते सामान से ख़तरा",
+   "mark": "warn",
+   "picture_idea": "Hero with look_around pose in room as tall cupboard tilts and window cracks.",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice01.mp3",
+   "dur": 5.121,
+   "picture": "Wide shot inside the room. The hero in a red track jacket has a look_around pose and a scared face as a tall cupboard tilts and a window cracks. A yellow warning triangle sign and a label reading 'गिरते सामान' highlight the danger of falling objects.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "look_around",
+      "x": 0.45,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "cupboard",
+      "x": 0.78,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       -0.1,
+       0.05
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "window",
+      "x": 0.22,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.78,
+      "y": 0.35,
+      "text": "गिरते सामान",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "दरवाज़े के नीचे खड़े होने की बजाय, तुरंत ज़मीन पर घुटनों के बल बैठें—इसे 'ड्रॉप' कहते हैं।",
+   "on_screen": "1. DROP (घुटनों पर बैठें)",
+   "mark": "tip",
+   "picture_idea": "Hero in red jacket with kneel pose on the floor inside room.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice02.mp3",
+   "dur": 5.646,
+   "picture": "Medium shot inside the room. The hero in a red track jacket is in a kneel pose on the floor with a serious face, taking the first emergency position. A green tick sign and a label reading '1. DROP' appear next to him.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "kneel",
+      "x": 0.45,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.6,
+      "y": 0.55,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "अब किसी मज़बूत मेज के नीचे जाकर सिर और गर्दन को हाथ से ढके, यानी 'कवर' करें।",
+   "on_screen": "2. COVER (सिर ढकें)",
+   "mark": "tip",
+   "picture_idea": "Hero crawling under strong table with cover_head pose protecting head with arms.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice03.mp3",
+   "dur": 5.071,
+   "picture": "Close-up shot under a strong table in the room. The hero in a red track jacket is in a cover_head pose with both arms protecting his head and a serious face. A green tick sign and a label reading '2. COVER' are displayed above.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cover_head",
+      "x": 0.5,
+      "size": "small",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "table",
+      "x": 0.5,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": true,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.25,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.6
+  },
+  {
+   "narration": "जब तक झटके न रुकें, मेज के पाए को कसकर पकड़े रहें, यानी 'होल्ड ऑन' करें!",
+   "on_screen": "3. HOLD ON (पकड़े रहें)",
+   "mark": "tip",
+   "picture_idea": "Hero under table with hold_on pose holding table leg firmly with one hand.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice04.mp3",
+   "dur": 4.824,
+   "picture": "Close-up shot beneath the table. The hero in a red track jacket is in a hold_on pose with a serious face, holding a table leg firmly with one hand while keeping his head covered. A green tick sign and a label reading '3. HOLD ON' appear next to the table leg.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "hold_on",
+      "x": 0.5,
+      "size": "small",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "table",
+      "x": 0.5,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": true,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.58,
+      "y": 0.65,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.6
+  },
+  {
+   "narration": "झटके रुकने के बाद लिफ्ट की जगह सिर्फ़ सीढ़ियों से बाहर जाएं और आपात स्थिति में 112 पर कॉल करें।",
+   "on_screen": "सीढ़ियां + 112 कॉल",
+   "mark": "tip",
+   "picture_idea": "Hero with walk pose down building stairs holding phone showing 112.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice05.mp3",
+   "dur": 5.884,
+   "picture": "Wide shot inside a building corridor near a green EXIT door, with a red cross over a lift in the background. The hero in a red track jacket is in a walk pose with a calm face, carrying a phone showing 112. A green tick sign and a number_112 badge appear on screen.",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.45,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.1,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone",
+      "x": 0.52,
+      "y": 0.5,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.1,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": true
+     },
+     {
+      "what": "number_112",
+      "x": 0.52,
+      "y": 0.35,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.4,
+      "y": 0.35,
+      "text": "सीढ़ियां",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.775
+  },
+  {
+   "narration": "अगले एपिसोड में बाढ़ का पानी अचानक बढ़ने पर कैसे बचें — फॉलो करें HELP Hindi!",
+   "on_screen": "फॉलो करें HELP Hindi",
+   "mark": "",
+   "visual": "2d",
+   "mood": "epic",
+   "is_end": true,
+   "audio": "voice06.mp3",
+   "dur": 4.794,
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "wave",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.78,
+      "y": 0.42,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.15
+     }
+    ]
+   },
+   "sub_y": 0.775
+  }
+ ],
+ "end_line": "अगले एपिसोड में बाढ़ का पानी अचानक बढ़ने पर कैसे बचें — फॉलो करें HELP Hindi!",
+ "next_topic": "बाढ़ का पानी अचानक बढ़ने पर सुरक्षित जगह कैसे पहुंचे?",
+ "series": "प्राकृतिक आपदा सुरक्षा",
+ "first_comment": "क्या आपको पता था कि भूकंप के दौरान दरवाज़े के नीचे खड़े होना भी असुरक्षित हो सकता है? अगले एपिसोड में देखिए बाढ़ से बचने के सही उपाय! सब्सक्राइब करें HELP Hindi!",
+ "thumbnail_text": "भूकंप में क्या करें?",
+ "seo": {
+  "title": "भूकंप आए तो घर के अंदर तुरंत क्या करें? Earthquake Safety",
+  "description": "भूकंप के झटके महसूस होते ही भागने की बजाय तुरंत 'ड्रॉप, कवर और होल्ड ऑन' नियम अपनाएं। जानिए भूकंप के समय घर के अंदर सुरक्षित रहने का सही और NDMA द्वारा प्रामाणिक तरीका।",
+  "hashtags": [
+   "#HELPHindi",
+   "#EarthquakeSafety",
+   "#NDMA"
+  ],
+  "tags": [
+   "earthquake safety hindi",
+   "bhukamp se kaise bache",
+   "earthquake safety tips",
+   "drop cover hold on hindi",
+   "bhukamp me kya kare",
+   "natural disaster safety",
+   "help hindi shorts"
+  ]
+ },
+ "facts_used": [
+  "Most indoor injuries during earthquakes occur when people try to move or run while ground is shaking (NDMA/CDC/USGS)",
+  "Correct indoor protocol is Drop, Cover, and Hold On under a sturdy table (NDMA/CDC/USGS)",
+  "Doorways do not protect against falling debris in modern structures (CDC/USGS)",
+  "Evacuate using stairs only after shaking stops and use 112 for emergency help in India (NDMA)"
+ ]
+}
