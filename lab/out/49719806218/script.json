@@ -1,0 +1,602 @@
+{
+ "title": "भूकंप आए तो घर के अंदर तुरंत क्या करें?",
+ "hook_style": "myth",
+ "scenes": [
+  {
+   "narration": "भूकंप आए तो घर के अंदर से बाहर भागने की भूल कभी मत करना! भागते वक्त गिरता मलबा और कांच सबसे ज़्यादा चोट पहुंचाते हैं।",
+   "on_screen": "बाहर मत भागो!",
+   "mark": "myth",
+   "picture_idea": "The hero in red jacket scared inside a shaking room with falling items, red cross over him running towards the door.",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice00.mp3",
+   "dur": 8.05,
+   "picture": "Wide shot in the room: the hero in a red jacket is in pose run with a scared face, rushing towards the door while rubble falls near the window. A big red cross is stamped over the hero with the label 'बाहर मत भागो!'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.35,
+      "size": "medium",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "window",
+      "x": 0.2,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "rubble",
+      "x": 0.2,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.35,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "label",
+      "x": 0.35,
+      "y": 0.32,
+      "text": "बाहर मत भागो!",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "narration": "घर के अंदर तुरंत घुटनों के बल ज़मीन पर झुक जाएं यानी 'ड्रॉप' करें, ताकि आप गिरकर घायल न हों।",
+   "on_screen": "ड्रॉप: घुटनों पर झुकें",
+   "mark": "tip",
+   "picture_idea": "The hero in red jacket drops down onto his hands and knees on the floor of the room.",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice01.mp3",
+   "dur": 6.793,
+   "picture": "Medium shot in the room: the hero in a red jacket is in pose crouch with a serious face, dropping low to the floor right next to a sturdy table. A green tick appears above him with the label 'ड्रॉप'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crouch",
+      "x": 0.35,
+      "size": "medium",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "table",
+      "x": 0.68,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "label",
+      "x": 0.35,
+      "y": 0.43,
+      "text": "ड्रॉप",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "narration": "किसी मज़बूत मेज या टेबल के नीचे जाकर सिर और गर्दन को हाथों से ढकें यानी 'कवर' करें।",
+   "on_screen": "कवर: टेबल के नीचे",
+   "mark": "tip",
+   "picture_idea": "The hero crawls under a sturdy table, covering his head and neck with his hands.",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice02.mp3",
+   "dur": 6.358,
+   "picture": "Medium shot in the room: the hero in a red jacket is in pose cover_head with a serious face, tucked safely underneath the strong table with his hands shielding his head and neck. A green tick is shown next to the table with the label 'कवर'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cover_head",
+      "x": 0.5,
+      "size": "medium",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "table",
+      "x": 0.5,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "label",
+      "x": 0.5,
+      "y": 0.43,
+      "text": "कवर",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "narration": "जब तक कंपन न रुके, टेबल के पाए को कसकर पकड़े रखें यानी 'होल्ड ऑन'।",
+   "on_screen": "होल्ड ऑन: कसकर पकड़ें",
+   "mark": "tip",
+   "picture_idea": "The hero holds tightly onto the leg of the table while covering his head with his other hand.",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice03.mp3",
+   "dur": 5.674,
+   "picture": "Close-up in the room: the hero in a red jacket is underneath the table in pose hold with a serious face, firmly gripping the table leg while keeping his head protected. A green tick appears above him with the label 'होल्ड ऑन'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "close",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "hold",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "table",
+      "x": 0.5,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "label",
+      "x": 0.5,
+      "y": 0.43,
+      "text": "होल्ड ऑन",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "narration": "झटके रुकने के बाद ही सीढ़ियों से बाहर निकलें। लिफ्ट का इस्तेमाल भूलकर भी न करें।",
+   "on_screen": "सीढ़ियां चुनें, लिफ्ट नहीं!",
+   "mark": "warn",
+   "picture_idea": "The hero walks down the stairs calmly, red cross over the lift door.",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice04.mp3",
+   "dur": 5.517,
+   "picture": "Medium shot in the building corridor: the hero in a red jacket is in pose walk with a calm face, moving safely towards the green exit door. An arrow points to the door with a green tick, while a red cross is marked with the label 'लिफ्ट नहीं'.",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.3,
+      "size": "medium",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.15,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.3,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "cross",
+      "x": 0.75,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.3
+     },
+     {
+      "type": "label",
+      "x": 0.75,
+      "y": 0.43,
+      "text": "लिफ्ट नहीं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "narration": "अगर कोई मलबे में फंस जाए या गंभीर चोट लगे, तो तुरंत 112 पर कॉल करें।",
+   "on_screen": "112 पर कॉल करें",
+   "mark": "tip",
+   "picture_idea": "The hero holding a phone showing red 112 badge with ambulance background.",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice05.mp3",
+   "dur": 5.255,
+   "picture": "Medium shot in the city with an ambulance in the background: the hero in a red jacket is in pose phone with a calm face, holding a phone showing the number_112 badge. A green tick appears with the label '112'.",
+   "spec": {
+    "bg": "city",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "phone",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "ambulance",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "number_112",
+      "x": 0.42,
+      "y": 0.48,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.31,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     },
+     {
+      "type": "label",
+      "x": 0.55,
+      "y": 0.31,
+      "text": "112",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "narration": "अगले एपिसोड में बिजली कड़कने पर मैदान में सुरक्षा — फॉलो करें HELP Hindi!",
+   "on_screen": "फॉलो करें HELP Hindi",
+   "mark": "",
+   "visual": "2d",
+   "mood": "epic",
+   "is_end": true,
+   "audio": "voice06.mp3",
+   "dur": 5.179,
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "wave",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.78,
+      "y": 0.42,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.15
+     }
+    ]
+   }
+  }
+ ],
+ "end_line": "अगले एपिसोड में बिजली कड़कने पर मैदान में सुरक्षा — फॉलो करें HELP Hindi!",
+ "next_topic": "आकाशीय बिजली कड़कने पर खुले मैदान में कैसे बचें?",
+ "series": "प्राकृतिक आपदा से बचाव",
+ "first_comment": "क्या आपको पता था कि भूकंप के दौरान लिफ्ट या दरवाजे के नीचे खड़ा होना खतरनाक होता है? अगले एपिसोड में जानिए बिजली कड़कने पर क्या करें — चैनल सब्सक्राइब करें!",
+ "thumbnail_text": "भूकंप में क्या करें?",
+ "seo": {
+  "title": "भूकंप आए तो घर के अंदर तुरंत क्या करें? Earthquake Safety Tips",
+  "description": "भूकंप आए तो घर के अंदर ड्रॉप, कवर और होल्ड ऑन नियम अपनाएं। भागने या लिफ्ट इस्तेमाल करने की गलती न करें। झटके रुकने के बाद सीढ़ियों से बाहर निकलें और आपात स्थिति में 112 पर कॉल करें।",
+  "hashtags": [
+   "#HELPHindi",
+   "#EarthquakeSafety",
+   "#DisasterManagement"
+  ],
+  "tags": [
+   "भूकंप में क्या करें",
+   "earthquake safety tips",
+   "bhukamp se kaise bache",
+   "drop cover hold on hindi",
+   "earthquake inside house",
+   "NDMA earthquake guidelines",
+   "HELPHindi",
+   "disaster safety hindi",
+   "112 emergency india"
+  ]
+ },
+ "facts_used": [
+  "NDMA/CDC/USGS protocol: Drop, Cover, Hold On immediately when shaking starts.",
+  "Do not run outside during shaking because falling debris and glass cause most injuries (USGS/NDMA).",
+  "Do not use elevators during earthquakes due to power outages or shaft misalignment (CDC/NDMA).",
+  "Evacuate via stairs after shaking stops completely (NDMA/Red Cross).",
+  "Call 112 for emergency rescue if trapped under rubble (Govt of India Emergency Services)."
+ ]
+}

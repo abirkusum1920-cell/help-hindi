@@ -1,0 +1,49 @@
+{
+ "kind": "short",
+ "topic": "भूकंप आए तो घर के अंदर तुरंत क्या करें?",
+ "category": "nature",
+ "title": "भूकंप में घर के अंदर क्या करें? Earthquake Indoors Safety Tips #shorts",
+ "description": "भूकंप आते ही घर के अंदर ड्रॉप, कवर और होल्ड ऑन का सही तरीका अपनाएं। जानिए झटके रुकने तक अंदर रहना क्यों सुरक्षित है और 112 पर कब कॉल करें।\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Earthquake preparedness — https://en.wikipedia.org/wiki/Earthquake_preparedness\n• Wikipedia — Earthquake — https://en.wikipedia.org/wiki/Earthquake\n• Wikipedia — First aid — https://en.wikipedia.org/wiki/First_aid\n\n🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।\n🎵 संगीत: \"Local Forecast - Elevator\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #EarthquakeSafety #NDMA #SafetyTips",
+ "tags": [
+  "भूकंप में घर के अंदर क्या करें",
+  "भूकंप",
+  "Earthquake safety indoors",
+  "Drop Cover Hold On",
+  "NDMA guidelines hindi",
+  "HELP Hindi",
+  "प्राकृतिक आपदा सुरक्षा"
+ ],
+ "first_comment": "क्या आपने कभी भूकंप महसूस किया है? अपने अनुभव कमेंट में बताएं और अगले सुरक्षा एपिसोड के लिए फॉलो करें!",
+ "series": "प्राकृतिक आपदा सुरक्षा",
+ "next_topic": "आकाशीय बिजली गिरने पर खुले में क्या करें",
+ "hook": "भूकंप आते ही अगर आप घर के अंदर हैं, तो ज़मीन हिलने पर चीज़ें गिरने लगती हैं!",
+ "duration": 38.5,
+ "voice": "Gemini Charon",
+ "music": [
+  "Local Forecast - Elevator"
+ ],
+ "ai_synthetic": true,
+ "made": "2026-12-16T11:02+05:30",
+ "problems": [
+  "প্রথম দৃশ্যের বর্ণনায় শিরোনামের মূল কি-ওয়ার্ড ('भूकंप' এবং 'घर के अंदर') যুক্ত করা হয়েছে যাতে ইউটিউব মেটাডেটা ও হুক নিয়ম পুরোপুরি মেনে চলে।",
+  "অন-স্ক্রিন টেক্সটে আতঙ্ক সৃষ্টিকারী ভাষার বদলে পরিষ্কার নির্দেশনামূলক শব্দ ('सावधान: भूकंप', 'बाहर मत भागें') ব্যবহার করা হয়েছে।",
+  "ড্রপ, কভার এবং হোল্ড অন ধাপটিতে এনডিএমএ ও রেড ক্রস নির্দেশিকা অনুযায়ী টেবিলের পায়া ধরা এবং মাথা-ঘাড় ঢাকার বিষয়টি বর্ণনায় আরও নিখুঁত করা হয়েছে।"
+ ],
+ "match_notes": [],
+ "visual": "2d",
+ "scenes_matched": "6/6",
+ "judge": {
+  "verdict": "fail",
+  "score": 5,
+  "reasons": [
+   "দৃশ্য ২-এ হাঁটু গেড়ে বসে 'ড্রপ' করার কথা বলা হলেও চরিত্রটি সোজা দাঁড়িয়ে আছে।",
+   "দৃশ্য ৩-এ শক্ত টেবিলের নিচে ঢুকে মাথা ঢেকে টেবিলের পা ধরে রাখার কথা বলা হয়েছে, কিন্তু ছবিতে কোনো টেবিল নেই এবং ভঙ্গিও ত্রুটিপূর্ণ।",
+   "ভূমিকম্পের সবচেয়ে গুরুত্বপূর্ণ জীবনরক্ষাকারী কৌশল 'ড্রপ, কভার, হোল্ড অন' ছবিতে সঠিকভাবে দেখানো হয়নি।"
+  ],
+  "bad_scenes": [
+   2,
+   3
+  ]
+ },
+ "visual_ok": false
+}

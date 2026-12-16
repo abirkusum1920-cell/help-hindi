@@ -1,0 +1,44 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 3,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "2": {
+  "round": 3,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "3": {
+  "round": 3,
+  "score": 3,
+  "fits": false,
+  "problem": "চরিত্রটি ভুলভাবে দাঁড়িয়ে আছে এবং টেক্সট মুখ ঢেকে দিয়েছে।",
+  "fix": "Change the character's pose from standing to crouching under the table, holding the table leg, and move the 'होल्ड ऑन' label above the head so the face is fully visible."
+ },
+ "4": {
+  "round": 3,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "5": {
+  "round": 2,
+  "score": 4,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}
