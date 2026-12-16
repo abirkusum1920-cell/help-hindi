@@ -1,0 +1,115 @@
+বিষয়: घर में आग लग जाए और धुआं भर जाए तो कैसे बचें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-3.5-flash: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest ✓
+  [Gemini] gemini-flash-latest ✓
+গবেষণা: 6072 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-flash-latest: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-lite-latest ✓
+Traceback (most recent call last):
+  File "/home/runner/work/help-hindi/help-hindi/studio/gemini.py", line 111, in parse_json
+    out = json.loads(t, strict=False)  # লেখার ভেতরে নতুন-লাইন/ট্যাব থাকলেও চলবে
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 12417 (char 12416)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/help-hindi/help-hindi/studio/gemini.py", line 118, in parse_json
+    out = json.loads(body, strict=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 12417 (char 12416)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/help-hindi/help-hindi/studio/make2d.py", line 275, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/help-hindi/help-hindi/studio/make2d.py", line 271, in main
+    run(args)
+  File "/home/runner/work/help-hindi/help-hindi/studio/make2d.py", line 151, in run
+    topic, cat, script, notes, sources, problems, notes_log = plan_story(kind, args.topic, args.topic_from, args.category)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/help-hindi/help-hindi/studio/make2d.py", line 64, in plan_story
+    script, problems = writer.safety_check(script, notes, kind, mode="2d")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/help-hindi/help-hindi/studio/writer.py", line 331, in safety_check
+    out = parse_json(text)
+          ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/help-hindi/help-hindi/studio/gemini.py", line 123, in parse_json
+    out = json.loads(body, strict=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 12417 (char 12416)
