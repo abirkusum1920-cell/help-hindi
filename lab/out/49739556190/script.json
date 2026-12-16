@@ -1,0 +1,3987 @@
+{
+ "title": "घर में आग और धुआं भर जाए तो कैसे बचें?",
+ "hook_style": "direct",
+ "scenes": [
+  {
+   "narration": "अगर अचानक आपके घर में आग लग जाए और हर तरफ गाढ़ा धुआं भर जाए, तो अपनी जान कैसे बचाएंगे?",
+   "on_screen": "घर में आग और धुआं",
+   "mark": "warn",
+   "picture_idea": "The hero in a room filled with smoke and fire flames, looking scared",
+   "mood": "suspense",
+   "chapter": "खतरनाक धुआं",
+   "visual": "2d",
+   "audio": "voice00.mp3",
+   "dur": 6.678,
+   "picture": "Background: room. The hero in a red track jacket is standing, looking scared, surrounded by fire flames and smoke. Signs: a yellow warning triangle and a label 'घर में आग और धुआं'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "fire",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "आज हम आपको बताएंगे आग और जहरीले धुएं से बचने के वे वैज्ञानिक और सुरक्षित तरीके, जो आपकी जान बचा सकते हैं।",
+   "on_screen": "सुरक्षित रहने के उपाय",
+   "mark": "tip",
+   "picture_idea": "The hero pointing at a warning sign with a green tick",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice01.mp3",
+   "dur": 8.155,
+   "picture": "Background: studio. The hero in a red track jacket is standing and pointing at a green tick sign. Signs: a green tick and a label 'सुरक्षित रहने के उपाय'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.65,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सबसे पहले यह जानना जरूरी है कि आग से ज्यादा खतरनाक होता है उससे निकलने वाला जहरीला धुआं।",
+   "on_screen": "जहरीला धुआं खतरा",
+   "mark": "warn",
+   "picture_idea": "Smoke rising thickly in a room with fire",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice02.mp3",
+   "dur": 7.113,
+   "picture": "Background: room. Thick dark smoke is rising from fire near a cupboard. Signs: a red cross and a label 'जहरीला धुआं खतरा'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [],
+    "items": [
+     {
+      "what": "cupboard",
+      "x": 0.3,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "fire",
+      "x": 0.7,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.7,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.7,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "एनडीएमए और रेड क्रॉस के अनुसार, धुएं में कार्बन मोनोऑक्साइड जैसी घातक गैसें होती हैं।",
+   "on_screen": "घातक गैसें",
+   "mark": "warn",
+   "picture_idea": "The hero coughing in heavy smoke holding his chest",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice03.mp3",
+   "dur": 6.335,
+   "picture": "Background: room. The hero in a red track jacket is coughing, holding his chest in heavy smoke. Signs: a red cross and a label 'घातक गैसें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cough",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "यह जहरीली गैसें हवा से ऑक्सीजन को हटा देती हैं, जिससे इंसान कुछ ही सेकंड में बेहोश हो सकता है।",
+   "on_screen": "ऑक्सीजन की कमी",
+   "mark": "warn",
+   "picture_idea": "The hero lying down feeling dizzy in a smoky room",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice04.mp3",
+   "dur": 6.695,
+   "picture": "Background: room. The hero in a red track jacket is lying down, feeling dizzy on the floor in a smoky room. Signs: a red cross and a label 'ऑक्सीजन की कमी'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "lie_hurt",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.4,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "इसके अलावा, बहुत गर्म हवा सांस की नली को बुरी तरह जला सकती है।",
+   "on_screen": "गर्म हवा से नुकसान",
+   "mark": "warn",
+   "picture_idea": "Red pulse on upper chest showing heat damage in smoke",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice05.mp3",
+   "dur": 5.27,
+   "picture": "Background: room. The hero in a red track jacket is standing in smoke, coughing. Signs: a red pulse on upper chest and a label 'गर्म हवा से नुकसान'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cough",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "pulse",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "तो ऐसी स्थिति में खड़े होकर भागने की भूल कभी न करें। यह बहुत बड़ा झूठ है कि आप दौड़कर निकल जाएंगे।",
+   "on_screen": "खड़े होकर दौड़ना",
+   "mark": "myth",
+   "picture_idea": "The hero standing upright in thick smoke with a red cross",
+   "mood": "suspense",
+   "chapter": "धुएं से बचने का सही तरीका",
+   "visual": "2d",
+   "audio": "voice06.mp3",
+   "dur": 7.031,
+   "picture": "Background: room. The hero in a red track jacket is standing upright in thick smoke. Signs: a red cross and a label 'खड़े होकर दौड़ना'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "stand",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     },
+     {
+      "type": "label",
+      "x": 0.5,
+      "y": 0.65,
+      "text": "खड़े न दौड़ें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सही तरीका यह है कि तुरंत अपने हाथों और घुटनों के बल नीचे झुक जाएं और रेंगकर बाहर निकलें।",
+   "on_screen": "नीचे झुककर रेंगें",
+   "mark": "tip",
+   "picture_idea": "The hero crawling low on hands and knees under the smoke with a green tick",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice07.mp3",
+   "dur": 6.56,
+   "picture": "Background: room. The hero in a red track jacket is crawling low on hands and knees under the smoke. Signs: a green tick and a label 'नीचे झुककर रेंगें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "विज्ञान कहता है कि साफ और ठंडी हवा हमेशा फर्श के करीब रहती है, जबकि जहरीला धुआं ऊपर उठता है।",
+   "on_screen": "साफ हवा फर्श के पास",
+   "mark": "tip",
+   "picture_idea": "The hero crawling near the floor where air is cleaner",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice08.mp3",
+   "dur": 6.477,
+   "picture": "Background: room. The hero in a red track jacket is crawling near the floor where air is cleaner below the smoke. Signs: a green tick and a label 'साफ हवा फर्श के पास'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "अगर मुमकिन हो, तो नाक और मुंह पर गीला कपड़ा या मास्क रख लें।",
+   "on_screen": "गीला कपड़ा रखें",
+   "mark": "tip",
+   "picture_idea": "The hero holding a wet cloth over his nose and mouth while crawling",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice09.mp3",
+   "dur": 3.823,
+   "picture": "Background: room. The hero in a red track jacket is crawling while holding a wet cloth over his nose and mouth. Signs: a green tick and a label 'गीला कपड़ा रखें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cover_mouth",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "wet_cloth",
+      "x": 0.5,
+      "y": 0.5,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "हालांकि गीला कपड़ा जहरीली गैसों को पूरी तरह नहीं रोकता, लेकिन यह बड़े कणों को जरूर छानता है।",
+   "on_screen": "कणों की छनाई",
+   "mark": "tip",
+   "picture_idea": "Close up of the hero breathing through a wet cloth",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice10.mp3",
+   "dur": 5.635,
+   "picture": "Background: room. The hero in a red track jacket is breathing through a wet cloth in close-up. Signs: a green tick and a label 'कणों की छनाई'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "close",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cover_mouth",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "wet_cloth",
+      "x": 0.5,
+      "y": 0.48,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.38,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "अब बढ़ते हैं अगले कदम की तरफ—दरवाजा खोलने से पहले उसकी जांच कैसे करें।",
+   "on_screen": "दरवाजे की जांच",
+   "mark": "warn",
+   "picture_idea": "The hero reaching a closed wooden door in a room",
+   "mood": "suspense",
+   "chapter": "दरवाजे और निकास",
+   "visual": "2d",
+   "audio": "voice11.mp3",
+   "dur": 4.596,
+   "picture": "Background: room. The hero in a red track jacket is walking towards a closed door with smoke around. Signs: an arrow pointing at the door and a label 'दरवाजे की जांच'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.15,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.75,
+      "y": 0.5,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "arrow",
+      "x": 0.55,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.7,
+       0.45
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "कुछ लोग सोचते हैं कि दरवाजा खोलकर देखना चाहिए कि आग कितनी दूर है। यह जानलेवा साबित हो सकता है।",
+   "on_screen": "गर्म दरवाजा खोलना",
+   "mark": "myth",
+   "picture_idea": "The hero opening a hot door directly with a red cross",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice12.mp3",
+   "dur": 5.679,
+   "picture": "Background: room. The hero in a red track jacket is opening a closed door with fire behind it. Signs: a red cross and a label 'गर्म दरवाजा खोलना'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "push",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.65,
+      "y": 0.5,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "fire",
+      "x": 0.8,
+      "y": 0.5,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.2,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.65,
+      "y": 0.38,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सही तरीका यह है कि दरवाजे या उसके हत्थे को अपने हाथ के पिछले हिस्से से छूकर देखें।",
+   "on_screen": "हाथ के पीछे से छूएं",
+   "mark": "tip",
+   "picture_idea": "The hero touching a closed door gently with the back of his hand",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice13.mp3",
+   "dur": 5.241,
+   "picture": "Background: room. The hero in a red track jacket is touching a closed door gently with the back of his hand. Signs: a green tick and a label 'हाथ के पीछे से छूएं'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "touch",
+      "x": 0.38,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.65,
+      "y": 0.5,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.55,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "अगर दरवाजा या हत्था गर्म है, तो उसे बिल्कुल न खोलें! इसका मतलब उस पार भयंकर आग है।",
+   "on_screen": "गर्म है तो न खोलें",
+   "mark": "warn",
+   "picture_idea": "Red warning triangle near a hot door with flames behind it",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice14.mp3",
+   "dur": 5.745,
+   "picture": "Medium shot in a building corridor. The hero stands scared, pointing at a closed wooden door with a red warning triangle near the handle and rising smoke.",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "touch",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.65,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.65,
+      "y": 0.3,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.6,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "ऐसी स्थिति में खिड़की जैसे किसी वैकल्पिक निकास का इस्तेमाल करें।",
+   "on_screen": "दूसरा रास्ता चुनें",
+   "mark": "tip",
+   "picture_idea": "The hero looking at an open window as an alternate exit",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice15.mp3",
+   "dur": 3.839,
+   "picture": "Medium shot in a smoky room. The hero in a red track jacket points at an open window as an alternate exit, with a green tick sign.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "window",
+      "x": 0.7,
+      "y": 0.45,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.7,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "जब आप कमरे से बाहर निकलें, तो पीछे का दरवाजा बंद करना न भूलें।",
+   "on_screen": "दरवाजा बंद करें",
+   "mark": "tip",
+   "picture_idea": "The hero closing the door behind him while exiting",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice16.mp3",
+   "dur": 3.846,
+   "picture": "Medium shot in a building corridor. The hero pulls a wooden door closed behind him as he exits a smoky room.",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "hold",
+      "x": 0.45,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.55,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.35,
+      "y": 0.45,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       -0.1,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": []
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पीछे का दरवाजा बंद करने से आग और धुएं के फैलने की रफ्तार धीमी हो जाती है।",
+   "on_screen": "आग फैलने से रोकें",
+   "mark": "tip",
+   "picture_idea": "Closed door slowing down smoke spread with a green tick",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice17.mp3",
+   "dur": 4.046,
+   "picture": "Wide shot of a closed door in a corridor with a green tick sign and smoke trapped behind the door.",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.5,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.45,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "धीमी रफ्तार",
+      "to": [
+       0.5,
+       0.5
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "अब बात करते हैं एक और खतरनाक भ्रम की—क्या जलते घर में सामान लेने वापस जाना चाहिए?",
+   "on_screen": "सामान के लिए वापसी?",
+   "mark": "warn",
+   "picture_idea": "The hero thinking about going back into a burning house",
+   "mood": "suspense",
+   "chapter": "आम गलतियां और सच",
+   "visual": "2d",
+   "audio": "voice18.mp3",
+   "dur": 6.148,
+   "picture": "Studio background. The hero stands thinking with a hand on his chin, with a warning sign nearby.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "think",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.7,
+      "y": 0.4,
+      "text": "खतरनाक भ्रम",
+      "to": [
+       0.5,
+       0.5
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "कुछ लोग फोन, पैसे या पालतू जानवर को बचाने के लिए दोबारा अंदर भागते हैं। यह बहुत बड़ी गलती है।",
+   "on_screen": "दोबारा अंदर जाना",
+   "mark": "myth",
+   "picture_idea": "The hero walking back into a burning house with a red cross",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice19.mp3",
+   "dur": 13.312,
+   "picture": "Medium shot in a burning room. The hero walks back inside near flames, with a red cross sign over him.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.1,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "fire",
+      "x": 0.75,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.4,
+      "y": 0.35,
+      "text": "गलत",
+      "to": [
+       0.4,
+       0.5
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "स्वास्थ्य और सुरक्षा एजेंसियां कहती हैं—जलती हुई इमारत के अंदर कभी दोबारा प्रवेश न करें।",
+   "on_screen": "कभी दोबारा न जाएं",
+   "mark": "tip",
+   "picture_idea": "The hero standing outside shaking his head 'no' with a green tick",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice20.mp3",
+   "dur": 0.609,
+   "picture": "Medium shot outside on the road. The hero stands shaking his head in a 'no' pose with a green tick and a label.",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "no",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "सुरक्षित",
+      "to": [
+       0.5,
+       0.5
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "एक और खतरनाक मिथक है कि लोग छुपने के लिए पलंग के नीचे, अलमारी या बाथरूम में जाकर बैठ जाते हैं।",
+   "on_screen": "छिपकर बैठना",
+   "mark": "myth",
+   "picture_idea": "The hero hiding under a bed in a smoky room with a red cross",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice21.mp3",
+   "dur": 6.841,
+   "picture": "Medium shot inside a smoky room. The hero crouches under a bed hiding, marked with a red cross sign.",
+   "spec": {
+    "bg": "bedroom",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crouch",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "cupboard",
+      "x": 0.75,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.4,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "छुपने से आप रेस्क्यू टीम के लिए ढूंढना मुश्किल कर देते हैं और खुद को धुएं के बीच फंसा लेते हैं।",
+   "on_screen": "छिपे रहने से खतरा",
+   "mark": "warn",
+   "picture_idea": "Smoke filling the room around a hiding spot",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice22.mp3",
+   "dur": 6.715,
+   "picture": "Wide shot of a smoky room. Thick smoke fills the space around a bed where someone might hide, with a yellow warning triangle.",
+   "spec": {
+    "bg": "bedroom",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crouch",
+      "x": 0.5,
+      "size": "small",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "cupboard",
+      "x": 0.75,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.4,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सही कदम यह है कि बिना रुके तुरंत बाहर निकलें और अपनी जान बचाएं।",
+   "on_screen": "तुरंत बाहर निकलें",
+   "mark": "tip",
+   "picture_idea": "The hero running out of the house into the safe open space",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice23.mp3",
+   "dur": 5.608,
+   "picture": "Wide shot outside. The hero runs out of a house into the open street space safely, with a green tick sign.",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.3,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.4,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "house",
+      "x": 0.15,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "तुरंत बाहर निकलें",
+      "to": [
+       0.5,
+       0.5
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "अगर दुर्भाग्यवश आपके कपड़ों में आग लग जाए, तो भागे बिलकुल नहीं!",
+   "on_screen": "कपड़ों में आग",
+   "mark": "warn",
+   "picture_idea": "The hero with flames on his jacket looking alarmed",
+   "mood": "suspense",
+   "chapter": "आग बुझाने का नियम",
+   "visual": "2d",
+   "audio": "voice24.mp3",
+   "dur": 5.165,
+   "picture": "Medium shot in a room. The hero looks alarmed with flames flickering on his red track jacket, and a warning sign.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "fire",
+      "x": 0.5,
+      "y": 0.55,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "दौड़ने से आग हवा पाकर और तेज भड़क जाती है।",
+   "on_screen": "दौड़ना मना है",
+   "mark": "myth",
+   "picture_idea": "The hero running while on fire with a red cross",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice25.mp3",
+   "dur": 3.65,
+   "picture": "Medium shot in a room. The hero runs while on fire, marked with a red cross sign.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.2,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "fire",
+      "x": 0.45,
+      "y": 0.6,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "दौड़ें नहीं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "इसके बजाय अपनाएं 'स्टॉप, ड्रॉप एंड रोल' का नियम—रुकें, जमीन पर लेट जाएं और लुढ़कें।",
+   "on_screen": "रुकें, लेटें, लुढ़कें",
+   "mark": "tip",
+   "picture_idea": "The hero rolling on the ground to put out the flames with a green tick",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice26.mp3",
+   "dur": 6.294,
+   "picture": "Medium shot on the floor. The hero lies down and rolls on the ground to put out the flames, with a green tick sign.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "roll",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "स्टॉप ड्रॉप रोल",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "आप चाहें तो अपने शरीर को किसी कंबल से भी लपेट सकते हैं ताकि आग को ऑक्सीजन न मिले।",
+   "on_screen": "कंबल से ढकें",
+   "mark": "tip",
+   "picture_idea": "The hero wrapping a blanket around himself to smother flames",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice27.mp3",
+   "dur": 5.204,
+   "picture": "Medium shot in a room. The hero wraps a cloth tightly around himself to smother the flames, with a green tick sign.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "hold",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "cloth",
+      "x": 0.5,
+      "y": 0.55,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.65,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "बाहर निकलने के बाद तुरंत अपने तयशुदा सुरक्षित स्थान पर पहुंच जाएं और इमारत से दूर रहें।",
+   "on_screen": "सुरक्षित जगह पर जाएं",
+   "mark": "tip",
+   "picture_idea": "The hero standing safely outside away from the building",
+   "mood": "calm",
+   "chapter": "अस्पताल और सहायता",
+   "visual": "2d",
+   "audio": "voice28.mp3",
+   "dur": 5.621,
+   "picture": "background: road, hero is standing, pose: calm, objects: building, signs: green tick, label: \"सुरक्षित जगह पर जाएं\"",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "calm",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "house",
+      "x": 0.2,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "सुरक्षित जगह पर जाएं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सुरक्षित बाहर आने के बाद तुरंत 112 नंबर पर कॉल करें और इमरजेंसी मदद मांगें।",
+   "on_screen": "112 पर कॉल करें",
+   "mark": "tip",
+   "picture_idea": "The hero calling on a big mobile phone showing 112 outside",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice29.mp3",
+   "dur": 5.196,
+   "picture": "background: road, hero is standing, pose: phone, objects: phone, number_112, signs: green tick, label: \"112 पर कॉल करें\"",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "phone",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone",
+      "x": 0.5,
+      "y": 0.45,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     },
+     {
+      "what": "number_112",
+      "x": 0.65,
+      "y": 0.4,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.32,
+      "text": "112 पर कॉल करें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "यदि किसी व्यक्ति को सांस लेने में कठिनाई हो, खांसी रुके नहीं या वह चक्कर खाकर गिर रहा हो...",
+   "on_screen": "सांस की तकलीफ",
+   "mark": "warn",
+   "picture_idea": "The hero looking dizzy and coughing with a red pulse indicator",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice30.mp3",
+   "dur": 5.598,
+   "picture": "background: room, hero is standing, pose: cough, objects: smoke, signs: red pulse, label: \"सांस की तकलीफ\"",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cough",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "sad",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.45,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "pulse",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "सांस की तकलीफ",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "...या फिर नाक और मुंह के पास कालिख जमी हो, तो तुरंत अस्पताल ले जाएं।",
+   "on_screen": "अस्पताल ले जाएं",
+   "mark": "tip",
+   "picture_idea": "An ambulance with flashing lights ready to transport",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice31.mp3",
+   "dur": 4.191,
+   "picture": "background: hospital, hero is standing, pose: scared, objects: ambulance, signs: green tick, label: \"अस्पताल ले जाएं\"",
+   "spec": {
+    "bg": "hospital",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "scared",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "ambulance",
+      "x": 0.7,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "अस्पताल ले जाएं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.2
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "यह धुएं के गंभीर असर और लो ऑक्सीजन लेवल के लक्षण हो सकते हैं, जिनमें देरी खतरनाक है।",
+   "on_screen": "तुरंत इलाज जरूरी",
+   "mark": "warn",
+   "picture_idea": "Doctor standing outside the hospital building pointing to care",
+   "mood": "suspense",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice32.mp3",
+   "dur": 5.452,
+   "picture": "background: hospital, doctor is standing, pose: point, objects: hospital_sign, signs: warning_triangle, label: \"तुरंत इलाज जरूरी\"",
+   "spec": {
+    "bg": "hospital",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "doctor",
+      "pose": "point",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "hospital_sign",
+      "x": 0.8,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.25,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "आइए जल्दी से दोहरा लेते हैं घर में धुआं भरने पर क्या करना है और क्या नहीं।",
+   "on_screen": "मुख्य बातें याद रखें",
+   "mark": "tip",
+   "picture_idea": "The hero standing next to a summary checklist board",
+   "mood": "calm",
+   "chapter": "रिवीजन और सुरक्षा",
+   "visual": "2d",
+   "audio": "voice33.mp3",
+   "dur": 4.696,
+   "picture": "background: studio, hero is standing, pose: explain, objects: board, signs: green tick, label: \"मुख्य बातें याद रखें\"",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "explain",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पहला: खड़े होने के बजाय हाथों और घुटनों के बल नीचे झुककर रेंगें।",
+   "on_screen": "1. नीचे झुककर रेंगें",
+   "mark": "tip",
+   "picture_idea": "Iconic crawl pose with a green tick on screen",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice34.mp3",
+   "dur": 4.66,
+   "picture": "background: room, hero is crawling, pose: crawl, objects: smoke, signs: green tick, label: \"1. नीचे झुककर रेंगें\"",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.4,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "दूसरा: दरवाजा खोलने से पहले हत्थे को हाथ के पिछले हिस्से से छूकर परख लें।",
+   "on_screen": "2. दरवाजे की जांच",
+   "mark": "tip",
+   "picture_idea": "Hero checking door temperature with back of hand",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice35.mp3",
+   "dur": 4.977,
+   "picture": "background: room, hero is standing, pose: touch, objects: door, signs: green tick, label: \"2. दरवाजे की जांच\"",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "touch",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.65,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.65,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "तीसरा: निकलते समय पीछे के दरवाजे बंद करते जाएं ताकि आग की रफ्तार धीमी हो।",
+   "on_screen": "3. दरवाजे बंद करें",
+   "mark": "tip",
+   "picture_idea": "Hero closing door behind him while evacuating",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice36.mp3",
+   "dur": 5.946,
+   "picture": "background: building, hero is walking, pose: walk, objects: door, signs: green tick, label: \"3. दरवाजे बंद करें\"",
+   "spec": {
+    "bg": "building",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "walk",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.1,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.7,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.7,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "चौथा: जलते घर में सामान या पालतू जानवर के लिए कभी दोबारा वापस न जाएं।",
+   "on_screen": "4. कभी वापस न जाएं",
+   "mark": "tip",
+   "picture_idea": "Hero shaking head standing safely outdoors",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice37.mp3",
+   "dur": 6.134,
+   "picture": "background: road, hero is standing, pose: no, objects: house, signs: red cross, label: \"4. कभी वापस न जाएं\"",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "no",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "house",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.75,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पांचवां: बाहर आकर तुरंत 112 पर कॉल करें और सांस की समस्या होने पर अस्पताल पहुंचें।",
+   "on_screen": "5. 112 और अस्पताल",
+   "mark": "tip",
+   "picture_idea": "Phone showing 112 and hospital sign side by side",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice38.mp3",
+   "dur": 7.112,
+   "picture": "background: road, hero is standing, pose: phone, objects: phone, number_112, hospital_sign, signs: green tick, label: \"5. 112 और अस्पताल\"",
+   "spec": {
+    "bg": "road",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "phone",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone",
+      "x": 0.35,
+      "y": 0.45,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": true,
+      "in_hand": true
+     },
+     {
+      "what": "number_112",
+      "x": 0.65,
+      "y": 0.45,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सतर्क रहें, सुरक्षित रहें और सही जानकारी फैलाएं। मिलते हैं अगले वीडियो में!",
+   "on_screen": "सुरक्षित रहें",
+   "mark": "tip",
+   "picture_idea": "The hero smiling and waving goodbye in front of a studio background",
+   "mood": "happy",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "voice39.mp3",
+   "dur": 6.082,
+   "picture": "background: studio, hero is standing, pose: wave, objects: speech_bubble, signs: green tick, label: \"सुरक्षित रहें\"",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "wave",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "भारत के घरों में अक्सर लोग आग लगने पर घबरा जाते हैं और गलत कदम उठा लेते हैं।",
+   "on_screen": "भारतीय घरों में हकीकत",
+   "mark": "warn",
+   "picture_idea": "room, man, scared, serious",
+   "mood": "serious",
+   "chapter": "हकीकत और मिथक",
+   "visual": "2d",
+   "audio": "extra00.mp3",
+   "dur": 4.729,
+   "picture": "background: room, man is standing, pose: scared, objects: smoke, fire, signs: red cross, label: \"घबराहट\"",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "man",
+      "pose": "scared",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "fire",
+      "x": 0.75,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     },
+     {
+      "type": "label",
+      "x": 0.5,
+      "y": 0.65,
+      "text": "घबराहट",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "आइए जानें कुछ आम मिथक और उनके सही वैज्ञानिक सच।",
+   "on_screen": "मिथक बनाम सच",
+   "mark": "tip",
+   "picture_idea": "studio, man, explain, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra01.mp3",
+   "dur": 3.848,
+   "picture": "background: studio, man is standing, pose: explain, objects: warning_triangle, signs: green tick, label: \"मिथक बनाम सच\"",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "explain",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "warning_triangle",
+      "x": 0.75,
+      "y": 0.45,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.75,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पहला मिथक: लोग सोचते हैं कि बाथरूम या अलमारी में छिपकर वे आग से बच जाएंगे।",
+   "on_screen": "मिथक: छिपना सुरक्षित है",
+   "mark": "myth",
+   "picture_idea": "bedroom, man, no, serious",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra02.mp3",
+   "dur": 5.264,
+   "picture": "In a bedroom, the young Indian man in a red track jacket stands looking serious with a scared face, gesturing 'no' near a tall cupboard. A red cross sign appears over the cupboard and a label shows 'मिथक: छिपना सुरक्षित है'.",
+   "spec": {
+    "bg": "bedroom",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "no",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "cupboard",
+      "x": 0.7,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.7,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सच्चाई यह है कि छिपने से जहरीला धुआं आपको घेर लेता है और रेस्क्यू टीम आपको ढूंढ नहीं पाती।",
+   "on_screen": "सच: तुरंत बाहर निकलें",
+   "mark": "tip",
+   "picture_idea": "room, man, run, scared",
+   "mood": "scared",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra03.mp3",
+   "dur": 5.925,
+   "picture": "In a smoky room, the young Indian man runs towards a door with a scared face, coughing slightly. A green tick sign appears near the exit and a label shows 'सच: तुरंत बाहर निकलें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "run",
+      "x": 0.4,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.3,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "door",
+      "x": 0.8,
+      "y": "ground",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.8,
+      "y": 0.35,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "दूसरा मिथक: गर्म दरवाजे को यह देखने के लिए खोलना कि आग कितनी पास है।",
+   "on_screen": "मिथक: गर्म दरवाजा खोलें",
+   "mark": "myth",
+   "picture_idea": "room, man, touch, serious",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra04.mp3",
+   "dur": 5.163,
+   "picture": "In a living room, the young Indian man touches a closed wooden door with his hand, looking serious. A red cross sign appears on the door and a label shows 'मिथक: गर्म दरवाजा खोलें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "touch",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.65,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.65,
+      "y": 0.4,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सच्चाई यह है कि ऐसा करने से अचानक भयंकर आग और लपटें आपके ऊपर आ सकती हैं।",
+   "on_screen": "सच: वैकल्पिक रास्ता चुनें",
+   "mark": "tip",
+   "picture_idea": "room, man, no, scared",
+   "mood": "scared",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra05.mp3",
+   "dur": 4.808,
+   "picture": "In the living room, the young Indian man gestures 'no' with a scared face, backing away from the door. A green tick sign appears and a label shows 'सच: वैकल्पिक रास्ता चुनें'.",
+   "spec": {
+    "bg": "room",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "no",
+      "x": 0.5,
+      "size": "big",
+      "flip": true,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       -0.1,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.75,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.3,
+      "y": 0.4,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "अब बात करते हैं भारतीय जीवन की एक असली स्थिति की, जैसे रसोई में गैस के पास अचानक आग लगना।",
+   "on_screen": "रसोई में आग की स्थिति",
+   "mark": "warn",
+   "picture_idea": "kitchen, man, scared, cough",
+   "mood": "scared",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra06.mp3",
+   "dur": 6.349,
+   "picture": "In the kitchen, the young Indian man stands near a gas stove with rising flames and thick smoke, looking scared and coughing. A yellow warning triangle appears with the label 'रसोई में आग की स्थिति'.",
+   "spec": {
+    "bg": "kitchen",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cough",
+      "x": 0.35,
+      "size": "big",
+      "flip": false,
+      "face": "scared",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "stove",
+      "x": 0.7,
+      "y": "counter",
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "fire",
+      "x": 0.7,
+      "y": 0.45,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     },
+     {
+      "what": "smoke",
+      "x": 0.6,
+      "y": 0.35,
+      "size": "medium",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.32,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "ऐसी तंग जगह पर खड़े होकर धुआं अंदर खींचने से सांस की नली तुरंत जल सकती है।",
+   "on_screen": "रुकें नहीं, नीचे झुकें",
+   "mark": "warn",
+   "picture_idea": "kitchen, man, crawl, serious",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra07.mp3",
+   "dur": 4.959,
+   "picture": "In the kitchen filled with smoke, the young Indian man crawls low on the floor with a serious face. A yellow warning triangle appears with the label 'रुकें नहीं, नीचे झुकें'.",
+   "spec": {
+    "bg": "kitchen",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.1,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "warn",
+      "x": 0.5,
+      "y": 0.3,
+      "text": "",
+      "to": [
+       0.0,
+       0.0
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "इसलिए तुरंत अपने घुटनों पर आ जाएं और फर्श के पास मौजूद ठंडी हवा का सहारा लें।",
+   "on_screen": "रेंगकर सुरक्षित बाहर आएं",
+   "mark": "tip",
+   "picture_idea": "kitchen, man, crawl, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra08.mp3",
+   "dur": 5.357,
+   "picture": "In the smoky kitchen, the young Indian man calmly crawls on his hands and knees close to the floor. A green tick sign appears with the label 'रेंगकर सुरक्षित बाहर आएं'.",
+   "spec": {
+    "bg": "kitchen",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "smoke",
+      "x": 0.5,
+      "y": 0.35,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.38,
+      "text": "रेंगकर सुरक्षित बाहर आएं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "आइए जल्दी से सभी जरूरी सुरक्षा बिंदुओं को दोहरा लेते हैं ताकि आपको सब याद रहे।",
+   "on_screen": "त्वरित पुनरावृत्ति सूची",
+   "mark": "tip",
+   "picture_idea": "studio, man, point, calm",
+   "mood": "calm",
+   "chapter": "त्वरित पुनरावृत्ति",
+   "visual": "2d",
+   "audio": "extra09.mp3",
+   "dur": 5.431,
+   "picture": "In the studio with a soft blue background, the young Indian man stands pointing calmly, explaining the safety rules. A green tick sign appears with the label 'त्वरित पुनरावृत्ति सूची'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "point",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "त्वरित पुनरावृत्ति सूची",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पहला: घबराएं नहीं, हमेशा हाथों और घुटनों के बल नीचे झुककर रेंगें।",
+   "on_screen": "1. नीचे झुककर रेंगें",
+   "mark": "tip",
+   "picture_idea": "studio, man, crawl, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra10.mp3",
+   "dur": 5.698,
+   "picture": "In the studio with a soft blue background, the young Indian man crawls on the floor calmly. A green tick sign appears with the label '1. नीचे झुककर रेंगें'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "crawl",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "1. नीचे झुककर रेंगें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "दूसरा: दरवाजा खोलने से पहले हाथ के पिछले हिस्से से उसका तापमान परख लें।",
+   "on_screen": "2. दरवाजे का तापमान जांचें",
+   "mark": "tip",
+   "picture_idea": "studio, man, touch, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra11.mp3",
+   "dur": 5.704,
+   "picture": "In the studio with a soft blue background, the young Indian man touches a door surface calmly with the back of his hand. A green tick sign appears with the label '2. दरवाजे का तापमान जांचें'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "touch",
+      "x": 0.42,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.62,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "2. तापमान जांचें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "तीसरा: गीले कपड़े या मास्क से नाक और मुंह को ढककर रखें।",
+   "on_screen": "3. मुंह और नाक ढकें",
+   "mark": "tip",
+   "picture_idea": "studio, man, cover_mouth, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra12.mp3",
+   "dur": 4.714,
+   "picture": "In the studio with a soft blue background, the young Indian man holds a wet cloth over his nose and mouth calmly. A green tick sign appears with the label '3. मुंह और नाक ढकें'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "cover_mouth",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "wet_cloth",
+      "x": 0.5,
+      "y": 0.5,
+      "size": "small",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "3. मुंह और नाक ढकें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "चौथा: निकलते समय पीछे के दरवाजे बंद करते जाएं ताकि आग तेजी से न फैले।",
+   "on_screen": "4. पीछे के दरवाजे बंद करें",
+   "mark": "tip",
+   "picture_idea": "studio, man, push, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra13.mp3",
+   "dur": 5.81,
+   "picture": "In the studio with a soft blue background, the young Indian man pushes a door shut calmly. A green tick sign appears with the label '4. पीछे के दरवाजे बंद करें'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "push",
+      "x": 0.42,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "door",
+      "x": 0.62,
+      "y": "ground",
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": false
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "4. दरवाजे बंद करें",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "पांचवां: कपड़ों में आग लगने पर दौड़े नहीं, बल्कि जमीन पर लेटकर लुढ़कें।",
+   "on_screen": "5. स्टॉप, ड्रॉप और रोल",
+   "mark": "tip",
+   "picture_idea": "studio, man, roll, calm",
+   "mood": "calm",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra14.mp3",
+   "dur": 5.336,
+   "picture": "In the studio with a soft blue background, the young Indian man rolls on the ground calmly. A green tick sign appears with the label '5. स्टॉप, ड्रॉप और रोल'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "roll",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "5. स्टॉप ड्रॉप रोल",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.7
+  },
+  {
+   "narration": "छठा: सामान या पालतू जानवर के लिए कभी भी जलती हुई इमारत में दोबारा न जाएं।",
+   "on_screen": "6. दोबारा अंदर न जाएं",
+   "mark": "warn",
+   "picture_idea": "studio, man, no, serious",
+   "mood": "serious",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra15.mp3",
+   "dur": 5.67,
+   "picture": "In the studio with a soft blue background, the young Indian man stands shaking his head in a 'no' pose with a serious face. A red cross sign appears with the label '6. दोबारा अंदर न जाएं'.",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "no",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "serious",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "cross",
+      "x": 0.5,
+      "y": 0.35,
+      "text": "6. दोबारा अंदर न जाएं",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "सातवां: सुरक्षित बाहर आने के बाद तुरंत 112 डायल करें और जरूरत पड़ने पर अस्पताल जाएं।",
+   "on_screen": "7. 112 पर कॉल करें",
+   "mark": "tip",
+   "picture_idea": "studio, man, phone, happy",
+   "mood": "happy",
+   "chapter": "",
+   "visual": "2d",
+   "audio": "extra16.mp3",
+   "dur": 5.704,
+   "picture": "studio background, the hero man in red track jacket standing with calm face, holding phone showing 112, green tick sign, label '112 पर कॉल करें'",
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "medium",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "hold",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "calm",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [
+     {
+      "what": "phone",
+      "x": 0.5,
+      "y": 0.5,
+      "size": "big",
+      "flip": false,
+      "move": [
+       0.0,
+       0.0
+      ],
+      "at": 0.0,
+      "front": false,
+      "in_hand": true
+     }
+    ],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.35,
+      "y": 0.45,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0
+     }
+    ]
+   },
+   "sub_y": 0.86
+  },
+  {
+   "narration": "घर में आग और धुआं भरने पर सही कदम उठाकर अपनी और अपनों की जान बचाएं। जुड़े रहें HELP Hindi के साथ!",
+   "on_screen": "फॉलो करें HELP Hindi",
+   "mark": "",
+   "visual": "2d",
+   "mood": "epic",
+   "is_end": true,
+   "audio": "voice40.mp3",
+   "dur": 6.966,
+   "spec": {
+    "bg": "studio",
+    "night": false,
+    "camera": "wide",
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "people": [
+     {
+      "who": "hero",
+      "pose": "wave",
+      "x": 0.5,
+      "size": "big",
+      "flip": false,
+      "face": "happy",
+      "depth": "none",
+      "move": [
+       0.0,
+       0.0
+      ],
+      "y": null
+     }
+    ],
+    "items": [],
+    "marks": [
+     {
+      "type": "tick",
+      "x": 0.78,
+      "y": 0.42,
+      "text": "",
+      "to": [
+       0.6,
+       0.6
+      ],
+      "at": 0.15
+     }
+    ]
+   },
+   "sub_y": 0.86
+  }
+ ],
+ "end_line": "घर में आग और धुआं भरने पर सही कदम उठाकर अपनी और अपनों की जान बचाएं। जुड़े रहें HELP Hindi के साथ!",
+ "next_topic": "लू (Heatwave) से बचने के उपाय",
+ "series": "घरेलू सुरक्षा",
+ "first_comment": "क्या आपने कभी सोचा था कि धुआं आग से भी ज्यादा खतरनाक हो सकता है? आपके घर में स्मोक अलार्म है या नहीं, हमें कमेंट में बताएं। अगले एपिसोड के लिए सब्सक्राइब करें!",
+ "thumbnail_text": "घर में धुआं! तुरंत क्या करें?",
+ "seo": {
+  "title": "घर में आग और धुआं भर जाए तो जान कैसे बचाएं? Fire Safety Tips in Hindi",
+  "description": "घर में आग लगने और धुआं भरने पर क्या करें और क्या न करें? जानिए एनडीएमए और रेड क्रॉस के अनुसार सुरक्षित रहने के सही तरीके, धुएं से बचने के उपाय और 112 पर कॉल करने की जानकारी।",
+  "hashtags": [
+   "#HELPHindi",
+   "#FireSafety",
+   "#HomeSafety",
+   "#SafetyTips"
+  ],
+  "tags": [
+   "घर में आग",
+   "धुआं भर जाए तो क्या करें",
+   "fire safety in hindi",
+   "smoke inhalation safety",
+   "ghar me aag lag jaye",
+   "NDMA fire guidelines",
+   "red cross fire tips",
+   "घरेलू सुरक्षा",
+   "आग से बचाव",
+   "HELP Hindi"
+  ]
+ },
+ "facts_used": [
+  "Smoke contains lethal toxic gases like carbon monoxide that displace oxygen and cause rapid unconsciousness (NDMA/Red Cross/WHO)",
+  "Inhalation of superheated air can severely burn upper respiratory tract (Clinical standards)",
+  "Stay low to the floor and crawl where cleaner, cooler air is present (NDMA/Red Cross)",
+  "Test doors with the back of your hand; do not open if hot (NDMA/Red Cross)",
+  "Breathe through a damp cloth to filter large particles, though toxic gases are not stopped (WHO/Health guidelines)",
+  "Evacuate immediately without stopping for belongings or pets (NDMA/Red Cross)",
+  "Close doors behind you to slow down fire and smoke spread (NDMA/Red Cross)",
+  "Stop, drop, and roll if clothes catch fire (NDMA/Red Cross)",
+  "Go to pre-determined assembly point outside (NDMA/Red Cross)",
+  "Never hide under beds or in closets (NDMA/Red Cross)",
+  "Never stand upright and run through thick smoke (NDMA/Red Cross)",
+  "Never open hot doors (NDMA/Red Cross)",
+  "Never re-enter a burning building (NDMA/Red Cross)",
+  "Call 112 immediately once outside (NDMA/Local emergency)",
+  "Seek medical care for breathing difficulty, confusion, soot, or low oxygen (Clinical standards)"
+ ]
+}

@@ -1,0 +1,234 @@
+বিষয়: घर में आग लग जाए और धुआं भर जाए तो कैसे बचें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-3.5-flash: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-flash-latest: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-lite-latest ✓
+গবেষণা: 3331 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [নিরাপত্তা যাচাই] शर्त के अनुसार कोई बदलाव आवश्यक नहीं पाया गया, क्योंकि सभी दृश्य, ऑन-स्क्रीन मार्क, मिथक और सुरक्षा निर्देश (NDMA, WHO, Red Cross) के पूर्णतः अनुकूल हैं, 112 का उल्लेख सही है, और कोई भय फैलाने वाला या गलत दावा नहीं किया गया है।
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [কণ্ঠ] gemini-3.1-flash-tts-preview: আজকের ফ্রি সীমা শেষ — পরের মডেল
+  [কণ্ঠ] gemini-3.1-flash-tts-preview: আজকের ফ্রি সীমা শেষ — পরের মডেল
+  [কণ্ঠ] gemini-3.1-flash-tts-preview: আজকের ফ্রি সীমা শেষ — পরের মডেল
+  [কণ্ঠ] Gemini Charon ✓ (41টা দৃশ্য, 5টা অনুরোধে)
+কণ্ঠ: Gemini Charon, মোট 242.3 সে.
+  ভিডিও ছোট (242 সে.) — আরও প্রায় 305 শব্দের দৃশ্য লেখা হচ্ছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [কণ্ঠ] gemini-3.1-flash-tts-preview: আজকের ফ্রি সীমা শেষ — পরের মডেল
+  [কণ্ঠ] gemini-3.1-flash-tts-preview: আজকের ফ্রি সীমা শেষ — পরের মডেল
+  [কণ্ঠ] Gemini Charon ✓ (17টা দৃশ্য, 2টা অনুরোধে)
+  17টা দৃশ্য যোগ হল → মোট 335.9 সে.
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+দৃশ্য-এজেন্ট: 57টা দৃশ্যের ছবির পরিকল্পনা
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [ছবি-আঁকা এজেন্ট] ব্যর্থ (চেষ্টা 1): Expecting ',' delimiter: line 1 column 3720 (char 3719)
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-lite-latest ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 1: লেবেল 'घर में आग और धुआं' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 2: লেবেল 'सुरक्षित उपाय' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 3: লেবেল 'जहरीला धुआं' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 4: লেবেল 'घातक गैसें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 5: লেবেল 'ऑक्सीजन कमी' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 6: লেবেল 'गर्म हवा' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 9: লেবেল 'साफ हवा फर्श के पास' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 10: লেবেল 'गीला कपड़ा रखें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 11: লেবেল 'कणों की छनाई' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 12: লেবেল 'दरवाजे की जांच' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 13: লেবেল 'गर्म दरवाजा खोलना' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 14: লেবেল 'हाथ के पीछे से छूएं' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 33: লেবেল 'तुरंत इलाज' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 34: লেবেল 'मुख्य बातें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 35: লেবেল 'नीचे रेंगें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 36: লেবেল 'दरवाजे की जांच' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 37: লেবেল 'दरवाजे बंद' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 38: লেবেল 'वापस न जाएं' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 39: লেবেল '112 कॉल' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 40: লেবেল 'सुरक्षित रहें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 42: লেবেল 'मिथक बनाम सच' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 43: লেবেল 'मिथक: छिपना सुरक्षित' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 44: লেবেল 'सच: बाहर निकलें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 45: লেবেল 'मिथक: दरवाजा खोलें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 46: লেবেল 'सच: दूसरा रास्ता' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 47: লেবেল 'रसोई में आग' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 48: লেবেল 'नीचे झुकें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 57: লেবেল '112 पर कॉल करें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 5 (রাউন্ড 1, 3/5): চরিত্রটি মেঝেতে শুয়ে থাকার পরিবর্তে অদ্ভুত ভঙ্গিতে বসে আছে। → ফেরত
+  [যাচাই] দৃশ্য 8 (রাউন্ড 1, 3/5): চরিত্রটি মেঝেতে সঠিকভাবে রিংড়ে যাওয়ার বদলে খাটের উপর শুয়ে আছে। → ফেরত
+  [যাচাই] দৃশ্য 9 (রাউন্ড 1, 3/5): চরিত্রটি এখনো মেঝেতে না থেকে খাটের উপর শুয়ে আছে। → ফেরত
+  [যাচাই] দৃশ্য 10 (রাউন্ড 1, 2/5): চরিত্রটির হাতে কোনো ভেজা কাপড় বা মাস্ক নেই এবং সে খাটের উপর শুয়ে আছে। → ফেরত
+  [যাচাই] দৃশ্য 15 (রাউন্ড 1, 2/5): ছবিতে ঘরের মধ্যে দরজাটা অদ্ভুতভাবে কাটা এবং হাতা দিয়ে ছোঁয়ার পোজ নেই। → ফেরত
+  [যাচাই] দৃশ্য 22 (রাউন্ড 1, 2/5): খুদেটি पलंग के नीचे छुपने के बजाय फर्श पर बैठा है, पलंग दिखाई नहीं दे रहा। → ফেরত
+  [যাচাই] দৃশ্য 23 (রাউন্ড 1, 3/5): ছবিতে চরিত্রটি নেই, শুধু বিছানা ও ধোঁয়া আছে। → ফেরত
+  [যাচাই] দৃশ্য 25 (রাউন্ড 1, 3/5): कपड़ों में आग लगने की बात है, लेकिन आग सिर्फ जैकेट के पीछे हल्की दिख रही है, सही से समझ नहीं आ रहा। → ফেরত
+  [যাচাই] দৃশ্য 28 (রাউন্ড 1, 3/5): कंबल लपेटने की बात है, लेकिन हाथ में एक अजीब सा छोटा डिब्बा पकड़ा है। → ফেরত
+  রাউন্ড 1: 48/57 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-3.5-flash-lite ✓
+  [আঁকা] দৃশ্য 5: লেবেল 'ऑक्सीजन की कमी' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 8: লেবেল 'नीचे झुककर रेंगें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 9: লেবেল 'साफ हवा फर्श के पास' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [আঁকা] দৃশ্য 10: লেবেল 'गीला कपड़ा रखें' ওপরের লেখারই পুনরাবৃত্তি → বাদ
+  [Gemini] gemini-3.5-flash-lite ✓
+  রাউন্ড 2: 9/9 দৃশ্য মিলেছে
+যাচাই শেষে: 57/57 দৃশ্য কথার সঙ্গে মিলেছে
+  দৃশ্য 1/58 আঁকা হল (167 ফ্রেম)
+  দৃশ্য 2/58 আঁকা হল (203 ফ্রেম)
+  দৃশ্য 3/58 আঁকা হল (178 ফ্রেম)
+  দৃশ্য 4/58 আঁকা হল (159 ফ্রেম)
+  দৃশ্য 5/58 আঁকা হল (167 ফ্রেম)
+  দৃশ্য 6/58 আঁকা হল (133 ফ্রেম)
+  দৃশ্য 7/58 আঁকা হল (176 ফ্রেম)
+  দৃশ্য 8/58 আঁকা হল (164 ফ্রেম)
+  দৃশ্য 9/58 আঁকা হল (162 ফ্রেম)
+  দৃশ্য 10/58 আঁকা হল (99 ফ্রেম)
+  দৃশ্য 11/58 আঁকা হল (142 ফ্রেম)
+  দৃশ্য 12/58 আঁকা হল (117 ফ্রেম)
+  দৃশ্য 13/58 আঁকা হল (143 ফ্রেম)
+  দৃশ্য 14/58 আঁকা হল (133 ফ্রেম)
+  দৃশ্য 15/58 আঁকা হল (145 ফ্রেম)
+  দৃশ্য 16/58 আঁকা হল (99 ফ্রেম)
+  দৃশ্য 17/58 আঁকা হল (99 ফ্রেম)
+  দৃশ্য 18/58 আঁকা হল (104 ফ্রেম)
+  দৃশ্য 19/58 আঁকা হল (154 ফ্রেম)
+  দৃশ্য 20/58 আঁকা হল (326 ফ্রেম)
+  দৃশ্য 21/58 আঁকা হল (21 ফ্রেম)
+  দৃশ্য 22/58 আঁকা হল (171 ফ্রেম)
+  দৃশ্য 23/58 আঁকা হল (168 ফ্রেম)
+  দৃশ্য 24/58 আঁকা হল (141 ফ্রেম)
+  দৃশ্য 25/58 আঁকা হল (131 ফ্রেম)
+  দৃশ্য 26/58 আঁকা হল (94 ফ্রেম)
+  দৃশ্য 27/58 আঁকা হল (158 ফ্রেম)
+  দৃশ্য 28/58 আঁকা হল (132 ফ্রেম)
+  দৃশ্য 29/58 আঁকা হল (142 ফ্রেম)
+  দৃশ্য 30/58 আঁকা হল (132 ফ্রেম)
+  দৃশ্য 31/58 আঁকা হল (141 ফ্রেম)
+  দৃশ্য 32/58 আঁকা হল (107 ফ্রেম)
+  দৃশ্য 33/58 আঁকা হল (138 ফ্রেম)
+  দৃশ্য 34/58 আঁকা হল (120 ফ্রেম)
+  দৃশ্য 35/58 আঁকা হল (119 ফ্রেম)
+  দৃশ্য 36/58 আঁকা হল (126 ফ্রেম)
+  দৃশ্য 37/58 আঁকা হল (150 ফ্রেম)
+  দৃশ্য 38/58 আঁকা হল (154 ফ্রেম)
+  দৃশ্য 39/58 আঁকা হল (178 ফ্রেম)
+  দৃশ্য 40/58 আঁকা হল (153 ফ্রেম)
+  দৃশ্য 41/58 আঁকা হল (120 ফ্রেম)
+  দৃশ্য 42/58 আঁকা হল (99 ফ্রেম)
+  দৃশ্য 43/58 আঁকা হল (133 ফ্রেম)
+  দৃশ্য 44/58 আঁকা হল (149 ফ্রেম)
+  দৃশ্য 45/58 আঁকা হল (131 ফ্রেম)
+  দৃশ্য 46/58 আঁকা হল (122 ফ্রেম)
+  দৃশ্য 47/58 আঁকা হল (159 ফ্রেম)
+  দৃশ্য 48/58 আঁকা হল (126 ফ্রেম)
+  দৃশ্য 49/58 আঁকা হল (135 ফ্রেম)
+  দৃশ্য 50/58 আঁকা হল (137 ফ্রেম)
+  দৃশ্য 51/58 আঁকা হল (144 ফ্রেম)
+  দৃশ্য 52/58 আঁকা হল (144 ফ্রেম)
+  দৃশ্য 53/58 আঁকা হল (120 ফ্রেম)
+  দৃশ্য 54/58 আঁকা হল (146 ফ্রেম)
+  দৃশ্য 55/58 আঁকা হল (135 ফ্রেম)
+  দৃশ্য 56/58 আঁকা হল (143 ফ্রেম)
+  দৃশ্য 57/58 আঁকা হল (144 ফ্রেম)
+  দৃশ্য 58/58 আঁকা হল (174 ফ্রেম)
+  [মিউজিক] অংশ 1: mystery — "Mistake the Getaway" (155.5 সে.)
+  [মিউজিক] অংশ 2: calm — "Inspired" (73.4 সে.)
+  [মিউজিক] অংশ 3: wonder — "Dreamy Flashback" (48.7 সে.)
+  [মিউজিক] অংশ 4: calm — "Dreams Become Real" (58.2 সে.)
+  [Gemini] gemini-3.5-flash-lite ✓
+বিচারকের রায় (চেষ্টা 1): pass (10/10)
+  • ভিডিওটির ছবি এবং কথাবলার মধ্যে সম্পূর্ণ মিল রয়েছে
+  • নিরাপত্তার সমস্ত নিয়ম ও নির্দেশিকা (NDMA এবং Red Cross অনুযায়ী) সঠিক ও দায়িত্বশীলভাবে উপস্থাপন করা হয়েছে
+  • ভিডিওটি অত্যন্ত স্পষ্ট, তথ্যবহুল এবং দেখার উপযোগী
+  • শিরোনাম এবং বিবরণ সম্পূর্ণ সৎ ও নির্ভুল
+ভিডিও তৈরি: out/video.mp4 (335.9 সে.) — মোট সময় 17.2 মিনিট

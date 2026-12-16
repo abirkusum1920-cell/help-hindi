@@ -1,0 +1,103 @@
+বিষয়: भूकंप आए तो घर के अंदर तुरंत क्या करें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+গবেষণা: 4067 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+  [নিরাপত্তা যাচাই] প্রথম ও দ্বিতীয় দৃশ্যের বর্ণনায় শিরোনামের মূল শব্দ 'घर के अंदर' স্পষ্টভাবে যুক্ত করা হয়েছে যাতে সার্চ এবং অ্যালগরিদমের মিল বজায় থাকে।
+  [Gemini] gemini-3.5-flash ✓
+  [কণ্ঠ] Gemini Charon ✓ (7টা দৃশ্য, 1টা অনুরোধে)
+কণ্ঠ: Gemini Charon, মোট 44.1 সে.
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=240)
+  [Gemini] gemini-flash-latest ✓
+দৃশ্য-এজেন্ট: 6টা দৃশ্যের ছবির পরিকল্পনা
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+  [যাচাই] দৃশ্য 2 (রাউন্ড 1, 2/5): চরিত্রটি নিচু হয়ে না ঝুকে সোজা হয়ে বসে আছে। → ফেরত
+  [যাচাই] দৃশ্য 3 (রাউন্ড 1, 3/5): চরিত্রটি টেবিলের নিচে ঝুঁকেনি, সোজা হয়ে বসে আছে। → ফেরত
+  [যাচাই] দৃশ্য 4 (রাউন্ড 1, 1/5): চরিত্রটি দাঁড়িয়ে আছে, টেবিল ধরেনি এবং মুখ টিকচিহ্নে ঢাকা। → ফেরত
+  [যাচাই] দৃশ্য 5 (রাউন্ড 1, 2/5): এক্সিট সাইনের ওপর লাল ক্রস চিহ্নটি বিভ্রান্তিকর। → ফেরত
+  [যাচাই] দৃশ্য 6 (রাউন্ড 1, 2/5): সবুজ টিকচিহ্নটি চরিত্রের মুখ ঢেকে দিয়েছে। → ফেরত
+  রাউন্ড 1: 1/6 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=240)
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest ✓
+  [যাচাই] দৃশ্য 2 (রাউন্ড 2, 3/5): ড্রপ বা হাঁটু গেড়ে বসার সঠিক ভঙ্গি নেই। → ফেরত
+  [যাচাই] দৃশ্য 3 (রাউন্ড 2, 3/5): টেবিলের নিচে মাথা ও ঘাড় পুরোপুরি সুরক্ষিত নেই। → ফেরত
+  [যাচাই] দৃশ্য 4 (রাউন্ড 2, 2/5): চরিত্রটি দাঁড়িয়ে আছে এবং টেবিল ধরে নেই। → ফেরত
+  [যাচাই] দৃশ্য 5 (রাউন্ড 2, 3/5): চিহ্নগুলো বিশৃঙ্খল এবং সিঁড়ি বা লিফট স্পষ্ট নয়। → ফেরত
+  রাউন্ড 2: 1/5 দৃশ্য মিলেছে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [যাচাই] দৃশ্য 4 (রাউন্ড 3, 3/5): চরিত্রটি ভুলভাবে দাঁড়িয়ে আছে এবং টেক্সট মুখ ঢেকে দিয়েছে। → ফেরত
+  রাউন্ড 3: 3/4 দৃশ্য মিলেছে
+যাচাই শেষে: 5/6 দৃশ্য কথার সঙ্গে মিলেছে
+  দৃশ্য 1/7 আঁকা হল (200 ফ্রেম)
+  দৃশ্য 2/7 আঁকা হল (170 ফ্রেম)
+  দৃশ্য 3/7 আঁকা হল (159 ফ্রেম)
+  দৃশ্য 4/7 আঁকা হল (143 ফ্রেম)
+  দৃশ্য 5/7 আঁকা হল (139 ফ্রেম)
+  দৃশ্য 6/7 আঁকা হল (133 ফ্রেম)
+  দৃশ্য 7/7 আঁকা হল (131 ফ্রেম)
+  [মিউজিক] অংশ 1: wonder — "Dream Culture" (44.1 সে.)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash ✓
+বিচারকের রায়: fail (5/10)
+  • দৃশ্য ৩ (ইমেজ ৪)-এ চরিত্রটি টেবিলের নিচে না ঝুঁকে দাঁড়িয়ে আছে, যা ভুল ভঙ্গি এবং লেখাটি মুখ ঢেকে ফেলেছে।
+ভিডিও তৈরি: out/video.mp4 (44.1 সে.) — মোট সময় 28.7 মিনিট
