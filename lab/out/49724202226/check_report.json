@@ -1,0 +1,44 @@
+{
+ "0": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "1": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "খবর অনুযায়ী চরিত্রটির পালানোর দৃশ্য পুরোপুরি স্পষ্ট নয় এবং লাল ক্রসটি পজিশনে নেই।",
+  "fix": "Add a large red cross over the hero and ensure falling rubble is more prominent near the door."
+ },
+ "2": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "চরিত্রটি ঠিকমতো হাঁটু গেড়ে বসেনি (kneel pose missing).",
+  "fix": "Change the hero's pose to kneeling on the floor next to the table with a serious expression."
+ },
+ "3": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ },
+ "4": {
+  "round": 1,
+  "score": 4,
+  "fits": true,
+  "problem": "সিঁড়ির দরজা বা গ্রিন এক্সিট সাইন স্পষ্টভাবে দেখা যাচ্ছে না।",
+  "fix": "Add a clear green exit sign and stairs icon next to the door."
+ },
+ "5": {
+  "round": 1,
+  "score": 5,
+  "fits": true,
+  "problem": "",
+  "fix": ""
+ }
+}

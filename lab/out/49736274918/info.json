@@ -1,0 +1,49 @@
+{
+ "kind": "long",
+ "topic": "घर में आग लग जाए और धुआं भर जाए तो कैसे बचें?",
+ "category": "nature",
+ "title": "घर में आग और धुआं भर जाए तो जान कैसे बचाएं? Fire Safety Tips in Hindi",
+ "description": "घर में आग लगने और धुआं भरने पर क्या करें और क्या न करें। जानिए एनडीएमए और रेड क्रॉस के अनुसार सुरक्षित बाहर निकलने के सही तरीके और सावधानियां।\n\n⏱️ अध्याय:\n0:00 खतरनाक धुआं\n0:56 सही बचाव के तरीके\n1:13 जमीन पर रेंगें\n1:50 दरवाजा जांचने का नियम\n2:29 सीढ़ियों का प्रयोग\n2:51 बाहर सुरक्षित रहें\n3:30 कपड़ों में आग लगने पर\n3:52 अस्पताल की जांच\n4:10 सावधानी सारांश\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Fire safety — https://en.wikipedia.org/wiki/Fire_safety\n• Wikipedia — Smoke inhalation — https://en.wikipedia.org/wiki/Smoke_inhalation\n• Wikipedia — First aid — https://en.wikipedia.org/wiki/First_aid\n\n🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।\n🎵 संगीत: \"Easy Lemon\", \"Five Armies\", \"Long Road Ahead B\", \"The Path of the Goblin King\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #FireSafety #HomeSafety #SafetyTips",
+ "tags": [
+  "घर में आग",
+  "धुआं से बचाव",
+  "fire safety in hindi",
+  "smoke inhalation safety",
+  "ghar me aag lag jaye",
+  "fire escape tips",
+  "HELP Hindi",
+  "आग लगने पर क्या करें",
+  "घरेलू सुरक्षा"
+ ],
+ "first_comment": "क्या आपने कभी घर में धुआं फैलने की स्थिति का सामना किया है? अपने अनुभव नीचे कमेंट में बताएं और अगली बार किस टॉपिक पर वीडियो देखना चाहते हैं लिखें!",
+ "series": "घरेलू सुरक्षा",
+ "next_topic": "भूकंप आने पर घर के अंदर तुरंत क्या करें?",
+ "hook": "अगर कभी घर में अचानक आग लग जाए और चारों तरफ घना धुआं भर जाए, तो एक छोटी सी गलती ",
+ "duration": 273.3,
+ "voice": "Gemini Charon",
+ "music": [
+  "Long Road Ahead B",
+  "The Path of the Goblin King",
+  "Five Armies",
+  "Easy Lemon"
+ ],
+ "ai_synthetic": true,
+ "made": "2026-12-16T12:26+05:30",
+ "problems": [
+  "No factual or safety errors found in the scenes. All steps align with NDMA/Red Cross guidelines, including crawling under smoke, using the back of the hand to test doors, avoiding elevators, Stop-Drop-Roll, and calling 112."
+ ],
+ "match_notes": [],
+ "visual": "2d",
+ "scenes_matched": "38/40",
+ "judge": {
+  "verdict": "pass",
+  "score": 9,
+  "reasons": [
+   "ভিডিওটির প্রতিটি ফ্রেম অত্যন্ত নিখুঁত এবং ফায়ার সেফটি টিপসগুলো সঠিকভাবে ফুটিয়ে তুলেছে।",
+   "জরুরী নম্বর 112 এবং সঠিক সুরক্ষা নির্দেশিকা স্পষ্টভাবে প্রদর্শিত হয়েছে।",
+   "অ্যানিমেশন এবং সাবটাইটেলগুলোর মান চমৎকার ও সহজে বোধগম্য।"
+  ],
+  "bad_scenes": []
+ },
+ "visual_ok": true
+}
