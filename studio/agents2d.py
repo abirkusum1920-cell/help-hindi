@@ -17,7 +17,9 @@ CAN_DRAW = f"""WHAT THE 2D CARTOON WORLD CAN DRAW (nothing else):
   woman (purple kurta), doctor (white coat), police (khaki), elder (white kurta, grey hair), child (small, yellow t-shirt).
 - Poses: {", ".join(people.POSE_NAMES)}.
   (lie_float = lying on back with arms spread, floating; lie_hurt = lying hurt on the ground; crouch = squat low on
-  toes with hands on ears (lightning safety); cover_head = drop & cover; hold = holds an item in the right hand.)
+  toes with hands on ears (lightning safety); kneel = down on the knees ("drop"); cover_head = crouched, both hands
+  over the head ("cover"); hold_on = crouched, one hand over the head, the other holding a table leg ("hold on");
+  hold = stands holding a small item in the right hand; walk/run show movement only with "move".)
 - Faces: {", ".join(people.FACES)}. People can stand in water/mud up to knee, waist, chest or neck.
 - Backgrounds:
 {BGS_TXT}
@@ -54,7 +56,15 @@ LAYOUT RULES:
 - "at" = when it appears (0 = at once, 0.5 = halfway), use it to reveal things in the order the narration says them.
 - A WRONG action (myth) must show the wrong thing with a red cross on it. A correct step gets a green tick or label.
 - Facing: people face the viewer; flip turns them to face left. Objects: flip mirrors them.
-- 1-6 items and at most 3 marks per scene. Fewer, bigger, clearer things are better than many tiny ones."""
+- Taking cover under a table: put the table and the person at the same x with pose cover_head / hold_on — the
+  program makes the table big and puts the person under it.
+- in_hand works only for small things (phone, torch, whistle, knife, watch, bottle, glass, cloth, wet_cloth,
+  extinguisher, stick, rope, umbrella, bucket, helmet, life_ring, first_aid_box, ice, diya).
+- NEVER put a mark on a person's head or face. Put a tick/cross/label next to the OBJECT or action it refers to.
+- The big headline already shows the scene's key words — a label must NOT repeat it; use labels only to name an
+  object the viewer might not recognise (1-2 words), or leave labels out.
+- 1-6 items and at most 2 marks per scene. Fewer, bigger, clearer things are better than many tiny ones.
+- When people move (walk/run) give them a "move" so they really travel across the frame."""
 
 EXAMPLE = """EXAMPLE — narration "गैस की गंध आए तो सबसे पहले रेगुलेटर बंद करें" in a vertical Short:
 {"bg": "kitchen", "camera": "medium", "focus": [0.5, 0.55],

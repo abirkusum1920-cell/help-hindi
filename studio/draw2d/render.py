@@ -24,6 +24,10 @@ PEOPLE_H = {"vertical": {"big": 0.50, "medium": 0.38, "small": 0.25}, "horizonta
 ITEM_U = {"small": 0.9, "medium": 1.4, "big": 2.1}
 DEPTH = {"none": 0.0, "knee": 0.25, "waist": 0.48, "chest": 0.66, "neck": 0.8}
 ZOOM = {"wide": 1.0, "medium": 1.12, "close": 1.32}
+# হাতে ধরা যায় শুধু এগুলো (টেবিল, গাড়ি ইত্যাদি হাতে নয়)
+HANDHELD = {"phone", "torch", "whistle", "knife", "watch", "water_bottle", "glass_water", "cloth", "wet_cloth",
+            "extinguisher", "stick", "rope", "umbrella", "bucket", "helmet", "life_ring", "first_aid_box", "ice", "diya"}
+UNDER_POSES = {"cover_head", "hold_on", "crouch", "kneel"}
 
 
 def _num(v, default, lo=-0.5, hi=1.5):
@@ -71,10 +75,22 @@ def sanitize(spec):
             y = _num(y, None, 0.05, 1.0)
             if y is None:
                 y = "ground"
+        in_hand = bool(it.get("in_hand")) and it["what"] in HANDHELD
+        if it.get("in_hand") and not in_hand:
+            warn.append(f"'{it['what']}' হাতে ধরা যায় না → মাটিতে")
         out["items"].append({"what": it["what"], "x": _num(it.get("x"), 0.7, -0.2, 1.2), "y": y,
                              "size": it.get("size") if it.get("size") in ITEM_U else "medium", "flip": bool(it.get("flip")),
                              "move": list(_pair(it.get("move"))), "at": _num(it.get("at"), 0.0, 0, 0.9),
-                             "front": bool(it.get("front")), "in_hand": bool(it.get("in_hand"))})
+                             "front": bool(it.get("front")), "in_hand": in_hand})
+    # টেবিলের নিচে আশ্রয়: টেবিল বড় আর সামনে, মানুষ মাঝারি — যাতে সত্যিই নিচে দেখায়
+    for it in out["items"]:
+        if it["what"] == "table":
+            for p in out["people"]:
+                if p["pose"] in UNDER_POSES and abs(p["x"] - it["x"]) < 0.18:
+                    it["size"], it["front"], it["y"] = "big", True, "ground"
+                    p["x"] = it["x"]
+                    if p["size"] == "big":
+                        p["size"] = "medium"
     for m in (s.get("marks") or [])[:6]:
         if not isinstance(m, dict) or m.get("type") not in kit.MARKS:
             continue
@@ -161,11 +177,25 @@ def svg(spec, W, H, t, dur):
     z = ZOOM[spec["camera"]] * (1 + 0.04 * prog)
     fx, fy = spec["focus"][0] * W, spec["focus"][1] * H
     scene = f'<g transform="translate({fx:.1f} {fy:.1f}) scale({z:.4f}) translate({-fx:.1f} {-fy:.1f})">{"".join(body)}</g>'
+    def cam(px, py):  # ক্যামেরার জুমের সঙ্গে চিহ্নের জায়গাও মেলে
+        return fx + (px - fx) * z, fy + (py - fy) * z
+    heads = []
+    for p, x, y, s in ppl:
+        hx, hy, r = people.head_point(x, y, s, p["pose"], p["who"])
+        hx, hy = cam(hx, hy)
+        heads.append((hx, hy, r * z))
     marks = []
     for m in spec["marks"]:
         k = _pop(t, m["at"] * dur)
-        to = (m["to"][0] * W, m["to"][1] * H)
-        marks.append(kit.mark(m["type"], m["x"] * W, m["y"] * H, u0, t, k, m["text"], to))
+        mx, my = cam(m["x"] * W, m["y"] * H)
+        if m["type"] != "pulse":  # চিহ্ন কারও মুখের ওপর পড়লে পাশে সরানো
+            for hx, hy, r in heads:
+                if math.hypot(mx - hx, my - hy) < r * 1.7:
+                    side = 1 if hx < W / 2 else -1
+                    mx = min(W * 0.88, max(W * 0.12, hx + side * r * 2.6))
+                    my = max(H * 0.3, min(H * 0.7, my))
+        to = cam(m["to"][0] * W, m["to"][1] * H)
+        marks.append(kit.mark(m["type"], mx, my, u0, t, k, m["text"], to))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'{scene}{"".join(marks)}</svg>')
 

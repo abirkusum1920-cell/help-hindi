@@ -35,6 +35,8 @@ POSES = {
     "run":        dict(armL=(30, -70), armR=(30, -70), face="scared", run=1),
     "crouch":     dict(armL=(150, -145), armR=(150, -145), legL=(62, -128), legR=(62, -128), dy=250, face="scared"),
     "cover_head": dict(armL=(150, -264), armR=(150, -264), legL=(62, -128), legR=(62, -128), dy=270, face="scared"),
+    "kneel":      dict(armL=(25, -60), armR=(25, -60), legL=(6, 0), legR=(6, 0), dy=235, leglens=(230, 6), face="serious"),
+    "hold_on":    dict(armL=(150, -264), armR=(75, 25), legL=(62, -128), legR=(62, -128), dy=270, face="serious"),
     "sit":        dict(armL=(45, 25), armR=(50, 20), face="serious", sit=1),
     "sit_hurt":   dict(armL=(45, 25), armR=(30, -120), face="scared", sit=1),
     "lie_float":  dict(armL=(95, 0), armR=(95, 0), legL=(14, 0), legR=(14, 0), face="calm", rot=-82),
@@ -190,8 +192,9 @@ def person(x, y, s, who="hero", pose="stand", t=0.0, face=None, flip=False, dept
             ph = math.sin(t * k)
             aL = (4 + max(0, ph) * amp * 0.25, -max(0, ph) * amp)     # এক পা ওঠে, অন্যটা মাটিতে
             aR = (4 + max(0, -ph) * amp * 0.25, -max(0, -ph) * amp)
-        legR = chain((55, hipy), aR, (230, 240), 1)
-        legL = chain((-55, hipy), aL, (230, 240), -1)
+        lens = p.get("leglens", (230, 240))
+        legR = chain((55, hipy), aR, lens, 1)
+        legL = chain((-55, hipy), aL, lens, -1)
     shoe = "#262626"
     for lg in (legL, legR):
         g.append(_limb(lg, st["low"], st["low_d"], 84))
@@ -272,6 +275,17 @@ def person(x, y, s, who="hero", pose="stand", t=0.0, face=None, flip=False, dept
     sx = -s if flip else s
     out = f'<g transform="translate({x:.1f} {y:.1f}) scale({sx:.4f} {s:.4f})">{body}</g>'
     return out
+
+
+def head_point(x, y, s, pose="stand", who="hero"):
+    """মাথার মাঝখান আর ব্যাসার্ধ (পিক্সেল) — চিহ্ন যাতে মুখ না ঢাকে"""
+    p = POSES.get(pose, POSES["stand"])
+    if p.get("rot"):
+        return x - 470 * s, y - 120 * s, 120 * s
+    if who == "child":
+        s *= 0.66
+    dy = 340 if p.get("sit") else p.get("dy", 0)
+    return x, y + (-895 + dy) * s, 125 * s
 
 
 def hand_point(x, y, s, pose="hold", flip=False):
