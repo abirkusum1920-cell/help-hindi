@@ -38,8 +38,14 @@ def showable(topic, done=None):
 
 A survival-tips video is planned on: "{topic}".
 1) Can the MAIN danger situation AND most of the main correct actions be shown with this 3D world (details may go on
-cards)? Be strict: if the core of the topic happens inside a vehicle, needs animals, objects in hands, or first aid
-on a body, the answer is no.
+cards)? Be VERY strict. The answer is ALWAYS no for these kinds of topics (for now):
+   - anything about vehicles: driving, cars, bikes, buses, tyres, breakdowns, road accidents, being inside a car;
+   - any medical emergency or first aid: heart attack, stroke, choking, CPR, bleeding, burns, fractures, fainting,
+     poisoning, snake/dog/insect bites, drowning rescue of another person;
+   - anything needing animals, tools or objects in hands (except a phone), ropes, boats, lifts, trains, ladders.
+   Good fits are dangers of PLACES and WEATHER the hero can stand in and react to: flood water, river current,
+   lightning storm, quicksand/mud, heat wave in a field, kitchen gas leak or small kitchen fire, beach/sea waves,
+   lost in a forest or at night, earthquake indoors (take cover), dust storm.
 2) Is it a REPEAT of any video the channel already made? Same danger + same advice counts as a repeat even if worded
 differently (e.g. "LPG गैस लीक" and "सिलेंडर लीक होने पर क्या करें" are the same). A clearly different danger is not
 a repeat (e.g. "तेल की कड़ाही में आग" vs "गैस लीक").
@@ -159,3 +165,32 @@ JSON only: {{"frames": [{{"image": 1, "fits": true or false, "why": "short Benga
             bad[by_img[k]] = card
             why.append(f"দৃশ্য {by_img[k] + 1}: {r.get('why', '')}")
     return bad, True, why
+
+
+def fix_next(script, done):
+    """ভিডিওর শেষে কথা দেওয়া পরের পর্ব দেখানো যায় কি না — না গেলে দেখানো যায় এমন নতুন পর্ব আর শেষের লাইন"""
+    nt = (script.get("next_topic") or "").strip()
+    if nt:
+        ok, why = showable(nt, done)
+        if ok:
+            return script, None
+    else:
+        why = "পরের পর্ব নেই"
+    prompt = f"""{CAN_SHOW}
+
+A Hindi survival-tips video ends by announcing the next episode. The planned next episode "{nt}" cannot be made
+({why}). Pick a NEW next episode in the same spirit that the 3D world CAN show (a danger of a place or the weather
+the hero can stand in: flood, river current, lightning, quicksand, heat wave, kitchen gas/fire, sea waves, lost in a
+forest, earthquake indoors, dust storm…) and that is not one of these already-made videos: {json.dumps(done[-60:], ensure_ascii=False)}
+Old closing line: "{script.get('end_line', '')}"
+Write a new closing line in the same style (Hindi, mentions the new next episode, ends asking to follow HELP Hindi).
+JSON only: {{"next_topic": "one Hindi line", "end_line": "one Hindi line"}}"""
+    try:
+        out, _ = generate(prompt, json_mode=True, temperature=0.7)
+        j = parse_json(out)
+        if j.get("next_topic") and j.get("end_line"):
+            script["next_topic"], script["end_line"] = j["next_topic"].strip(), j["end_line"].strip()
+            return script, f"পরের পর্ব বদল: \"{nt}\" → \"{script['next_topic']}\" ({why})"
+    except Exception as e:
+        return script, f"পরের পর্ব যাচাই হয়নি: {str(e)[:80]}"
+    return script, None

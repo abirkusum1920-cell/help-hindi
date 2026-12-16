@@ -81,6 +81,8 @@ correct life-saving steps are well established by WHO / Red Cross / NDMA / gover
 The video is told with a simple 3D world. The MAIN danger and most main actions MUST be showable in it:
 {CAN_SHOW}
 Avoid topics whose correct answer is medicine dosing or anything that needs a doctor's diagnosis.
+For now NEVER pick: vehicles/driving/road accidents/tyres, medical emergencies or first aid (heart attack, CPR,
+choking, bleeding, burns, bites…), animals. Pick dangers of PLACES and WEATHER the hero can stand in and react to.
 Return JSON only: {{"topic_hi": "short Hindi topic line", "why": "one line"}}"""
     try:
         t, _ = generate(prompt, json_mode=True, temperature=1.0)

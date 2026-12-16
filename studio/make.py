@@ -91,6 +91,10 @@ def plan(args):
     for p in problems:
         log("  [যাচাই]", p)
     script = writer.clean(script, kind)
+    script, note = match.fix_next(script, writer.made_so_far() + [topic])
+    if note:
+        log("  [পরের পর্ব]", note)
+        match_notes.append(note)
     script, changes = match.plan_check(script, writer.vocab())
     script = writer.clean(script, kind)
     match_notes += changes
