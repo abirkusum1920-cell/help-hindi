@@ -1,0 +1,46 @@
+{
+ "kind": "short",
+ "topic": "भूकंप आए तो घर के अंदर तुरंत क्या करें?",
+ "category": "nature",
+ "title": "भूकंप आए तो घर के अंदर तुरंत क्या करें? Earthquake Safety Tips #shorts",
+ "description": "भूकंप आए तो घर के अंदर ड्रॉप, कवर और होल्ड ऑन नियम अपनाएं। भागने या लिफ्ट इस्तेमाल करने की गलती न करें। झटके रुकने के बाद सीढ़ियों से बाहर निकलें और आपात स्थिति में 112 पर कॉल करें।\n\n⚠️ असली खतरे में सबसे पहले 112 पर कॉल करें।\nयह वीडियो सामान्य जानकारी के लिए है। असली आपात स्थिति में तुरंत 112 / नज़दीकी अस्पताल से मदद लें।\n\n📚 स्रोत:\n• Wikipedia — Earthquake preparedness — https://en.wikipedia.org/wiki/Earthquake_preparedness\n• Wikipedia — Earthquake — https://en.wikipedia.org/wiki/Earthquake\n• Wikipedia — First aid — https://en.wikipedia.org/wiki/First_aid\n\n🎬 दृश्य कंप्यूटर से बनाए गए कार्टून चित्र हैं (असली घटना नहीं)।\n🎵 संगीत: \"Dream Culture\" — Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/\n\n#HELPHindi #EarthquakeSafety #DisasterManagement",
+ "tags": [
+  "भूकंप में क्या करें",
+  "earthquake safety tips",
+  "bhukamp se kaise bache",
+  "drop cover hold on hindi",
+  "earthquake inside house",
+  "NDMA earthquake guidelines",
+  "HELPHindi",
+  "disaster safety hindi",
+  "112 emergency india"
+ ],
+ "first_comment": "क्या आपको पता था कि भूकंप के दौरान लिफ्ट या दरवाजे के नीचे खड़ा होना खतरनाक होता है? अगले एपिसोड में जानिए बिजली कड़कने पर क्या करें — चैनल सब्सक्राइब करें!",
+ "series": "प्राकृतिक आपदा से बचाव",
+ "next_topic": "आकाशीय बिजली कड़कने पर खुले मैदान में कैसे बचें?",
+ "hook": "भूकंप आए तो घर के अंदर से बाहर भागने की भूल कभी मत करना! भागते वक्त गिरता मलबा औ",
+ "duration": 44.1,
+ "voice": "Gemini Charon",
+ "music": [
+  "Dream Culture"
+ ],
+ "ai_synthetic": true,
+ "made": "2026-12-16T10:36+05:30",
+ "problems": [
+  "প্রথম ও দ্বিতীয় দৃশ্যের বর্ণনায় শিরোনামের মূল শব্দ 'घर के अंदर' স্পষ্টভাবে যুক্ত করা হয়েছে যাতে সার্চ এবং অ্যালগরিদমের মিল বজায় থাকে।"
+ ],
+ "match_notes": [],
+ "visual": "2d",
+ "scenes_matched": "5/6",
+ "judge": {
+  "verdict": "fail",
+  "score": 5,
+  "reasons": [
+   "দৃশ্য ৩ (ইমেজ ৪)-এ চরিত্রটি টেবিলের নিচে না ঝুঁকে দাঁড়িয়ে আছে, যা ভুল ভঙ্গি এবং লেখাটি মুখ ঢেকে ফেলেছে।"
+  ],
+  "bad_scenes": [
+   3
+  ]
+ },
+ "visual_ok": false
+}
