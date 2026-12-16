@@ -61,7 +61,7 @@ def plan_story(kind, topic_in, topic_from, category=""):
     notes, sources = writer.research(topic)
     log(f"গবেষণা: {len(notes)} অক্ষর, {len(sources)}টা সূত্র")
     script = writer.write_script2d(topic, cat, kind, notes)
-    script, problems = writer.safety_check(script, notes, kind, mode="2d")
+    script, problems = writer.safety_check2d(script, notes, kind)
     for p in problems:
         log("  [নিরাপত্তা যাচাই]", p)
     script = writer.clean2d(script, kind)

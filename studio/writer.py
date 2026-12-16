@@ -484,8 +484,7 @@ Return JSON only, exactly this shape:
                    "only invent a new one for a clearly different kind of danger: " + json.dumps(series, ensure_ascii=False))
     prompt += ("\n\n\"next_topic\" must be a NEW danger — not any of these already-made videos (even in other words): "
                + json.dumps(made_so_far()[-60:], ensure_ascii=False))
-    text, _ = generate(prompt, json_mode=True, temperature=0.85)
-    return parse_json(text)
+    return _gen_json(prompt, 0.85)
 
 
 def clean2d(script, kind):
@@ -531,3 +530,67 @@ JSON only: {{"scenes": [{{"narration": "...", "on_screen": "1-5 Hindi words", "m
         return []
     tmp = clean2d({"scenes": [x for x in extra if isinstance(x, dict)]}, kind)
     return tmp["scenes"]
+
+
+def _gen_json(prompt, temperature, tries=2):
+    """JSON উত্তর; ভাঙা এলে আরেকবার চাওয়া"""
+    last = None
+    for _ in range(tries):
+        try:
+            text, _ = generate(prompt, json_mode=True, temperature=temperature)
+            return parse_json(text)
+        except json.JSONDecodeError as e:
+            last = e
+            print("  [JSON] উত্তর ভাঙা এসেছে — আবার চাওয়া হচ্ছে")
+    raise last
+
+
+def safety_check2d(script, notes, kind):
+    """নিরাপত্তা ও তথ্য যাচাই — পুরো স্ক্রিপ্ট ফেরত না চেয়ে শুধু বদলগুলো (বড় ভিডিওতেও উত্তর ভাঙে না)"""
+    scenes = [{"i": i, "narration": sc.get("narration", ""), "on_screen": sc.get("on_screen", ""), "mark": sc.get("mark", "")}
+              for i, sc in enumerate(script.get("scenes", []))]
+    top = {"title": script.get("title", ""), "thumbnail_text": script.get("thumbnail_text", ""),
+           "seo_title": (script.get("seo") or {}).get("title", ""),
+           "seo_description": (script.get("seo") or {}).get("description", "")}
+    prompt = f"""You are a strict safety and fact editor for a Hindi survival-tips channel. Check every scene against the
+research notes and official guidance (WHO / Red Cross / NDMA).
+--- notes ---
+{notes[:10000]}
+--- scenes ---
+{json.dumps(scenes, ensure_ascii=False)}
+--- title / seo ---
+{json.dumps(top, ensure_ascii=False)}
+---
+Find and fix: any step that is wrong, unproven, dangerous or contradicts official guidance; any medicine name or dose;
+any "100% guaranteed" / fear-mongering claim; title / seo_title / thumbnail_text / first two description lines claiming
+more than the narration says; on_screen panic or abusive words.
+on_screen + mark are shown together (mark myth = a red cross icon, tip = a green tick): a red cross must NEVER stand next
+to words that state the correct action (e.g. 'ठंडा पानी लगाएं' must be tip). Use myth only when on_screen names the
+WRONG idea itself (e.g. 'बर्फ लगाना गलत', 'बाथरूम में छिपना'); otherwise tip or warn.
+Make sure "112" is said at least once. Keep the lively tone; change only what is needed.
+Return ONLY the scenes you changed (with all three fields) and any changed title fields:
+JSON only: {{"problems": ["what you fixed, in Bengali"], "scenes": [{{"i": 0, "narration": "...", "on_screen": "...", "mark": "tip"}}],
+"title": "", "thumbnail_text": "", "seo_title": "", "seo_description": ""}}"""
+    try:
+        out = _gen_json(prompt, 0.2)
+    except Exception as e:
+        return script, [f"নিরাপত্তা যাচাই করা যায়নি: {str(e)[:100]}"]
+    sc = script.get("scenes", [])
+    for ch in out.get("scenes", []) or []:
+        try:
+            i = int(ch.get("i"))
+        except (TypeError, ValueError):
+            continue
+        if 0 <= i < len(sc):
+            for k in ("narration", "on_screen", "mark"):
+                if isinstance(ch.get(k), str) and (ch[k].strip() or k == "mark"):
+                    sc[i][k] = ch[k].strip()
+    for k in ("title", "thumbnail_text"):
+        if str(out.get(k) or "").strip():
+            script[k] = out[k].strip()
+    seo = script.setdefault("seo", {})
+    if str(out.get("seo_title") or "").strip():
+        seo["title"] = out["seo_title"].strip()
+    if str(out.get("seo_description") or "").strip():
+        seo["description"] = out["seo_description"].strip()
+    return script, [str(x) for x in out.get("problems", []) or []]
