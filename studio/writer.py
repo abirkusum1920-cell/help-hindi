@@ -306,7 +306,10 @@ Return JSON only, exactly this shape:
 def safety_check(script, notes, kind, mode="3d"):
     vocab_rule = ("- all 3d fields must use only the allowed vocabulary: "
                   f"SETS={SETS} ANIMS={ANIMS} PROPS={PROPS} EFFECTS={EFFECTS} BONES={BONES} CAMS={CAMS} MOVES={MOVES} EXTRAS={EXTRAS}."
-                  if mode == "3d" else "- keep every scene's \"picture_idea\" consistent with its narration.")
+                  if mode == "3d" else "- keep every scene's \"picture_idea\" consistent with its narration.\n"
+                  "- on_screen + mark are shown together (mark myth = a red cross icon, tip = a green tick): a red cross must "
+                  "NEVER stand next to words that state the correct action (e.g. 'ठंडा पानी लगाएं' must be tip). Use myth only "
+                  "when on_screen names the WRONG idea itself (e.g. 'बर्फ लगाना गलत', 'बाथरूम में छिपना'); otherwise tip or warn.")
     prompt = f"""You are a strict safety and fact editor for a Hindi survival-tips channel. Check every scene of the
 script against the research notes and official guidance (WHO / Red Cross / NDMA).
 --- notes ---
@@ -504,3 +507,27 @@ def clean2d(script, kind):
     script["scenes"] = scenes
     script["thumbnail_text"] = plain(script.get("thumbnail_text", ""))
     return script
+
+
+def extend_script2d(script, notes, kind, need_words):
+    """বড় ভিডিও ছোট হলে: আরও কিছু দৃশ্য (আরও বিস্তারিত ধাপ, ভুল ধারণা বনাম সত্যি, মনে রাখার তালিকা)।
+    ফেরত: নতুন দৃশ্যের তালিকা (শেষের "ফলো করুন" দৃশ্যের আগে বসবে)"""
+    have = [s.get("narration", "") for s in script.get("scenes", []) if not s.get("is_end")]
+    prompt = f"""You are the head writer of "HELP Hindi". This long Hindi survival video is too short — it needs about
+{need_words} more spoken Hindi words. Write NEW scenes that add real value (do not repeat what is already said):
+more detail on the correct steps, a "myth vs truth" part, real-life situations in India, and a short recap list.
+Use ONLY facts from the research notes. Mention "112" once if useful. Same style: caring elder brother, simple Hindi.
+RESEARCH NOTES:
+{notes[:9000]}
+ALREADY SAID (in order): {json.dumps(have, ensure_ascii=False)}
+THE PICTURES CAN ONLY SHOW: {CAN_SHOW[:2500]}
+Each scene: 1-2 short sentences. Give the first new scene a "chapter" name.
+JSON only: {{"scenes": [{{"narration": "...", "on_screen": "1-5 Hindi words", "mark": "myth|tip|warn|", "picture_idea": "...", "mood": "calm", "chapter": ""}}]}}"""
+    try:
+        text, _ = generate(prompt, json_mode=True, temperature=0.7)
+        extra = parse_json(text).get("scenes", [])
+    except Exception as e:
+        print("  [লম্বা করা] ব্যর্থ:", str(e)[:120])
+        return []
+    tmp = clean2d({"scenes": [x for x in extra if isinstance(x, dict)]}, kind)
+    return tmp["scenes"]

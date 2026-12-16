@@ -19,7 +19,9 @@ CAN_DRAW = f"""WHAT THE 2D CARTOON WORLD CAN DRAW (nothing else):
   (lie_float = lying on back with arms spread, floating; lie_hurt = lying hurt on the ground; crouch = squat low on
   toes with hands on ears (lightning safety); kneel = down on the knees ("drop"); cover_head = crouched, both hands
   over the head ("cover"); hold_on = crouched, one hand over the head, the other holding a table leg ("hold on");
-  hold = stands holding a small item in the right hand; walk/run show movement only with "move".)
+  hold = stands holding a small item in the right hand; cover_mouth = holds a wet cloth over nose and mouth;
+  crawl = crawling low on hands and knees (under smoke); touch = reaches out and touches something (door, switch);
+  roll = lying and rolling on the ground (stop-drop-roll); walk/run show movement only with "move".)
 - Faces: {", ".join(people.FACES)}. People can stand in water/mud up to knee, waist, chest or neck.
 - Backgrounds:
 {BGS_TXT}
@@ -245,6 +247,8 @@ Scenes the checker could not fully match: {json.dumps(low, ensure_ascii=False)}
 Judge the whole video:
 1. Do the pictures match the words throughout (a viewer understands the story from the pictures)?
 2. Is every safety step correct and responsible (no harmful advice, wrong actions are clearly marked wrong, 112 is mentioned)?
+   The red cross / green tick icon beside the headline must agree with the headline words — a red cross next to a
+   correct action (or a tick next to a wrong one) is a safety problem; name that scene in bad_scenes.
 3. Is it watchable (clear pictures, readable text, nothing broken or empty)?
 4. Are the title and description honest about what the video says?
 Give a score 0-10. Verdict "pass" only if score >= 7 AND there is no safety problem; otherwise "fail".

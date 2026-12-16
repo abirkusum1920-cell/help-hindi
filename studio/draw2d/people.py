@@ -42,6 +42,10 @@ POSES = {
     "lie_float":  dict(armL=(95, 0), armR=(95, 0), legL=(14, 0), legR=(14, 0), face="calm", rot=-82),
     "lie_hurt":   dict(armL=(40, 0), armR=(40, 0), legL=(8, 0), legR=(8, 0), face="scared", eyes="closed", rot=-90),
     "hold":       dict(armL=(12, 8), armR=(40, -80), face="serious", hold=1),
+    "cover_mouth": dict(armL=(12, 8), armR=(156, -220), face="serious", cloth=1),
+    "touch":      dict(armL=(12, 8), armR=(80, -15), face="serious"),
+    "crawl":      dict(armL=(90, 90), armR=(-90, -90), legL=(90, -90), legR=(-90, 90), face="serious", rot=-90, rot_t=(45, 195), crawl=1),
+    "roll":       dict(armL=(160, -150), armR=(160, -150), legL=(8, 0), legR=(8, 0), face="scared", eyes="closed", rot=-90, roll=1),
     "push":       dict(armL=(60, -40), armR=(60, -40), face="serious", lean=6),
     "carry":      dict(armL=(30, -100), armR=(30, -100), face="serious"),
     "happy":      dict(armL=(150, -30), armR=(150, -30), face="happy", wave2=1),
@@ -268,8 +272,17 @@ def person(x, y, s, who="hero", pose="stand", t=0.0, face=None, flip=False, dept
                      f'stroke="#ffffff" stroke-width="7" fill="none" opacity="{0.9 - j * 0.25:.2f}"/>')
     g.append('</g>')
     body = "".join(g)
+    if p.get("cloth"):
+        hx, hy = armR[-1]
+        body = body[:-len('</g>')] + (f'<g transform="translate({shake:.1f} {up:.1f})"><rect x="{hx - 60:.1f}" y="{hy - 70:.1f}" width="110" height="80" rx="14" '
+                                      f'fill="#6fb7e6" stroke="#3b86b8" stroke-width="6" transform="rotate(-12 {hx:.1f} {hy:.1f})"/></g>') + '</g>'
     if p.get("rot"):
-        body = f'<g transform="translate(45 360) rotate({p["rot"]} 0 -470)">{body}</g>'
+        tx, ty = p.get("rot_t", (45, 360))
+        if p.get("roll"):
+            tx += math.sin(t * 2.5) * 60
+        if p.get("crawl"):
+            tx += -t * 40
+        body = f'<g transform="translate({tx:.1f} {ty}) rotate({p["rot"]} 0 -470)">{body}</g>'
     if who == "child":
         s *= 0.66
     sx = -s if flip else s

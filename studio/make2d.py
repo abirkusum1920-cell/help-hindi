@@ -77,7 +77,7 @@ def plan_story(kind, topic_in, topic_from, category=""):
     return topic, cat, script, notes, sources, problems, notes_log
 
 
-def voice(script, kind, job):
+def voice(script, kind, job, notes=""):
     from . import tts
     fmt = config.FORMATS[kind]
     texts = [s["narration"] for s in script["scenes"]]
@@ -89,11 +89,27 @@ def voice(script, kind, job):
         durs = tts.speed_up(files, fac)
         total = sum(durs) + PAD * len(durs)
         log(f"  একটু দ্রুত করা হল (×{fac:.2f}) → {total:.1f} সে.")
-    if total < fmt["min_sec"] - 3:
-        log(f"  ⚠️ ভিডিও ছোট হয়েছে ({total:.0f} সে., নিয়ম অন্তত {fmt['min_sec']} সে.)")
     for i, sc in enumerate(script["scenes"]):
         sc["audio"] = Path(files[i]).name
         sc["dur"] = round(durs[i], 3)
+    if total < fmt["min_sec"] - 3 and notes:
+        # বড় ভিডিও ৫ মিনিটের কম — প্রধান এজেন্ট আরও দৃশ্য লেখে, শুধু সেগুলোর কণ্ঠ নতুন করে
+        need = int((fmt["min_sec"] + 25 - total) * 3)
+        log(f"  ভিডিও ছোট ({total:.0f} সে.) — আরও প্রায় {need} শব্দের দৃশ্য লেখা হচ্ছে")
+        extra = writer.extend_script2d(script, notes, kind, need)
+        if extra:
+            xdir = job / "voice_extra"
+            xdir.mkdir(exist_ok=True)
+            xf, xd = tts.speak_all([e["narration"] for e in extra], "male", xdir)
+            for j, (e, f, d) in enumerate(zip(extra, xf, xd)):
+                target = job / "voice" / f"extra{j:02d}{Path(f).suffix}"
+                shutil.move(str(f), target)
+                e["audio"], e["dur"] = target.name, round(d, 3)
+            script["scenes"][-1:-1] = extra  # শেষের "ফলো করুন" দৃশ্যের আগে
+            total = sum(sc["dur"] for sc in script["scenes"]) + PAD * len(script["scenes"])
+            log(f"  {len(extra)}টা দৃশ্য যোগ হল → মোট {total:.1f} সে.")
+    if total < fmt["min_sec"] - 3:
+        log(f"  ⚠️ ভিডিও ছোট হয়েছে ({total:.0f} সে., নিয়ম অন্তত {fmt['min_sec']} সে.)")
     return total, tts.LAST_VOICE
 
 
@@ -133,7 +149,7 @@ def run(args):
     (job / "voice").mkdir(parents=True)
     # ১. প্রধান এজেন্ট
     topic, cat, script, notes, sources, problems, notes_log = plan_story(kind, args.topic, args.topic_from, args.category)
-    total, voice_name = voice(script, kind, job)
+    total, voice_name = voice(script, kind, job, notes)
     dump(job / "script_story.json", script)
     # ২. দৃশ্য-এজেন্ট
     pictures = agents2d.scene_agent(script, kind, log)
