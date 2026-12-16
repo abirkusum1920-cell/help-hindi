@@ -4,7 +4,8 @@
   ২. দৃশ্য-এজেন্ট      প্রতিটা কথার জন্য কী ছবি
   ৩. ছবি-আঁকা এজেন্ট   ছবির নির্দেশ → কোড দিয়ে আঁকা
   ৪. যাচাই-এজেন্ট      আঁকা ছবি দেখে মেলানো; না মিললে আবার আঁকা (সর্বোচ্চ ৩ বার)
-  ৫. বিচারক-এজেন্ট     তৈরি ভিডিও দেখে রায় → info.json-এ visual_ok (ফেল হলে প্রকাশের সময় Private)
+  ৫. বিচারক-এজেন্ট     তৈরি ভিডিও দেখে রায়; ফেল করালে খারাপ দৃশ্য আবার আঁকা (দুবার পর্যন্ত),
+                       তৃতীয়বারও ফেল হলে info.json-এ visual_ok=False → প্রকাশের সময় Private
 
 python -m studio.make2d --kind short --topic "..." --topic-from user --out out
 """
@@ -184,7 +185,8 @@ def run(args):
     title = (seo.get("title") or topic).replace("#", "").strip()[:95]
     if vertical and "#shorts" not in title.lower():
         title = (title[:88] + " #shorts").strip()
-    for attempt in (1, 2):
+    JUDGE_TRIES = 3  # বিচারক ফেল করালে দুবার পর্যন্ত আবার আঁকা; তৃতীয়বারও ফেল হলে তবেই Private
+    for attempt in range(1, JUDGE_TRIES + 1):
         starts, total = compose.build(script, audio, dirs, video, kind, work, music_path=music, seed=seed)
         chapters = chapters_for(script, starts) if kind == "long" else []
         info = {"kind": kind, "topic": topic, "category": cat, "title": title,
@@ -208,7 +210,7 @@ def run(args):
                 continue
             if 0 <= b < len(scenes) and not scenes[b].get("is_end"):
                 bad.append(b)
-        if verdict["verdict"] == "pass" or attempt == 2 or not bad:
+        if verdict["verdict"] == "pass" or attempt == JUDGE_TRIES or not bad:
             break
         # বিচারক ফেল করালে: খারাপ দৃশ্যগুলো কারণসহ আবার আঁকা, তারপর আবার রায়
         why = " | ".join(verdict.get("reasons", []))[:600]
