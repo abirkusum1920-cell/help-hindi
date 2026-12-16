@@ -1,0 +1,99 @@
+বিষয়: भूकंप आए तो घर के अंदर तुरंत क्या करें?  (nature)
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash চেষ্টা 2 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 2 ব্যর্থ: gemini-3.5-flash-lite: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 1 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [Gemini] gemini-flash-lite-latest চেষ্টা 2 ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to
+  [গবেষণা] Google Search পাওয়া গেল না (সব মডেল ব্যর্থ: gemini-flash-lite-latest: HTTP 429: You exceeded your current quota, please check your plan and billing ) — Wikipedia দিয়ে
+  [Gemini] gemini-3.5-flash ✓
+  [Gemini] gemini-3.5-flash ✓
+গবেষণা: 4003 অক্ষর, 3টা সূত্র
+  [Gemini] gemini-3.5-flash চেষ্টা 1 ব্যর্থ: gemini-3.5-flash: HTTP 429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to | GenerateRequestsPerDayPerProjectPerModel-FreeTier (limit 20)
+  [Gemini] gemini-3.5-flash: আজকের সীমা শেষ — এই রানে আর চেষ্টা হবে না
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite চেষ্টা 1 ব্যর্থ: gemini-3.5-flash-lite: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest ✓
+  [নিরাপত্তা যাচাই] প্রথম দৃশ্যের বর্ণনায় শিরোনামের মূল কি-ওয়ার্ড ('भूकंप' এবং 'घर के अंदर') যুক্ত করা হয়েছে যাতে ইউটিউব মেটাডেটা ও হুক নিয়ম পুরোপুরি মেনে চলে।
+  [নিরাপত্তা যাচাই] অন-স্ক্রিন টেক্সটে আতঙ্ক সৃষ্টিকারী ভাষার বদলে পরিষ্কার নির্দেশনামূলক শব্দ ('सावधान: भूकंप', 'बाहर मत भागें') ব্যবহার করা হয়েছে।
+  [নিরাপত্তা যাচাই] ড্রপ, কভার এবং হোল্ড অন ধাপটিতে এনডিএমএ ও রেড ক্রস নির্দেশিকা অনুযায়ী টেবিলের পায়া ধরা এবং মাথা-ঘাড় ঢাকার বিষয়টি বর্ণনায় আরও নিখুঁত করা হয়েছে।
+  [Gemini] gemini-flash-latest ✓
+  [কণ্ঠ] Gemini Charon ✓ (7টা দৃশ্য, 1টা অনুরোধে)
+কণ্ঠ: Gemini Charon, মোট 38.5 সে.
+  [Gemini] gemini-flash-latest ✓
+দৃশ্য-এজেন্ট: 6টা দৃশ্যের ছবির পরিকল্পনা
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest ✓
+  [Gemini] gemini-flash-latest চেষ্টা 1 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-flash-latest চেষ্টা 2 ব্যর্থ: gemini-flash-latest: HTTP 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [Gemini] gemini-3.5-flash-lite ✓
+  রাউন্ড 1: 6/6 দৃশ্য মিলেছে
+যাচাই শেষে: 6/6 দৃশ্য কথার সঙ্গে মিলেছে
+  দৃশ্য 1/7 আঁকা হল (138 ফ্রেম)
+  দৃশ্য 2/7 আঁকা হল (160 ফ্রেম)
+  দৃশ্য 3/7 আঁকা হল (141 ফ্রেম)
+  দৃশ্য 4/7 আঁকা হল (136 ফ্রেম)
+  দৃশ্য 5/7 আঁকা হল (134 ফ্রেম)
+  দৃশ্য 6/7 আঁকা হল (134 ফ্রেম)
+  দৃশ্য 7/7 আঁকা হল (98 ফ্রেম)
+  [মিউজিক] অংশ 1: calm — "Local Forecast - Elevator" (38.5 সে.)
+  [Gemini] gemini-flash-latest ✓
+বিচারকের রায়: fail (5/10)
+  • দৃশ্য ২-এ হাঁটু গেড়ে বসে 'ড্রপ' করার কথা বলা হলেও চরিত্রটি সোজা দাঁড়িয়ে আছে।
+  • দৃশ্য ৩-এ শক্ত টেবিলের নিচে ঢুকে মাথা ঢেকে টেবিলের পা ধরে রাখার কথা বলা হয়েছে, কিন্তু ছবিতে কোনো টেবিল নেই এবং ভঙ্গিও ত্রুটিপূর্ণ।
+  • ভূমিকম্পের সবচেয়ে গুরুত্বপূর্ণ জীবনরক্ষাকারী কৌশল 'ড্রপ, কভার, হোল্ড অন' ছবিতে সঠিকভাবে দেখানো হয়নি।
+ভিডিও তৈরি: out/video.mp4 (38.5 সে.) — মোট সময় 25.3 মিনিট
