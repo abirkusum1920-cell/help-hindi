@@ -1,12 +1,20 @@
 {
  "day": "2026-12-19",
  "counts": {
-  "gemini-3.5-flash-lite": 4,
-  "gemini-flash-latest": 3
+  "gemini-3.5-flash-lite": 16,
+  "gemini-flash-latest": 10,
+  "gemini-3.5-flash": 7,
+  "gemini-3.1-flash-tts-preview": 9,
+  "gemini-2.5-flash-preview-tts": 1
  },
- "hit": {},
+ "hit": {
+  "gemini-3.1-flash-tts-preview": true,
+  "gemini-3.5-flash": true,
+  "gemini-flash-latest": true
+ },
  "limits_learned": {
-  "gemini-3.5-flash": 14,
-  "gemini-flash-latest": 13
+  "gemini-3.5-flash": 7,
+  "gemini-flash-latest": 10,
+  "gemini-3.1-flash-tts-preview": 8
  }
 }
