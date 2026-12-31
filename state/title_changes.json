@@ -38,13 +38,15 @@
   "old": "सुनामी की चेतावनी मिलते ही तुरंत क्या करें? Tsunami Safety Tips #shorts",
   "new": "सुनामी की चेतावनी: समुद्र का पानी पीछे हटे तो क्या करें? #shorts",
   "date": "2026-12-24",
-  "views_before": 169
+  "views_before": 169,
+  "views_after": 0
  },
  "gNFEGLTT9u4": {
   "old": "घने जंगल में रास्ता भटक जाएं तो जान कैसे बचाएं? Wilderness Survival Guide",
   "new": "जंगल में भटक जाएं तो क्या करें? जान बचाने का सही तरीका",
   "date": "2026-12-24",
-  "views_before": 0
+  "views_before": 0,
+  "views_after": 10
  },
  "S291kgLJQwc": {
   "old": "बिजली कड़कने पर खुले मैदान में तुरंत क्या करें? Lightning Crouch Tips #shorts",
@@ -86,6 +88,12 @@
   "old": "तेज आंधी-तूफान (Dust Storm) में फंसने पर तुरंत जान कैसे बचाएं? #shorts",
   "new": "Dust Storm में Driving: विजिबिलिटी 0 होने पर क्या करें? #shorts",
   "date": "2026-12-30",
+  "views_before": 0
+ },
+ "29Zx-i5Oi_s": {
+  "old": "समुद्री चक्रवात (Cyclone) आने पर तुरंत क्या करें? तूफ़ान से बचाव के 5 नियम",
+  "new": "समुद्री चक्रवात (Cyclone): Red Alert मिलते ही क्या करें?",
+  "date": "2026-12-31",
   "views_before": 0
  }
 }
